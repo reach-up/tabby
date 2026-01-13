@@ -1,0 +1,55 @@
+{
+  "name": "gltfjsx",
+  "description": "GLTF to JSX converter",
+  "flags": [
+    {
+      "name": "--types",
+      "description": "Add Typescript definitions",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--verbose",
+      "description": "Verbose output w/ names and empty groups",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--meta",
+      "description": "Include metadata (as userData)",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--shadows",
+      "description": "Let meshes cast and receive shadows",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--printwidth",
+      "description": "Prettier printWidth (default: 120)",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--precision",
+      "description": "Number of fractional digits (default: 2)",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--draco",
+      "description": "Draco binary path",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--root",
+      "description": "Sets directory from which .gltf file is served",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Debug output",
+      "shorthand": "-D"
+    }
+  ]
+}

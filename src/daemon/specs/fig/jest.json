@@ -1,0 +1,278 @@
+{
+  "name": "jest",
+  "description": "A delightful JavaScript Testing Framework with a focus on simplicity",
+  "flags": [
+    {
+      "name": "--bail",
+      "description": "Exit the test suite immediately upon n number of failing test suite. Defaults to 1",
+      "shorthand": "-b",
+      "takesValue": true
+    },
+    {
+      "name": "--cache",
+      "description": "Whether to use the cache"
+    },
+    {
+      "name": "--no-cache",
+      "description": "Whether to use the cache"
+    },
+    {
+      "name": "--changedFilesWithAncestor",
+      "description": "Runs tests related to the current changes and the changes made in the last commit"
+    },
+    {
+      "name": "--changedSince",
+      "description": "Runs tests related to the changes since the provided branch or commit hash",
+      "takesValue": true
+    },
+    {
+      "name": "--ci",
+      "description": "Instead of the regular behavior of storing a new snapshot automatically, will fail the test and require Jest to be run with --updateSnapshot"
+    },
+    {
+      "name": "--clearCache",
+      "description": "Deletes the Jest cache directory and then exits without running tests",
+      "takesValue": true
+    },
+    {
+      "name": "--collectCoverageFrom",
+      "description": "A glob pattern relative to rootDir matching the files that coverage info needs to be collected from",
+      "takesValue": true
+    },
+    {
+      "name": "--colors",
+      "description": "Forces test results output highlighting even if stdout is not a TTY"
+    },
+    {
+      "name": "--config",
+      "description": "The path to a Jest config file specifying how to find and execute tests",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--coverage",
+      "description": "Enable or disable coverage, disabled by default",
+      "takesValue": true,
+      "values": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "name": "--coverageProvider",
+      "description": "Indicates which provider should be used to instrument code for coverage",
+      "takesValue": true,
+      "values": [
+        "babel",
+        "v8"
+      ]
+    },
+    {
+      "name": "--debug",
+      "description": "Print debugging info about your Jest config"
+    },
+    {
+      "name": "--detectOpenHandles",
+      "description": "Attempt to collect and print open handles preventing Jest from exiting cleanly"
+    },
+    {
+      "name": "--env",
+      "description": "The test environment used for all tests",
+      "takesValue": true,
+      "values": [
+        "jsdom",
+        "node"
+      ]
+    },
+    {
+      "name": "--errorOnDeprecated",
+      "description": "Make calling deprecated APIs throw helpful error messages"
+    },
+    {
+      "name": "--expand",
+      "description": "Use this flag to show full diffs and errors instead of a patch",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--findRelatedTests",
+      "description": "Find and run the tests that cover a space separated list of source files that were passed in as arguments",
+      "takesValue": true
+    },
+    {
+      "name": "--forceExit",
+      "description": "Force Jest to exit after all tests have completed running"
+    },
+    {
+      "name": "--help",
+      "description": "Show the help information"
+    },
+    {
+      "name": "--init",
+      "description": "Generate a basic configuration file"
+    },
+    {
+      "name": "--injectGlobals",
+      "description": "Insert Jest's globals (expect, test, describe, beforeEach etc.) into the global environment"
+    },
+    {
+      "name": "--json",
+      "description": "Prints the test results in JSON"
+    },
+    {
+      "name": "--outputFile",
+      "description": "Write test results to a file when the --json option is also specified",
+      "takesValue": true
+    },
+    {
+      "name": "--lastCommit",
+      "description": "Run all tests affected by file changes in the last commit made"
+    },
+    {
+      "name": "--listTests",
+      "description": "Lists all tests as JSON that Jest will run given the arguments, and exits"
+    },
+    {
+      "name": "--logHeapUsage",
+      "description": "Logs the heap usage after every test"
+    },
+    {
+      "name": "--maxConcurrency",
+      "description": "Prevents Jest from executing more than the specified amount of tests at the same time",
+      "takesValue": true
+    },
+    {
+      "name": "--maxWorkers",
+      "description": "Specifies the maximum number of workers the worker-pool will spawn for running tests",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--noStackTrace",
+      "description": "Disables stack trace in test results output"
+    },
+    {
+      "name": "--notify",
+      "description": "Activates notifications for test results"
+    },
+    {
+      "name": "--onlyChanged",
+      "description": "Attempts to identify which tests to run based on which files have changed in the current repository",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--passWithNoTests",
+      "description": "Allows the test suite to pass when no files are found"
+    },
+    {
+      "name": "--projects",
+      "description": "Run tests from one or more projects, found in the specified paths; also takes path globs",
+      "takesValue": true
+    },
+    {
+      "name": "--reporters",
+      "description": "Run tests with specified reporters",
+      "takesValue": true
+    },
+    {
+      "name": "--roots",
+      "description": "A list of paths to directories that Jest should use to search for files in",
+      "takesValue": true
+    },
+    {
+      "name": "--runInBand",
+      "description": "Run all tests serially in the current process, rather than creating a worker pool of child processes that run tests",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--selectProjects",
+      "description": "Run only the tests of the specified projects",
+      "takesValue": true
+    },
+    {
+      "name": "--runTestsByPath",
+      "description": "Run only the tests that were specified with their exact paths"
+    },
+    {
+      "name": "--setupTestFrameworkScriptFile",
+      "description": "The path to a module that runs some code to configure or set up the testing framework before each test",
+      "takesValue": true
+    },
+    {
+      "name": "--showConfig",
+      "description": "Print your Jest config and then exits"
+    },
+    {
+      "name": "--silent",
+      "description": "Prevent tests from printing messages through the console"
+    },
+    {
+      "name": "--testNamePattern",
+      "description": "Run only tests with a name that matches the regex",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--testLocationInResults",
+      "description": "Adds a location field to test results"
+    },
+    {
+      "name": "--testPathPattern",
+      "description": "A regexp pattern string that is matched against all tests paths before executing the test",
+      "takesValue": true
+    },
+    {
+      "name": "--testPathIgnorePatterns",
+      "description": "An array of regexp pattern strings that are tested against all tests paths before executing the test",
+      "takesValue": true
+    },
+    {
+      "name": "--testRunner",
+      "description": "Lets you specify a custom test runner",
+      "takesValue": true
+    },
+    {
+      "name": "--testSequencer",
+      "description": "Lets you specify a custom test sequencer",
+      "takesValue": true
+    },
+    {
+      "name": "--testTimeout",
+      "description": "Default timeout of a test in milliseconds",
+      "takesValue": true
+    },
+    {
+      "name": "--updateSnapshot",
+      "description": "Use this flag to re-record every snapshot that fails during this test run",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--useStderr",
+      "description": "Divert all output to stderr"
+    },
+    {
+      "name": "--verbose",
+      "description": "Display individual test results with the test suite hierarchy"
+    },
+    {
+      "name": "--version",
+      "description": "Print the version and exit",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--watch",
+      "description": "Watch files for changes and rerun tests related to changed files"
+    },
+    {
+      "name": "--watchAll",
+      "description": "Watch files for changes and rerun all tests when something changes"
+    },
+    {
+      "name": "--watchman",
+      "description": "Whether to use watchman for file crawling"
+    },
+    {
+      "name": "--no-watchman",
+      "description": "Whether to use watchman for file crawling"
+    }
+  ]
+}

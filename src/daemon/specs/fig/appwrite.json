@@ -1,0 +1,3929 @@
+{
+  "name": "appwrite",
+  "description": "Appwrite - Open-Source End-to-End Backend Server",
+  "subcommands": [
+    {
+      "name": "login",
+      "description": "The login command allows you to authenticate and manage a user account"
+    },
+    {
+      "name": "init",
+      "description": "The init command helps you initialize your Appwrite project, functions and collections",
+      "subcommands": [
+        {
+          "name": "project",
+          "description": "Initialise your Appwrite project"
+        },
+        {
+          "name": "function",
+          "description": "Initialise your Appwrite cloud function"
+        },
+        {
+          "name": "collection",
+          "description": "Initialise your Appwrite collections",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--all",
+              "description": "Flag to initialize all databases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "description": "The deploy command provides a convenient wrapper for deploying your functions and collections",
+      "subcommands": [
+        {
+          "name": "function",
+          "description": "Deploy functions in the current directory",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--all",
+              "description": "Flag to deploy all functions"
+            }
+          ]
+        },
+        {
+          "name": "collection",
+          "description": "Deploy collections in the current project",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Flag to deploy all functions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "The logout command allows you to logout of your Appwrite account"
+    },
+    {
+      "name": "account",
+      "description": "The account command allows you to authenticate and manage a user account",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Get currently logged in user data as JSON object"
+        },
+        {
+          "name": "create",
+          "description": "Use this endpoint to allow a new user to register a new account in your project. After the user registration completes successfully, you can use the [/account/verfication](/docs/client/account#acco...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "User password. Must be at least 8 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "User name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateEmail",
+          "description": "Update currently logged in user account email address. After changing user address, the user confirmation status will get reset. A new confirmation email is not sent automatically however you can u...",
+          "flags": [
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "User password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createJWT",
+          "description": "Use this endpoint to create a JSON Web Token. You can use the resulting JWT to authenticate on behalf of the current user when working with the Appwrite server-side API and SDKs. The JWT secret is ..."
+        },
+        {
+          "name": "getLogs",
+          "description": "Get currently logged in user list of latest security activity logs. Each log returns user IP address, location and date and time of log",
+          "flags": [
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateName",
+          "description": "Update currently logged in user account name",
+          "flags": [
+            {
+              "name": "--name",
+              "description": "User name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePassword",
+          "description": "Update currently logged in user password. For validation, user is required to pass in the new password, and the old password. For users created with OAuth, Team Invites and Magic URL, oldPassword i...",
+          "flags": [
+            {
+              "name": "--password",
+              "description": "New user password. Must be at least 8 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--oldPassword",
+              "description": "Current user password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePhone",
+          "description": "Update the currently logged in user's phone number. After updating the phone number, the phone verification status will be reset. A confirmation SMS is not sent automatically, however you can use t...",
+          "flags": [
+            {
+              "name": "--number",
+              "description": "Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "User password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getPrefs",
+          "description": "Get currently logged in user preferences as a key-value object"
+        },
+        {
+          "name": "updatePrefs",
+          "description": "Update currently logged in user account preferences. The object you pass is stored as is, and replaces any previous value. The maximum allowed prefs size is 64kB and throws error if exceeded",
+          "flags": [
+            {
+              "name": "--prefs",
+              "description": "Prefs key-value JSON object",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createRecovery",
+          "description": "Sends the user an email with a temporary secret key for password reset. When the user clicks the confirmation link he is redirected back to your app password reset URL with the secret key and email...",
+          "flags": [
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "URL to redirect the user back to your app from the recovery email. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://c...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateRecovery",
+          "description": "Use this endpoint to complete the user account password reset. Both the **userId** and **secret** arguments will be passed as query parameters to the redirect URL you have provided when sending you...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Valid reset token",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "New user password. Must be at least 8 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--passwordAgain",
+              "description": "Repeat new user password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getSessions",
+          "description": "Get currently logged in user list of active sessions across different devices"
+        },
+        {
+          "name": "deleteSessions",
+          "description": "Delete all sessions from the user account and remove any sessions cookies from the end client"
+        },
+        {
+          "name": "createAnonymousSession",
+          "description": "Use this endpoint to allow a new user to register an anonymous account in your project. This route will also create a new session for the user. To allow the new user to convert an anonymous account..."
+        },
+        {
+          "name": "createEmailSession",
+          "description": "Allow the user to login into their account by providing a valid email and password combination. This route will create a new session for the user",
+          "flags": [
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "User password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createMagicURLSession",
+          "description": "Sends the user an email with a secret key for creating a session. When the user clicks the link in the email, the user is redirected back to the URL you provided with the secret key and userId valu...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "URL to redirect the user back to your app from the magic URL login. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateMagicURLSession",
+          "description": "Use this endpoint to complete creating the session with the Magic URL. Both the **userId** and **secret** arguments will be passed as query parameters to the redirect URL you have provided when sen...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Valid verification token",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createOAuth2Session",
+          "description": "Allow the user to login to their account using the OAuth2 provider of their choice. Each OAuth2 provider should be enabled from the Appwrite console first. Use the success and failure arguments to ...",
+          "flags": [
+            {
+              "name": "--provider",
+              "description": "OAuth2 Provider. Currently, supported providers are: amazon, apple, auth0, autodesk, bitbucket, bitly, box, dailymotion, discord, dropbox, facebook, github, gitlab, google, linkedin, microsoft, not...",
+              "takesValue": true
+            },
+            {
+              "name": "--success",
+              "description": "URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://...",
+              "takesValue": true
+            },
+            {
+              "name": "--failure",
+              "description": "URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://chea...",
+              "takesValue": true
+            },
+            {
+              "name": "--scopes",
+              "description": "A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createPhoneSession",
+          "description": "Sends the user an SMS with a secret key for creating a session. Use the returned user ID and secret and submit a request to the [PUT /account/sessions/phone](/docs/client/account#accountUpdatePhone...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--number",
+              "description": "Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePhoneSession",
+          "description": "Use this endpoint to complete creating a session with SMS. Use the **userId** from the [createPhoneSession](/docs/client/account#accountCreatePhoneSession) endpoint and the **secret** received via ...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Valid verification token",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getSession",
+          "description": "Use this endpoint to get a logged in user's session using a Session ID. Inputting 'current' will return the current session being used",
+          "flags": [
+            {
+              "name": "--sessionId",
+              "description": "Session ID. Use the string 'current' to get the current device session",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateSession",
+          "description": "Access tokens have limited lifespan and expire to mitigate security risks. If session was created using an OAuth provider, this route can be used to \"refresh\" the access token",
+          "flags": [
+            {
+              "name": "--sessionId",
+              "description": "Session ID. Use the string 'current' to update the current device session",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteSession",
+          "description": "Use this endpoint to log out the currently logged in user from all their account sessions across all of their different devices. When using the Session ID argument, only the unique session ID provi...",
+          "flags": [
+            {
+              "name": "--sessionId",
+              "description": "Session ID. Use the string 'current' to delete the current device session",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateStatus",
+          "description": "Block the currently logged in user account. Behind the scene, the user record is not deleted but permanently blocked from any access. To completely delete a user, use the Users API instead"
+        },
+        {
+          "name": "createVerification",
+          "description": "Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as quer...",
+          "flags": [
+            {
+              "name": "--url",
+              "description": "URL to redirect the user back to your app from the verification email. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateVerification",
+          "description": "Use this endpoint to complete the user email verification process. Use both the **userId** and **secret** parameters that were attached to your app URL to verify the user email ownership. If confir...",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Valid verification token",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createPhoneVerification",
+          "description": "Use this endpoint to send a verification SMS to the currently logged in user. This endpoint is meant for use after updating a user's phone number using the [accountUpdatePhone](/docs/client/account..."
+        },
+        {
+          "name": "updatePhoneVerification",
+          "description": "Use this endpoint to complete the user phone verification process. Use the **userId** and **secret** that were sent to your user's phone number to verify the user email ownership. If confirmed this...",
+          "flags": [
+            {
+              "name": "--secret",
+              "description": "Valid verification token",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avatars",
+      "description": "The avatars command aims to help you complete everyday tasks related to your app image, icons, and avatars",
+      "subcommands": [
+        {
+          "name": "getBrowser",
+          "description": "You can use this endpoint to show different browser icons to your users. The code argument receives the browser code as it appears in your user [GET /account/sessions](/docs/client/account#accountG...",
+          "flags": [
+            {
+              "name": "--code",
+              "description": "Browser Code",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--quality",
+              "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getCreditCard",
+          "description": "The credit card endpoint will return you the icon of the credit card provider you need. Use width, height and quality arguments to change the output settings.  When one dimension is specified and t...",
+          "flags": [
+            {
+              "name": "--code",
+              "description": "Credit Card Code. Possible values: amex, argencard, cabal, censosud, diners, discover, elo, hipercard, jcb, mastercard, naranja, targeta-shopping, union-china-pay, visa, mir, maestro",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--quality",
+              "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFavicon",
+          "description": "Use this endpoint to fetch the favorite icon (AKA favicon) of any remote website URL",
+          "flags": [
+            {
+              "name": "--url",
+              "description": "Website URL which you want to fetch the favicon from",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFlag",
+          "description": "You can use this endpoint to show different country flags icons to your users. The code argument receives the 2 letter country code. Use width, height and quality arguments to change the output set...",
+          "flags": [
+            {
+              "name": "--code",
+              "description": "Country Code. ISO Alpha-2 country code format",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--quality",
+              "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getImage",
+          "description": "Use this endpoint to fetch a remote image URL and crop it to any image size you want. This endpoint is very useful if you need to crop and display remote images in your app or in case you want to m...",
+          "flags": [
+            {
+              "name": "--url",
+              "description": "Image URL which you want to crop",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Resize preview image width, Pass an integer between 0 to 2000. Defaults to 400",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Resize preview image height, Pass an integer between 0 to 2000. Defaults to 400",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getInitials",
+          "description": "Use this endpoint to show your user initials avatar icon on your website or app. By default, this route will try to print your logged-in user name or email initials. You can also overwrite the user...",
+          "flags": [
+            {
+              "name": "--name",
+              "description": "Full Name. When empty, current user name or email will be used. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--color",
+              "description": "Changes text color. By default a random color will be picked and stay will persistent to the given name",
+              "takesValue": true
+            },
+            {
+              "name": "--background",
+              "description": "Changes background color. By default a random color will be picked and stay will persistent to the given name",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getQR",
+          "description": "Converts a given plain text to a QR code image. You can use the query parameters to change the size and style of the resulting image",
+          "flags": [
+            {
+              "name": "--text",
+              "description": "Plain text to be converted to QR code image",
+              "takesValue": true
+            },
+            {
+              "name": "--size",
+              "description": "QR code size. Pass an integer between 1 to 1000. Defaults to 400",
+              "takesValue": true
+            },
+            {
+              "name": "--margin",
+              "description": "Margin from edge. Pass an integer between 0 to 10. Defaults to 1",
+              "takesValue": true
+            },
+            {
+              "name": "--download",
+              "description": "Return resulting image with 'Content-Disposition: attachment ' headers for the browser to start downloading it. Pass 0 for no header, or 1 for otherwise. Default value is set to 0",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "databases",
+      "description": "The databases command allows you to create structured collections of documents, query and filter lists of documents",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "list",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of collection to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the collection used as the starting point for the query, excluding the collection itself. Should be used for efficient pagination when working with large sets of data",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "create",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Collection name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getUsage",
+          "description": "getUsage",
+          "flags": [
+            {
+              "name": "--range",
+              "description": "'Date range",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "get",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "update",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Collection name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "delete",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listCollections",
+          "description": "listCollections",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of collection to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the collection used as the starting point for the query, excluding the collection itself. Should be used for efficient pagination when working with large sets of data",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createCollection",
+          "description": "createCollection",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Collection name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--permission",
+              "description": "Specifies the permissions model used in this collection, which accepts either 'collection' or 'document'. For 'collection' level permission, the permissions specified in read and write params are a...",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default no user is granted with any read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of avail...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default no user is granted with any write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of ava...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getCollection",
+          "description": "getCollection",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateCollection",
+          "description": "updateCollection",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Collection name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--permission",
+              "description": "Permissions type model to use for reading documents in this collection. You can use collection-level permission set once on the collection using the 'read' and 'write' params, or you can set docume...",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default inherits the existing read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of available p...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default inherits the existing write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of available...",
+              "takesValue": true
+            },
+            {
+              "name": "--enabled",
+              "description": "Is collection enabled?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteCollection",
+          "description": "deleteCollection",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listAttributes",
+          "description": "listAttributes",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createBooleanAttribute",
+          "description": "createBooleanAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createEmailAttribute",
+          "description": "createEmailAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createEnumAttribute",
+          "description": "createEnumAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--elements",
+              "description": "Array of elements in enumerated type. Uses length of longest element to determine size. Maximum of 100 elements are allowed, each 4096 characters long",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createFloatAttribute",
+          "description": "createFloatAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--min",
+              "description": "Minimum value to enforce on new documents",
+              "takesValue": true
+            },
+            {
+              "name": "--max",
+              "description": "Maximum value to enforce on new documents",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createIntegerAttribute",
+          "description": "createIntegerAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--min",
+              "description": "Minimum value to enforce on new documents",
+              "takesValue": true
+            },
+            {
+              "name": "--max",
+              "description": "Maximum value to enforce on new documents",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createIpAttribute",
+          "description": "createIpAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createStringAttribute",
+          "description": "createStringAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--size",
+              "description": "Attribute size for text attributes, in number of characters",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createUrlAttribute",
+          "description": "createUrlAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            },
+            {
+              "name": "--required",
+              "description": "Is attribute required?",
+              "takesValue": true
+            },
+            {
+              "name": "--xdefault",
+              "description": "Default value for attribute when not provided. Cannot be set when attribute is required",
+              "takesValue": true
+            },
+            {
+              "name": "--array",
+              "description": "Is attribute an array?",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getAttribute",
+          "description": "getAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteAttribute",
+          "description": "deleteAttribute",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Attribute Key",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listDocuments",
+          "description": "listDocuments",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--queries",
+              "description": "Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/database#querying-documents). Maximum of 100 queries are allowed, eac...",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of documents to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the document used as the starting point for the query, excluding the document itself. Should be used for efficient pagination when working with large sets of data. [learn more about paginatio...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderAttributes",
+              "description": "Array of attributes used to sort results. Maximum of 100 order attributes are allowed, each 4096 characters long",
+              "takesValue": true
+            },
+            {
+              "name": "--orderTypes",
+              "description": "Array of order directions for sorting attribtues. Possible values are DESC for descending order, or ASC for ascending order. Maximum of 100 order types are allowed",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createDocument",
+          "description": "createDocument",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection). Make sure to define attributes before crea...",
+              "takesValue": true
+            },
+            {
+              "name": "--documentId",
+              "description": "Document ID. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--data",
+              "description": "Document data as JSON object",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default only the current user is granted with read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full lis...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default only the current user is granted with write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full l...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getDocument",
+          "description": "getDocument",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--documentId",
+              "description": "Document ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateDocument",
+          "description": "updateDocument",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            },
+            {
+              "name": "--documentId",
+              "description": "Document ID",
+              "takesValue": true
+            },
+            {
+              "name": "--data",
+              "description": "Document data as JSON object. Include only attribute and value pairs to be updated",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default inherits the existing read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of available p...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default inherits the existing write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of available...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteDocument",
+          "description": "deleteDocument",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--documentId",
+              "description": "Document ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listDocumentLogs",
+          "description": "listDocumentLogs",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            },
+            {
+              "name": "--documentId",
+              "description": "Document ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listIndexes",
+          "description": "listIndexes",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createIndex",
+          "description": "createIndex",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Index Key",
+              "takesValue": true
+            },
+            {
+              "name": "--type",
+              "description": "Index type",
+              "takesValue": true
+            },
+            {
+              "name": "--attributes",
+              "description": "Array of attributes to index. Maximum of 100 attributes are allowed, each 32 characters long",
+              "takesValue": true
+            },
+            {
+              "name": "--orders",
+              "description": "Array of index orders. Maximum of 100 orders are allowed",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getIndex",
+          "description": "getIndex",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Index Key",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteIndex",
+          "description": "deleteIndex",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/database#createCollection)",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Index Key",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listCollectionLogs",
+          "description": "listCollectionLogs",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getCollectionUsage",
+          "description": "getCollectionUsage",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--collectionId",
+              "description": "Collection ID",
+              "takesValue": true
+            },
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listLogs",
+          "description": "listLogs",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getDatabaseUsage",
+          "description": "getDatabaseUsage",
+          "flags": [
+            {
+              "name": "--databaseId",
+              "description": "Database ID",
+              "takesValue": true
+            },
+            {
+              "name": "--range",
+              "description": "'Date range",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "functions",
+      "description": "The functions command allows you view, create and manage your Cloud Functions",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "Get a list of all the project's functions. You can use the query params to filter your results",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of functions to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the function used as the starting point for the query, excluding the function itself. Should be used for efficient pagination when working with large sets of data. [learn more about paginatio...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "Create a new function. You can pass a list of [permissions](/docs/permissions) to allow different project users or team with access to execute the function using the client API",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Function name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--execute",
+              "description": "An array of strings with execution permissions. By default no user is granted with any execute permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list ...",
+              "takesValue": true
+            },
+            {
+              "name": "--runtime",
+              "description": "Execution runtime",
+              "takesValue": true
+            },
+            {
+              "name": "--vars",
+              "description": "Key-value JSON object that will be passed to the function as environment variables",
+              "takesValue": true
+            },
+            {
+              "name": "--events",
+              "description": "Events list. Maximum of 100 events are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--schedule",
+              "description": "Schedule CRON syntax",
+              "takesValue": true
+            },
+            {
+              "name": "--timeout",
+              "description": "Function maximum execution time in seconds",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listRuntimes",
+          "description": "Get a list of all runtimes that are currently active on your instance"
+        },
+        {
+          "name": "get",
+          "description": "Get a function by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update function by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Function name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--execute",
+              "description": "An array of strings with execution permissions. By default no user is granted with any execute permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list ...",
+              "takesValue": true
+            },
+            {
+              "name": "--vars",
+              "description": "Key-value JSON object that will be passed to the function as environment variables",
+              "takesValue": true
+            },
+            {
+              "name": "--events",
+              "description": "Events list. Maximum of 100 events are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--schedule",
+              "description": "Schedule CRON syntax",
+              "takesValue": true
+            },
+            {
+              "name": "--timeout",
+              "description": "Maximum execution time in seconds",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete a function by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listDeployments",
+          "description": "Get a list of all the project's code deployments. You can use the query params to filter your results",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of deployments to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the deployment used as the starting point for the query, excluding the deployment itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagin...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createDeployment",
+          "description": "Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you'll need to update the function's deployment to use y...",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--entrypoint",
+              "description": "Entrypoint File",
+              "takesValue": true
+            },
+            {
+              "name": "--code",
+              "description": "Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current dire...",
+              "takesValue": true
+            },
+            {
+              "name": "--activate",
+              "description": "Automatically activate the deployment when it is finished building",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getDeployment",
+          "description": "Get a code deployment by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--deploymentId",
+              "description": "Deployment ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateDeployment",
+          "description": "Update the function code deployment ID using the unique function ID. Use this endpoint to switch the code deployment that should be executed by the execution endpoint",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--deploymentId",
+              "description": "Deployment ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteDeployment",
+          "description": "Delete a code deployment by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--deploymentId",
+              "description": "Deployment ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "retryBuild",
+          "description": "retryBuild",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--deploymentId",
+              "description": "Deployment ID",
+              "takesValue": true
+            },
+            {
+              "name": "--buildId",
+              "description": "Build unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listExecutions",
+          "description": "Get a list of all the current user function execution logs. You can use the query params to filter your results. On admin mode, this endpoint will return a list of all of the project's executions. ...",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of executions to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the execution used as the starting point for the query, excluding the execution itself. Should be used for efficient pagination when working with large sets of data. [learn more about paginat...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createExecution",
+          "description": "Trigger a function execution. The returned object will return you the current execution status. You can ping the 'Get Execution' endpoint to get updates on the current execution status. Once this e...",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--data",
+              "description": "String of custom data to send to function",
+              "takesValue": true
+            },
+            {
+              "name": "--async",
+              "description": "Execute code asynchronously. Default value is true",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getExecution",
+          "description": "Get a function execution log by its unique ID",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--executionId",
+              "description": "Execution ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getUsage",
+          "description": "getUsage",
+          "flags": [
+            {
+              "name": "--functionId",
+              "description": "Function ID",
+              "takesValue": true
+            },
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "description": "The health command allows you to both validate and monitor your Appwrite server's health",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Check the Appwrite HTTP server is up and responsive"
+        },
+        {
+          "name": "getAntivirus",
+          "description": "Check the Appwrite Antivirus server is up and connection is successful"
+        },
+        {
+          "name": "getCache",
+          "description": "Check the Appwrite in-memory cache server is up and connection is successful"
+        },
+        {
+          "name": "getDB",
+          "description": "Check the Appwrite database server is up and connection is successful"
+        },
+        {
+          "name": "getQueueCertificates",
+          "description": "Get the number of certificates that are waiting to be issued against [Letsencrypt](https://letsencrypt.org/) in the Appwrite internal queue server"
+        },
+        {
+          "name": "getQueueFunctions",
+          "description": "getQueueFunctions"
+        },
+        {
+          "name": "getQueueLogs",
+          "description": "Get the number of logs that are waiting to be processed in the Appwrite internal queue server"
+        },
+        {
+          "name": "getQueueWebhooks",
+          "description": "Get the number of webhooks that are waiting to be processed in the Appwrite internal queue server"
+        },
+        {
+          "name": "getStorageLocal",
+          "description": "Check the Appwrite local storage device is up and connection is successful"
+        },
+        {
+          "name": "getTime",
+          "description": "Check the Appwrite server time is synced with Google remote NTP server. We use this technology to smoothly handle leap seconds with no disruptive events. The [Network Time Protocol](https://en.wiki..."
+        }
+      ]
+    },
+    {
+      "name": "locale",
+      "description": "The locale command allows you to customize your app based on your users' location",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Get the current user location based on IP. Returns an object with user country code, country name, continent name, continent code, ip address and suggested currency. You can use the locale header t..."
+        },
+        {
+          "name": "getContinents",
+          "description": "List of all continents. You can use the locale header to get the data in a supported language"
+        },
+        {
+          "name": "getCountries",
+          "description": "List of all countries. You can use the locale header to get the data in a supported language"
+        },
+        {
+          "name": "getCountriesEU",
+          "description": "List of all countries that are currently members of the EU. You can use the locale header to get the data in a supported language"
+        },
+        {
+          "name": "getCountriesPhones",
+          "description": "List of all countries phone codes. You can use the locale header to get the data in a supported language"
+        },
+        {
+          "name": "getCurrencies",
+          "description": "List of all currencies, including currency symbol, name, plural, and decimal digits for all major and minor currencies. You can use the locale header to get the data in a supported language"
+        },
+        {
+          "name": "getLanguages",
+          "description": "List of all languages classified by ISO 639-1 including 2-letter code, name in English, and name in the respective language"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "description": "The projects command allows you to view, create and manage your Appwrite projects",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "list",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Results offset. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the project used as the starting point for the query, excluding the project itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagination]...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "create",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Unique Id. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Project name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--teamId",
+              "description": "Team unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--description",
+              "description": "Project description. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--logo",
+              "description": "Project logo",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "Project URL",
+              "takesValue": true
+            },
+            {
+              "name": "--legalName",
+              "description": "Project legal Name. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalCountry",
+              "description": "Project legal Country. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalState",
+              "description": "Project legal State. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalCity",
+              "description": "Project legal City. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalAddress",
+              "description": "Project legal Address. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalTaxId",
+              "description": "Project legal Tax ID. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "get",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "update",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Project name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--description",
+              "description": "Project description. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--logo",
+              "description": "Project logo",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "Project URL",
+              "takesValue": true
+            },
+            {
+              "name": "--legalName",
+              "description": "Project legal name. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalCountry",
+              "description": "Project legal country. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalState",
+              "description": "Project legal state. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalCity",
+              "description": "Project legal city. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalAddress",
+              "description": "Project legal address. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--legalTaxId",
+              "description": "Project legal tax ID. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "delete",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "Your user password for confirmation. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateAuthLimit",
+          "description": "updateAuthLimit",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Set the max number of users allowed in this project. Use 0 for unlimited",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateAuthStatus",
+          "description": "updateAuthStatus",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--method",
+              "description": "Auth Method. Possible values: email-password,magic-url,anonymous,invites,jwt,phone",
+              "takesValue": true
+            },
+            {
+              "name": "--status",
+              "description": "Set the status of this auth method",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listDomains",
+          "description": "listDomains",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createDomain",
+          "description": "createDomain",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--domain",
+              "description": "Domain name",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getDomain",
+          "description": "getDomain",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--domainId",
+              "description": "Domain unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteDomain",
+          "description": "deleteDomain",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--domainId",
+              "description": "Domain unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateDomainVerification",
+          "description": "updateDomainVerification",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--domainId",
+              "description": "Domain unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listKeys",
+          "description": "listKeys",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createKey",
+          "description": "createKey",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Key name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--scopes",
+              "description": "Key scopes list. Maximum of 100 scopes are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--expire",
+              "description": "Key expiration time in Unix timestamp. Use 0 for unlimited expiration",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getKey",
+          "description": "getKey",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--keyId",
+              "description": "Key unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateKey",
+          "description": "updateKey",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--keyId",
+              "description": "Key unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Key name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--scopes",
+              "description": "Key scopes list. Maximum of 100 events are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--expire",
+              "description": "Key expiration time in Unix timestamp. Use 0 for unlimited expiration",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteKey",
+          "description": "deleteKey",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--keyId",
+              "description": "Key unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateOAuth2",
+          "description": "updateOAuth2",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--provider",
+              "description": "Provider Name",
+              "takesValue": true
+            },
+            {
+              "name": "--appId",
+              "description": "Provider app ID. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Provider secret key. Max length: 512 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listPlatforms",
+          "description": "listPlatforms",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createPlatform",
+          "description": "createPlatform",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--type",
+              "description": "Platform type",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Platform name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Package name for Android or bundle ID for iOS or macOS. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--store",
+              "description": "App store or Google Play store ID. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--hostname",
+              "description": "Platform client hostname. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getPlatform",
+          "description": "getPlatform",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--platformId",
+              "description": "Platform unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePlatform",
+          "description": "updatePlatform",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--platformId",
+              "description": "Platform unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Platform name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "Package name for android or bundle ID for iOS. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--store",
+              "description": "App store or Google Play store ID. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--hostname",
+              "description": "Platform client URL. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deletePlatform",
+          "description": "deletePlatform",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--platformId",
+              "description": "Platform unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateServiceStatus",
+          "description": "updateServiceStatus",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--service",
+              "description": "Service name",
+              "takesValue": true
+            },
+            {
+              "name": "--status",
+              "description": "Service status",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getUsage",
+          "description": "getUsage",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listWebhooks",
+          "description": "listWebhooks",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createWebhook",
+          "description": "createWebhook",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Webhook name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--events",
+              "description": "Events list. Maximum of 100 events are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "Webhook URL",
+              "takesValue": true
+            },
+            {
+              "name": "--security",
+              "description": "Certificate verification, false for disabled or true for enabled",
+              "takesValue": true
+            },
+            {
+              "name": "--httpUser",
+              "description": "Webhook HTTP user. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--httpPass",
+              "description": "Webhook HTTP password. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getWebhook",
+          "description": "getWebhook",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--webhookId",
+              "description": "Webhook unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateWebhook",
+          "description": "updateWebhook",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--webhookId",
+              "description": "Webhook unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Webhook name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--events",
+              "description": "Events list. Maximum of 100 events are allowed",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "Webhook URL",
+              "takesValue": true
+            },
+            {
+              "name": "--security",
+              "description": "Certificate verification, false for disabled or true for enabled",
+              "takesValue": true
+            },
+            {
+              "name": "--httpUser",
+              "description": "Webhook HTTP user. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--httpPass",
+              "description": "Webhook HTTP password. Max length: 256 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteWebhook",
+          "description": "deleteWebhook",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--webhookId",
+              "description": "Webhook unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateWebhookSignature",
+          "description": "updateWebhookSignature",
+          "flags": [
+            {
+              "name": "--projectId",
+              "description": "Project unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--webhookId",
+              "description": "Webhook unique ID",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "storage",
+      "description": "The storage command allows you to manage your project files",
+      "subcommands": [
+        {
+          "name": "listBuckets",
+          "description": "Get a list of all the storage buckets. You can use the query params to filter your results",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Results offset. The default value is 0. Use this param to manage pagination",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the bucket used as the starting point for the query, excluding the bucket itself. Should be used for efficient pagination when working with large sets of data",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createBucket",
+          "description": "Create a new storage bucket",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Unique Id. Choose your own unique ID or pass the string '' to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Bucket name",
+              "takesValue": true
+            },
+            {
+              "name": "--permission",
+              "description": "Permissions type model to use for reading files in this bucket. You can use bucket-level permission set once on the bucket using the 'read' and 'write' params, or you can set file-level permission ...",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default no user is granted with any read permissions. [learn more about permissions](/docs/permissions) and get a full list of available permissions",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default no user is granted with any write permissions. [learn more about permissions](/docs/permissions) and get a full list of available permissions",
+              "takesValue": true
+            },
+            {
+              "name": "--enabled",
+              "description": "Is bucket enabled?",
+              "takesValue": true
+            },
+            {
+              "name": "--maximumFileSize",
+              "description": "Maximum file size allowed in bytes. Maximum allowed value is 30MB. For self-hosted setups you can change the max limit by changing the '_APP_STORAGE_LIMIT' environment variable. [Learn more about s...",
+              "takesValue": true
+            },
+            {
+              "name": "--allowedFileExtensions",
+              "description": "Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long",
+              "takesValue": true
+            },
+            {
+              "name": "--encryption",
+              "description": "Is encryption enabled? For file size above 20MB encryption is skipped even if it's enabled",
+              "takesValue": true
+            },
+            {
+              "name": "--antivirus",
+              "description": "Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getBucket",
+          "description": "Get a storage bucket by its unique ID. This endpoint response returns a JSON object with the storage bucket metadata",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Bucket unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateBucket",
+          "description": "Update a storage bucket by its unique ID",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Bucket unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Bucket name",
+              "takesValue": true
+            },
+            {
+              "name": "--permission",
+              "description": "Permissions type model to use for reading files in this bucket. You can use bucket-level permission set once on the bucket using the 'read' and 'write' params, or you can set file-level permission ...",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default inherits the existing read permissions. [learn more about permissions](/docs/permissions) and get a full list of available permissions",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default inherits the existing write permissions. [learn more about permissions](/docs/permissions) and get a full list of available permissions",
+              "takesValue": true
+            },
+            {
+              "name": "--enabled",
+              "description": "Is bucket enabled?",
+              "takesValue": true
+            },
+            {
+              "name": "--maximumFileSize",
+              "description": "Maximum file size allowed in bytes. Maximum allowed value is 30MB. For self hosted version you can change the limit by changing _APP_STORAGE_LIMIT environment variable. [Learn more about storage en...",
+              "takesValue": true
+            },
+            {
+              "name": "--allowedFileExtensions",
+              "description": "Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long",
+              "takesValue": true
+            },
+            {
+              "name": "--encryption",
+              "description": "Is encryption enabled? For file size above 20MB encryption is skipped even if it's enabled",
+              "takesValue": true
+            },
+            {
+              "name": "--antivirus",
+              "description": "Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteBucket",
+          "description": "Delete a storage bucket by its unique ID",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Bucket unique ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listFiles",
+          "description": "Get a list of all the user files. You can use the query params to filter your results. On admin mode, this endpoint will return a list of all of the project's files. [Learn more about different API...",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of files to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the file used as the starting point for the query, excluding the file itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagination](https...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createFile",
+          "description": "Create a new file. Before using this route, you should create a new bucket resource using either a [server integration](/docs/server/database#storageCreateBucket) API or directly from your Appwrite...",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--file",
+              "description": "Binary file",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default only the current user is granted with read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full lis...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default only the current user is granted with write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full l...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFile",
+          "description": "Get a file by its unique ID. This endpoint response returns a JSON object with the file metadata",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateFile",
+          "description": "Update a file by its unique ID. Only users with write permissions have access to update this resource",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File unique ID",
+              "takesValue": true
+            },
+            {
+              "name": "--read",
+              "description": "An array of strings with read permissions. By default no user is granted with any read permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of avail...",
+              "takesValue": true
+            },
+            {
+              "name": "--write",
+              "description": "An array of strings with write permissions. By default no user is granted with any write permissions. [learn more about permissions](https://appwrite.io/docs/permissions) and get a full list of ava...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteFile",
+          "description": "Delete a file by its unique ID. Only users with write permissions have access to delete this resource",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFileDownload",
+          "description": "Get a file content by its unique ID. The endpoint response return with a 'Content-Disposition: attachment' header that tells the browser to start downloading the file to user downloads directory",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFilePreview",
+          "description": "Get a file preview image. Currently, this method supports preview for image files (jpg, png, and gif), other supported formats, like pdf, docs, slides, and spreadsheets, will return the file icon i...",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID",
+              "takesValue": true
+            },
+            {
+              "name": "--width",
+              "description": "Resize preview image width, Pass an integer between 0 to 4000",
+              "takesValue": true
+            },
+            {
+              "name": "--height",
+              "description": "Resize preview image height, Pass an integer between 0 to 4000",
+              "takesValue": true
+            },
+            {
+              "name": "--gravity",
+              "description": "Image crop gravity. Can be one of center,top-left,top,top-right,left,right,bottom-left,bottom,bottom-right",
+              "takesValue": true
+            },
+            {
+              "name": "--quality",
+              "description": "Preview image quality. Pass an integer between 0 to 100. Defaults to 100",
+              "takesValue": true
+            },
+            {
+              "name": "--borderWidth",
+              "description": "Preview image border in pixels. Pass an integer between 0 to 100. Defaults to 0",
+              "takesValue": true
+            },
+            {
+              "name": "--borderColor",
+              "description": "Preview image border color. Use a valid HEX color, no # is needed for prefix",
+              "takesValue": true
+            },
+            {
+              "name": "--borderRadius",
+              "description": "Preview image border radius in pixels. Pass an integer between 0 to 4000",
+              "takesValue": true
+            },
+            {
+              "name": "--opacity",
+              "description": "Preview image opacity. Only works with images having an alpha channel (like png). Pass a number between 0 to 1",
+              "takesValue": true
+            },
+            {
+              "name": "--rotation",
+              "description": "Preview image rotation in degrees. Pass an integer between -360 and 360",
+              "takesValue": true
+            },
+            {
+              "name": "--background",
+              "description": "Preview image background color. Only works with transparent images (png). Use a valid HEX color, no # is needed for prefix",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format type (jpeg, jpg, png, gif and webp)",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getFileView",
+          "description": "Get a file content by its unique ID. This endpoint is similar to the download method but returns with no  'Content-Disposition: attachment' header",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Storage bucket unique ID. You can create a new storage bucket using the Storage service [server integration](/docs/server/storage#createBucket)",
+              "takesValue": true
+            },
+            {
+              "name": "--fileId",
+              "description": "File ID",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "Output file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getUsage",
+          "description": "getUsage",
+          "flags": [
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getBucketUsage",
+          "description": "getBucketUsage",
+          "flags": [
+            {
+              "name": "--bucketId",
+              "description": "Bucket ID",
+              "takesValue": true
+            },
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teams",
+      "description": "The teams command allows you to group users of your project and to enable them to share read and write access to your project resources",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "Get a list of all the teams in which the current user is a member. You can use the parameters to filter your results.\n \n In admin mode, this endpoint returns a list of all the teams in the current ...",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of teams to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the team used as the starting point for the query, excluding the team itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagination](https...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "Create a new team. The user who creates the team will automatically be assigned as the owner of the team. Only the users with the owner role can invite new members, add new owners and delete or upd...",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Team name. Max length: 128 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--roles",
+              "description": "Array of strings. Use this param to set the roles in the team for the user who created it. The default role is **owner**. A role can be any string. Learn more about [roles and permissions](/docs/pe...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Get a team by its ID. All team members have read access for this resource",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update a team using its ID. Only members with the owner role can update the team",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "New team name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete a team using its ID. Only team members with the owner role can delete the team",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "listLogs",
+          "description": "Get the team activity logs list by its unique ID",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getMemberships",
+          "description": "Use this endpoint to list a team's members using the team's ID. All team members have read access to this endpoint",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of memberships to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the membership used as the starting point for the query, excluding the membership itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagin...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "createMembership",
+          "description": "Invite a new member to join your team. If initiated from the client SDK, an email with a link to join the team will be sent to the member's email address and an account will be created for them sho...",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--email",
+              "description": "Email of the new team member",
+              "takesValue": true
+            },
+            {
+              "name": "--roles",
+              "description": "Array of strings. Use this param to set the user roles in the team. A role can be any string. Learn more about [roles and permissions](/docs/permissions). Maximum of 100 roles are allowed, each 32 ...",
+              "takesValue": true
+            },
+            {
+              "name": "--url",
+              "description": "URL to redirect the user back to your app from the invitation email.  Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https:...",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "Name of the new team member. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getMembership",
+          "description": "Get a team member by the membership unique id. All team members have read access for this resource",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--membershipId",
+              "description": "Membership ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateMembershipRoles",
+          "description": "Modify the roles of a team member. Only team members with the owner role have access to this endpoint. Learn more about [roles and permissions](/docs/permissions)",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--membershipId",
+              "description": "Membership ID",
+              "takesValue": true
+            },
+            {
+              "name": "--roles",
+              "description": "An array of strings. Use this param to set the user's roles in the team. A role can be any string. Learn more about [roles and permissions](https://appwrite.io/docs/permissions). Maximum of 100 rol...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteMembership",
+          "description": "This endpoint allows a user to leave a team or for a team owner to delete the membership of any other team member. You can also use this endpoint to delete a user membership even if it is not accepted",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--membershipId",
+              "description": "Membership ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateMembershipStatus",
+          "description": "Use this endpoint to allow a user to accept an invitation to join a team after being redirected back to your app from the invitation email received by the user.  If the request is successful, a ses...",
+          "flags": [
+            {
+              "name": "--teamId",
+              "description": "Team ID",
+              "takesValue": true
+            },
+            {
+              "name": "--membershipId",
+              "description": "Membership ID",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "Secret key",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "description": "The users command allows you to manage your project users",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "Get a list of all the project's users. You can use the query params to filter your results",
+          "flags": [
+            {
+              "name": "--search",
+              "description": "Search term to filter your list results. Max length: 256 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of users to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this param to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            },
+            {
+              "name": "--cursor",
+              "description": "ID of the user used as the starting point for the query, excluding the user itself. Should be used for efficient pagination when working with large sets of data. [learn more about pagination](https...",
+              "takesValue": true
+            },
+            {
+              "name": "--cursorDirection",
+              "description": "Direction of the cursor, can be either 'before' or 'after'",
+              "takesValue": true
+            },
+            {
+              "name": "--orderType",
+              "description": "Order result by ASC or DESC order",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "Create a new user",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID. Choose your own unique ID or pass the string \"\" to auto generate it. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "User password. Must be at least 8 chars",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "User name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getUsage",
+          "description": "getUsage",
+          "flags": [
+            {
+              "name": "--range",
+              "description": "Date range",
+              "takesValue": true
+            },
+            {
+              "name": "--provider",
+              "description": "Provider Name",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Get a user by its unique ID"
+        },
+        {
+          "name": "delete",
+          "description": "Delete a user by its unique ID, thereby releasing it's ID. Since ID is released and can be reused, all user-related resources like documents or storage files should be deleted before user deletion...."
+        },
+        {
+          "name": "updateEmail",
+          "description": "Update the user email by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--email",
+              "description": "User email",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getLogs",
+          "description": "Get the user activity logs list by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Maximum number of logs to return in response. By default will return maximum 25 results. Maximum of 100 results allowed per request",
+              "takesValue": true
+            },
+            {
+              "name": "--offset",
+              "description": "Offset value. The default value is 0. Use this value to manage pagination. [learn more about pagination](https://appwrite.io/docs/pagination)",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getMemberships",
+          "description": "Get the user membership list by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateName",
+          "description": "Update the user name by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "User name. Max length: 128 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePassword",
+          "description": "Update the user password by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "New user password. Must be at least 8 chars",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePhone",
+          "description": "Update the user phone by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--number",
+              "description": "User phone number",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getPrefs",
+          "description": "Get the user preferences by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePrefs",
+          "description": "Update the user preferences by its unique ID. The object you pass is stored as is, and replaces any previous value. The maximum allowed prefs size is 64kB and throws error if exceeded",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--prefs",
+              "description": "Prefs key-value JSON object",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "getSessions",
+          "description": "Get the user sessions list by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteSessions",
+          "description": "Delete all user's sessions by using the user's unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deleteSession",
+          "description": "Delete a user sessions by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--sessionId",
+              "description": "Session ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateStatus",
+          "description": "Update the user status by its unique ID. Use this endpoint as an alternative to deleting a user if you want to keep user's ID reserved",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--status",
+              "description": "User Status. To activate the user pass 'true' and to block the user pass 'false'",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updateEmailVerification",
+          "description": "Update the user email verification status by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--emailVerification",
+              "description": "User email verification status",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "updatePhoneVerification",
+          "description": "Update the user phone verification status by its unique ID",
+          "flags": [
+            {
+              "name": "--userId",
+              "description": "User ID",
+              "takesValue": true
+            },
+            {
+              "name": "--phoneVerification",
+              "description": "User phone verification status",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "client",
+      "description": "The client command allows you to configure your CLI",
+      "flags": [
+        {
+          "name": "--selfSigned",
+          "description": "Configure the CLI to use a self-signed certificate ( true or false )",
+          "takesValue": true
+        },
+        {
+          "name": "--endpoint",
+          "description": "Set your Apwrite server endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--projectId",
+          "description": "Set your Apwrite project ID",
+          "takesValue": true
+        },
+        {
+          "name": "--key",
+          "description": "Set your Apwrite server's API key",
+          "takesValue": true
+        },
+        {
+          "name": "--debug",
+          "description": "Print CLI debug information"
+        },
+        {
+          "name": "--reset",
+          "description": "Reset the CLI configuration"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--verbose",
+      "description": "Show complete error log"
+    },
+    {
+      "name": "--json",
+      "description": "Output in JSON format"
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

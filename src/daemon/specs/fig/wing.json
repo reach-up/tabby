@@ -1,0 +1,55 @@
+{
+  "name": "wing",
+  "description": "wing command",
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "Runs a Wing executable in the Wing Console",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "compile",
+      "description": "Compiles a Wing program",
+      "flags": [
+        {
+          "name": "--out-dir",
+          "description": "Output directory",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--target",
+          "description": "Target platform (options: 'tf-aws', 'sim')",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrades the Wing toolchain to the latest version",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ]
+}

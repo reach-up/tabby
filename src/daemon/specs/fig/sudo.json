@@ -1,0 +1,23 @@
+{
+  "name": "sudo",
+  "description": "Execute a command as the superuser or another user",
+  "flags": [
+    {
+      "name": "--group",
+      "description": "Run command as the specified group name or ID",
+      "shorthand": "-g",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--user",
+      "description": "Run command as specified user name or ID",
+      "shorthand": "-u",
+      "takesValue": true
+    }
+  ]
+}

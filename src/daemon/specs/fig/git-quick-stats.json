@@ -1,0 +1,111 @@
+{
+  "name": "git-quick-stats",
+  "description": "Git quick statistics is a simple and efficient way to access various statistics in git repository",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for git-quick-stats",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--suggest-reviewers",
+      "description": "Show the best people to contact to review code",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--detailed-git-stats",
+      "description": "Give a detailed list of git stats",
+      "shorthand": "-T"
+    },
+    {
+      "name": "---git-stats-by-branch",
+      "description": "Show detailed list of git stats by branch",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--changelogs",
+      "description": "Show changelogs",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--changelogs-by-author",
+      "description": "Show changelogs by author",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--my-daily-stats",
+      "description": "Show your current daily stats",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--my-csv-output-by-branch-stats",
+      "description": "Output daily stats by branch in CSV format",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--json-output",
+      "description": "Save git log as a JSON formatted file to a specified area",
+      "shorthand": "-j"
+    },
+    {
+      "name": "--branch-tree",
+      "description": "Show an ASCII graph of the git repo branch history",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--branches-by-date",
+      "description": "Show branches by date",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--contributors",
+      "description": "See a list of everyone who contributed to the repo",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--commits-per-author",
+      "description": "Displays a list of commits per author",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--commits-per-day",
+      "description": "Displays a list of commits per day",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--commits-by-month",
+      "description": "Displays a list of commits per month",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--commits-by-year",
+      "description": "Displays a list of commits per year",
+      "shorthand": "-Y"
+    },
+    {
+      "name": "--commits-by-weekday",
+      "description": "Displays a list of commits per weekday",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--commits-by-hour",
+      "description": "Displays a list of commits per hour",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--commits-by-author-by-hour",
+      "description": "Displays a list of commits per hour by author",
+      "shorthand": "-A"
+    },
+    {
+      "name": "--commits-by-timezone",
+      "description": "Displays a list of commits per timezone",
+      "shorthand": "-z"
+    },
+    {
+      "name": "--commits-by-author-by-timezone",
+      "description": "Displays a list of commits per timezone by author",
+      "shorthand": "-Z"
+    }
+  ]
+}

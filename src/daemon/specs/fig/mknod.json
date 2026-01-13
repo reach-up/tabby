@@ -1,0 +1,33 @@
+{
+  "name": "mknod",
+  "description": "Create device special file",
+  "subcommands": [
+    {
+      "name": "c",
+      "description": "Create (c)haracter device"
+    },
+    {
+      "name": "b",
+      "description": "Create (b)lock device"
+    }
+  ],
+  "flags": [
+    {
+      "name": "-F",
+      "description": "Format",
+      "takesValue": true,
+      "values": [
+        "native",
+        "386bsd",
+        "4bsd",
+        "bsdos",
+        "freebsd",
+        "hpux",
+        "isc",
+        "linux",
+        "netbsd",
+        "npux"
+      ]
+    }
+  ]
+}

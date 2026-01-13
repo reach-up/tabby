@@ -1,0 +1,64 @@
+{
+  "name": "dateseq",
+  "description": "Nifty command line date and time utilities; fast date calculations and conversion in the shell",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Print help and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print version and exit",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--quiet",
+      "description": "Suppress message about date/time and duration parse errors and fix-ups",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--format",
+      "description": "Output format. This can either be a specifier string (similar to 's FMT) or the name of a calendar",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--input-format",
+      "description": "Input format, can be used multiple times. Each date/time will be passed to the input format parsers in the order they are given, if a date/time can be read successfully with a given input format sp...",
+      "shorthand": "-i",
+      "takesValue": true
+    },
+    {
+      "name": "--base",
+      "description": "For underspecified input use DT as a fallback to fill in missing fields. Also used for ambiguous format specifiers to position their range on the absolute time line. Must be a date/time in ISO8601 ...",
+      "shorthand": "-b",
+      "takesValue": true
+    },
+    {
+      "name": "--backslash-escapes",
+      "description": "Enable interpretation of backslash escapes in the output and input format specifier strings",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--locale",
+      "description": "Format results according to LOCALE, this would only affect month and weekday names",
+      "takesValue": true
+    },
+    {
+      "name": "--skip",
+      "description": "Skip weekdays specified by WEEKDAY. WEEKDAY can be a single weekday (Mon, Tue, etc.), and to skip several days the --skip option can be used multiple times. WEEKDAY can also be a comma-separated li...",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--alt-inc",
+      "description": "Alternative increment to use when a date is hit that is skipped as per --skip. This increment will be applied until a non-skipped date is reached. The special case `0' (default) deactivates alterna...",
+      "takesValue": true
+    },
+    {
+      "name": "--compute-from-last",
+      "description": "Compute a start value from LAST using INCREMENT. This option has an effect only when INCREMENT is not a divisor of the duration between FIRST and LAST. In such case, an alternative FIRST will be co..."
+    }
+  ]
+}

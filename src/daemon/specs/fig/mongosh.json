@@ -1,0 +1,130 @@
+{
+  "name": "mongosh",
+  "description": "The MongoDB Shell, mongosh  is a fully functional JavaScript and Node.js 14.x REPL environment for interacting with MongoDB deployments",
+  "flags": [
+    {
+      "name": "--version",
+      "description": "View your current mongosh version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--shell",
+      "description": "Enables the shell interface. If you invoke the mongosh command and specify a JavaScript file as an argument, or use --eval to specify JavaScript on the command line, the --shell option provides the..."
+    },
+    {
+      "name": "--eval",
+      "description": "Evaluates a JavaScript expression that is specified as an argument. mongosh does not load its own environment when evaluating code. As a result many options of the shell environment are not availab...",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Returns information on the options and use of the MongoDB Shell",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--authenticationDatabase",
+      "description": "Specifies the authentication database where the specified --username has been created. See Authentication Database",
+      "takesValue": true
+    },
+    {
+      "name": "--gssapiHostName",
+      "description": "Specify the hostname of a service using GSSAPI/Kerberos. Only required if the hostname of a machine does not match the hostname resolved by DNS",
+      "takesValue": true
+    },
+    {
+      "name": "--gssapiServiceName",
+      "description": "Specify the name of the service using GSSAPI/Kerberos. Only required if the service does not use the default name of mongodb",
+      "takesValue": true
+    },
+    {
+      "name": "--password",
+      "description": "Specifies a password with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the --username and --authenticationDatabase options",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--username",
+      "description": "Specifies a username with which to authenticate to a MongoDB database that uses authentication. Use in conjunction with the --password and --authenticationDatabase options",
+      "shorthand": "-u",
+      "takesValue": true
+    },
+    {
+      "name": "--retryWrites",
+      "description": "Enables retryable writes as the default for sessions in the MongoDB Shell"
+    },
+    {
+      "name": "--authenticationMechanism",
+      "description": "Specifies the authentication mechanism the MongoDB Shell uses to authenticate to the mongod or mongos",
+      "takesValue": true,
+      "values": [
+        "SCRAM-SHA-1",
+        "SCRAM-SHA-256",
+        "MONGODB-X509",
+        "GSSAPI (Kerberos)",
+        "PLAIN (LDAP SASL)"
+      ]
+    },
+    {
+      "name": "--nodb",
+      "description": "Prevents the shell from connecting to any database instances"
+    },
+    {
+      "name": "--norc",
+      "description": "Prevents the shell from sourcing and evaluating ~/.mongoshrc.js on startup"
+    },
+    {
+      "name": "--quiet",
+      "description": "Skips all messages during startup (such as welcome messages and startup warnings) and goes directly to the prompt"
+    },
+    {
+      "name": "--verbose",
+      "description": "Increases the verbosity of the shell output during the connection process and when running commands"
+    },
+    {
+      "name": "--port",
+      "description": "Specifies the port where the mongod or mongos instance is listening. If --port is not specified, the MongoDB Shell attempts to connect to port 27017",
+      "takesValue": true,
+      "values": [
+        "27017"
+      ]
+    },
+    {
+      "name": "--tls",
+      "description": "Enables connection to a mongod or mongos that has TLS SSL support enabled"
+    },
+    {
+      "name": "--tlsAllowInvalidHostnames",
+      "description": "Disables the validation of the hostnames in the certificate presented by the mongod/mongos instance. Allows the MongoDB Shell to connect to MongoDB instances even if the hostname in the server cert..."
+    },
+    {
+      "name": "--tlsAllowInvalidCertificates",
+      "description": "Bypasses the validation checks for the certificates presented by the mongod/mongos instance and allows connections to servers that present invalid certificates"
+    },
+    {
+      "name": "--tlsDisabledProtocols",
+      "description": "Disables the specified TLS protocols",
+      "takesValue": true,
+      "values": [
+        "TLS1_0",
+        "TLS1_1",
+        "TLS1_2",
+        "TLS1_3"
+      ]
+    },
+    {
+      "name": "--tlsCAFile",
+      "description": "Specifies the .pem file that contains the root certificate chain from the Certificate Authority. This file is used to validate the certificate presented by the mongod/mongos instance",
+      "takesValue": true
+    },
+    {
+      "name": "--tlsCRLFile",
+      "description": "Specifies the .pem file that contains the root certificate chain from the Certificate Authority. This file is used to validate the certificate presented by the mongod/mongos instance",
+      "takesValue": true
+    },
+    {
+      "name": "--tlsCertificateKeyFile",
+      "description": "Enables connection to a mongod or mongos that has TLS SSL support enabled",
+      "takesValue": true
+    }
+  ]
+}

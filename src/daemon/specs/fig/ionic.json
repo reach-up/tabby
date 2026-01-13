@@ -1,0 +1,1288 @@
+{
+  "name": "ionic",
+  "description": "The Ionic command-line interface (CLI) is the go-to tool for developing Ionic apps",
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Build web assets and prepare your app for any platform targets",
+      "flags": [
+        {
+          "name": "--engine",
+          "description": "Target engine (e.g. browser, cordova)",
+          "takesValue": true,
+          "values": [
+            "browser",
+            "cordova"
+          ]
+        },
+        {
+          "name": "--platform",
+          "description": "Target platform on chosen engine (e.g. ios, android)",
+          "takesValue": true,
+          "values": [
+            "ios",
+            "android"
+          ]
+        },
+        {
+          "name": "--prod",
+          "description": "Flag to use the production configuration"
+        },
+        {
+          "name": "--configuration",
+          "description": "Specify the configuration to use",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--source-map",
+          "description": "Output source maps"
+        },
+        {
+          "name": "--watch",
+          "description": "Rebuild when files change"
+        }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Enables tab-completion for Ionic CLI commands"
+    },
+    {
+      "name": "docs",
+      "description": "Open the Ionic documentation website",
+      "flags": [
+        {
+          "name": "--browser",
+          "description": "Specifies the browser to use (safari, firefox, google chrome)",
+          "shorthand": "-w",
+          "takesValue": true,
+          "values": [
+            "safari",
+            "firefox",
+            "google chrome"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Print project, system, and environment information",
+      "flags": [
+        {
+          "name": "--json",
+          "description": "Print system/environment info in JSON format"
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Initialize existing projects with Ionic",
+      "flags": [
+        {
+          "name": "--type",
+          "description": "Type of project (e.g. angular, react, vue, custom)",
+          "takesValue": true,
+          "values": [
+            "angular",
+            "react",
+            "vue",
+            "custom"
+          ]
+        },
+        {
+          "name": "--force",
+          "description": "Initialize even if a project already exists",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--multi-app",
+          "description": "Initialize a multi-app project"
+        },
+        {
+          "name": "--project-id",
+          "description": "Specify a slug for your app",
+          "takesValue": true
+        },
+        {
+          "name": "--default",
+          "description": "Mark the initialized app as the default project"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "description": "Connect local apps to Ionic"
+    },
+    {
+      "name": "login",
+      "description": "Log in to Ionic"
+    },
+    {
+      "name": "logout",
+      "description": "Log out of Ionic"
+    },
+    {
+      "name": "repair",
+      "description": "Remove and recreate dependencies and generated files",
+      "flags": [
+        {
+          "name": "--cordova",
+          "description": "Only perform the repair steps for Cordova platforms and plugins"
+        }
+      ]
+    },
+    {
+      "name": "serve",
+      "description": "Start a local dev server for app dev/testing",
+      "flags": [
+        {
+          "name": "--external",
+          "description": "Host dev server on all network interfaces (i.e. --host=0.0.0.0)"
+        },
+        {
+          "name": "--host",
+          "description": "Use specific host for the dev server",
+          "takesValue": true
+        },
+        {
+          "name": "--port",
+          "description": "Use specific port for the dev server",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--public-host",
+          "description": "The host used for the browser or web view",
+          "takesValue": true
+        },
+        {
+          "name": "--no-livereload",
+          "description": "Do not spin up dev server--just serve files"
+        },
+        {
+          "name": "--lab-host",
+          "description": "Use specific host for Ionic Lab server",
+          "takesValue": true
+        },
+        {
+          "name": "--lab-port",
+          "description": "Use specific port for Ionic Lab server",
+          "takesValue": true
+        },
+        {
+          "name": "--no-open",
+          "description": "Do not open a browser window"
+        },
+        {
+          "name": "--browser",
+          "description": "Specifies the browser to use (safari, firefox, google chrome)",
+          "shorthand": "-w",
+          "takesValue": true,
+          "values": [
+            "safari",
+            "firefox",
+            "google chrome"
+          ]
+        },
+        {
+          "name": "--browseroption",
+          "description": "Specifies a path to open to (/#/tab/dash)",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--lab",
+          "description": "Test your apps on multiple platform types in the browser",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--ssl",
+          "description": "Use HTTPS for the dev server"
+        },
+        {
+          "name": "--prod",
+          "description": "Flag to use the production configuration"
+        },
+        {
+          "name": "--consolelogs",
+          "description": "Print app console logs to the terminal"
+        },
+        {
+          "name": "--consolelogs-port",
+          "description": "Use specific port for console logs server",
+          "takesValue": true
+        },
+        {
+          "name": "--configuration",
+          "description": "Specify the configuration to use",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--source-map",
+          "description": "Output sourcemaps"
+        }
+      ]
+    },
+    {
+      "name": "signup",
+      "description": "Create an Ionic account"
+    },
+    {
+      "name": "start",
+      "description": "Create a new project",
+      "flags": [
+        {
+          "name": "--list",
+          "description": "List available starter templates",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--type",
+          "description": "Type of project to start (e.g. vue, angular, react, ionic-angular, ionic1)",
+          "takesValue": true,
+          "values": [
+            "vue",
+            "angular",
+            "react",
+            "ionic-angular",
+            "ionic1"
+          ]
+        },
+        {
+          "name": "--cordova",
+          "description": "Include Cordova integration"
+        },
+        {
+          "name": "--capacitor",
+          "description": "Include Capacitor integration"
+        },
+        {
+          "name": "--no-deps",
+          "description": "Do not install npm/yarn dependencies"
+        },
+        {
+          "name": "--no-git",
+          "description": "Do not initialize a git repo"
+        },
+        {
+          "name": "--link",
+          "description": "Connect your new app to Ionic"
+        },
+        {
+          "name": "--id",
+          "description": "Specify an Ionic App ID to link",
+          "takesValue": true
+        },
+        {
+          "name": "--project-id",
+          "description": "Specify a slug for your app (used for the directory name and package name)",
+          "takesValue": true
+        },
+        {
+          "name": "--package-id",
+          "description": "Specify the bundle ID/application ID for your app (reverse-DNS notation)",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "Config commands for Ionic",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Print config values",
+          "flags": [
+            {
+              "name": "--global",
+              "description": "Use global CLI config",
+              "shorthand": "-g"
+            },
+            {
+              "name": "--json",
+              "description": "Output config values in JSON"
+            },
+            {
+              "name": "--root",
+              "description": "Operate on root of ionic.config.json"
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "description": "Set config values",
+          "flags": [
+            {
+              "name": "--global",
+              "description": "Use global CLI config",
+              "shorthand": "-g"
+            },
+            {
+              "name": "--json",
+              "description": "Always interpret value as JSON"
+            },
+            {
+              "name": "--force",
+              "description": "Always overwrite existing values"
+            },
+            {
+              "name": "--root",
+              "description": "Operate on root of ./ionic.config.json"
+            }
+          ]
+        },
+        {
+          "name": "unset",
+          "description": "Delete config values",
+          "flags": [
+            {
+              "name": "--global",
+              "description": "Use global CLI config",
+              "shorthand": "-g"
+            },
+            {
+              "name": "--root",
+              "description": "Operate on root of ./ionic.config.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "capacitor",
+      "description": "Capacitor commands Ionic",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Add a native platform to your Ionic project"
+        },
+        {
+          "name": "build",
+          "description": "Build an Ionic project for a given platform",
+          "flags": [
+            {
+              "name": "--no-build",
+              "description": "Do not invoke Ionic build"
+            },
+            {
+              "name": "--no-open",
+              "description": "Do not invoke Capacitor open"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "-c",
+              "description": "Specify the configuration to use"
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--watch",
+              "description": "Rebuild when files change"
+            }
+          ]
+        },
+        {
+          "name": "copy",
+          "description": "Copy web assets to native platforms",
+          "flags": [
+            {
+              "name": "--no-build",
+              "description": "Do not invoke an Ionic build"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "-c",
+              "description": "Specify the configuration to use"
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--watch",
+              "description": "Rebuild when files change"
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "description": "Open the IDE for a given native platform project"
+        },
+        {
+          "name": "run",
+          "description": "Run an Ionic project on a connected device",
+          "flags": [
+            {
+              "name": "--list",
+              "description": "List all available targets"
+            },
+            {
+              "name": "--target",
+              "description": "Deploy to a specific device by its ID (use --list to see all)",
+              "takesValue": true
+            },
+            {
+              "name": "--open",
+              "description": "Open native IDE instead of using capacitor run"
+            },
+            {
+              "name": "--no-build",
+              "description": "Do not invoke Ionic build"
+            },
+            {
+              "name": "--external",
+              "description": "Host dev server on all network interfaces (i.e. --host=0.0.0.0)"
+            },
+            {
+              "name": "--host",
+              "description": "Use specific host for the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--port",
+              "description": "Use specific port for the dev server",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--public-host",
+              "description": "The host used for the browser or web view",
+              "takesValue": true
+            },
+            {
+              "name": "--livereload",
+              "description": "Spin up dev server to live-reload www files",
+              "shorthand": "-l"
+            },
+            {
+              "name": "--livereload-url",
+              "description": "Provide a custom URL to the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--watch",
+              "description": "Rebuild when files change"
+            }
+          ]
+        },
+        {
+          "name": "sync",
+          "description": "Sync (copy + update) an Ionic project",
+          "flags": [
+            {
+              "name": "--no-build",
+              "description": "Do not invoke an Ionic build"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--watch",
+              "description": "Rebuild when files change"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update Capacitor native platforms, install Capacitor/Cordova plugins"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "description": "AppFlow deploy commands for Ionic",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Adds Appflow Deploy to the project",
+          "flags": [
+            {
+              "name": "--app-id",
+              "description": "Your Appflow app ID",
+              "takesValue": true
+            },
+            {
+              "name": "--channel-name",
+              "description": "The channel to check for updates from",
+              "takesValue": true
+            },
+            {
+              "name": "--update-method",
+              "description": "The update method that dictates the behavior of the plugin",
+              "takesValue": true
+            },
+            {
+              "name": "--max-store",
+              "description": "The maximum number of downloaded versions to store on the device",
+              "takesValue": true
+            },
+            {
+              "name": "--min-background-duration",
+              "description": "The minimum duration after which the app checks for an update in the background",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "build",
+          "description": "Create a deploy build on Appflow",
+          "flags": [
+            {
+              "name": "--environment",
+              "description": "The group of environment variables exposed to your build",
+              "takesValue": true
+            },
+            {
+              "name": "--channel",
+              "description": "The channel you want to auto deploy the build to. This can be repeated multiple times if multiple channels need to be specified",
+              "takesValue": true
+            },
+            {
+              "name": "--commit",
+              "description": "Commit (defaults to HEAD)",
+              "takesValue": true
+            },
+            {
+              "name": "--skip-download",
+              "description": "Skip downloading build artifacts after command succeeds"
+            }
+          ]
+        },
+        {
+          "name": "configure",
+          "description": "Overrides Appflow Deploy configuration",
+          "flags": [
+            {
+              "name": "--app-id",
+              "description": "Your Appflow app ID",
+              "takesValue": true
+            },
+            {
+              "name": "--channel-name",
+              "description": "The channel to check for updates from",
+              "takesValue": true
+            },
+            {
+              "name": "--update-method",
+              "description": "The update method that dictates the behavior of the plugin",
+              "takesValue": true
+            },
+            {
+              "name": "--max-store",
+              "description": "The maximum number of downloaded versions to store on the device",
+              "takesValue": true
+            },
+            {
+              "name": "--min-background-duration",
+              "description": "The minimum duration after which the app checks for an update in the background",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "manifest",
+          "description": "Generates a manifest file for the deploy service from a built app directory"
+        }
+      ]
+    },
+    {
+      "name": "git",
+      "description": "Git commands for Ionic",
+      "subcommands": [
+        {
+          "name": "remote",
+          "description": "Adds/updates the Appflow git remote to your local Ionic app"
+        }
+      ]
+    },
+    {
+      "name": "package",
+      "description": "Package commands for Ionic",
+      "subcommands": [
+        {
+          "name": "build",
+          "description": "Create a package build on Appflow",
+          "flags": [
+            {
+              "name": "--signing-certificate",
+              "description": "Signing certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--environment",
+              "description": "The group of environment variables exposed to your build",
+              "takesValue": true
+            },
+            {
+              "name": "--native-config",
+              "description": "The group of native config variables exposed to your build",
+              "takesValue": true
+            },
+            {
+              "name": "--destination",
+              "description": "The configuration to deploy the build artifact to the app store",
+              "takesValue": true
+            },
+            {
+              "name": "--commit",
+              "description": "Commit (defaults to HEAD)",
+              "takesValue": true
+            },
+            {
+              "name": "--build-stack",
+              "description": "Target platform (\"Android\", \"iOS - Xcode 11 (Preferred)\", \"iOS - Xcode 10\")",
+              "takesValue": true,
+              "values": [
+                "Android",
+                "iOS - Xcode 11 (Preferred)",
+                "iOS - Xcode 10"
+              ]
+            },
+            {
+              "name": "--build-file-name",
+              "description": "The name for the downloaded build file",
+              "takesValue": true
+            },
+            {
+              "name": "--ipa-name",
+              "description": "The name for the downloaded ipa file",
+              "takesValue": true
+            },
+            {
+              "name": "--dsym-name",
+              "description": "The name for the downloaded dsym file",
+              "takesValue": true
+            },
+            {
+              "name": "--apk-name",
+              "description": "The name for the downloaded apk file",
+              "takesValue": true
+            },
+            {
+              "name": "--aab-name",
+              "description": "The name for the downloaded aab file",
+              "takesValue": true
+            },
+            {
+              "name": "--artifact-type",
+              "description": "The artifact type (aab, apk, ipa, dsym)",
+              "takesValue": true,
+              "values": [
+                "aab",
+                "apl",
+                "ipa",
+                "dysm"
+              ]
+            },
+            {
+              "name": "--skip-download",
+              "description": "Skip downloading build artifacts after command succeeds"
+            }
+          ]
+        },
+        {
+          "name": "deploy",
+          "description": "Deploys a binary to a destination, such as an app store using Appflow"
+        }
+      ]
+    },
+    {
+      "name": "ssl",
+      "description": "SSL commands for Ionic",
+      "subcommands": [
+        {
+          "name": "generate",
+          "description": "Generates an SSL key & certificate",
+          "flags": [
+            {
+              "name": "--key-path",
+              "description": "Destination of private key file",
+              "takesValue": true
+            },
+            {
+              "name": "--cert-path",
+              "description": "Destination of certificate file",
+              "takesValue": true
+            },
+            {
+              "name": "--country-name",
+              "description": "The country name (C) of the SSL certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--state-or-province-name",
+              "description": "The state or province name (ST) of the SSL certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--locality-name",
+              "description": "The locality name (L) of the SSL certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--organization-name",
+              "description": "The organization name (O) of the SSL certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--common-name",
+              "description": "The common name (CN) of the SSL certificate",
+              "takesValue": true
+            },
+            {
+              "name": "--bits",
+              "description": "Number of bits in the key",
+              "shorthand": "-b",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ssh",
+      "description": "SSH commands for Ionic",
+      "subcommands": [
+        {
+          "name": "add",
+          "description": "Add an SSH public key to Ionic",
+          "flags": [
+            {
+              "name": "--use",
+              "description": "Use the newly added key as your default SSH key for Ionic"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete an SSH public key from Ionic"
+        },
+        {
+          "name": "generate",
+          "description": "Generates a private and public SSH key pair",
+          "flags": [
+            {
+              "name": "--type",
+              "description": "The type of key to generate: ecdsa, ed25519, rsa",
+              "shorthand": "-t",
+              "takesValue": true,
+              "values": [
+                "ecdsa",
+                "ed25519",
+                "rsa"
+              ]
+            },
+            {
+              "name": "--bits",
+              "description": "Number of bits in the key",
+              "shorthand": "-b",
+              "takesValue": true
+            },
+            {
+              "name": "--annotation",
+              "description": "Annotation (comment) in public key. Your Ionic email address will be used",
+              "shorthand": "-C",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List your SSH public keys on Ionic",
+          "flags": [
+            {
+              "name": "--json",
+              "description": "Output SSH keys in JSON"
+            }
+          ]
+        },
+        {
+          "name": "setup",
+          "description": "Setup your Ionic SSH keys automatically"
+        },
+        {
+          "name": "use",
+          "description": "Set your active Ionic SSH key"
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "description": "Doctor commands for Ionic",
+      "subcommands": [
+        {
+          "name": "check",
+          "description": "Check the health of your Ionic project"
+        },
+        {
+          "name": "list",
+          "description": "List all issues and their identifiers"
+        },
+        {
+          "name": "treat",
+          "description": "Attempt to fix issues in your Ionic project"
+        }
+      ]
+    },
+    {
+      "name": "integrations",
+      "description": "Integration commands for Ionic",
+      "subcommands": [
+        {
+          "name": "disable",
+          "description": "Disable an integration"
+        },
+        {
+          "name": "enable",
+          "description": "Add & enable integrations to your app",
+          "flags": [
+            {
+              "name": "--add",
+              "description": "Download and add the integration even if enabled"
+            },
+            {
+              "name": "--root",
+              "description": "Specify an alternative destination to download into when adding",
+              "takesValue": true
+            },
+            {
+              "name": "--quiet",
+              "description": "Less verbose output, ignore integration errors"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List available and active integrations in your app"
+        }
+      ]
+    },
+    {
+      "name": "enterprise",
+      "description": "Enterprise commands for Ionic",
+      "subcommands": [
+        {
+          "name": "register",
+          "description": "Register your Product Key with this app",
+          "flags": [
+            {
+              "name": "--app-id",
+              "description": "The Ionic App ID",
+              "takesValue": true
+            },
+            {
+              "name": "--key",
+              "description": "The Product Key",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cordova",
+      "description": "Cordova commands for Ionic",
+      "subcommands": [
+        {
+          "name": "build",
+          "description": "Use Cordova to build for Android and iOS platform targets",
+          "flags": [
+            {
+              "name": "--no-build",
+              "description": "Do not invoke an Ionic build"
+            },
+            {
+              "name": "--debug",
+              "description": "Mark as a debug build"
+            },
+            {
+              "name": "--release",
+              "description": "Mark as a release build"
+            },
+            {
+              "name": "--device",
+              "description": "Deploy build to a device"
+            },
+            {
+              "name": "--emulator",
+              "description": "Deploy build to an emulator"
+            },
+            {
+              "name": "--buildConfig",
+              "description": "Use the specified build configuration",
+              "takesValue": true
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            }
+          ]
+        },
+        {
+          "name": "compile",
+          "description": "Compile native platform code",
+          "flags": [
+            {
+              "name": "--debug",
+              "description": "Mark as a debug build"
+            },
+            {
+              "name": "--release",
+              "description": "Mark as a release build"
+            },
+            {
+              "name": "--device",
+              "description": "Deploy build to a device"
+            },
+            {
+              "name": "--emulator",
+              "description": "Deploy build to an emulator"
+            },
+            {
+              "name": "--buildConfig",
+              "description": "Use the specified build configuration",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "emulate",
+          "description": "Emulate an Ionic project on a simulator/emulator",
+          "flags": [
+            {
+              "name": "--list",
+              "description": "List all available targets"
+            },
+            {
+              "name": "--no-build",
+              "description": "Do not invoke Ionic build"
+            },
+            {
+              "name": "--external",
+              "description": "Host dev server on all network interfaces (i.e. --host=0.0.0.0)"
+            },
+            {
+              "name": "--host",
+              "description": "Use specific host for the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--port",
+              "description": "Use specific port for the dev server",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--public-host",
+              "description": "The host used for the browser or web view",
+              "takesValue": true
+            },
+            {
+              "name": "--livereload",
+              "description": "Spin up dev server to live-reload www files",
+              "shorthand": "-l"
+            },
+            {
+              "name": "--livereload-url",
+              "description": "Provide a custom URL to the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--debug",
+              "description": "Mark as a debug build"
+            },
+            {
+              "name": "--release",
+              "description": "Mark as a release build"
+            },
+            {
+              "name": "--device",
+              "description": "Deploy build to a device"
+            },
+            {
+              "name": "--emulator",
+              "description": "Deploy build to an emulator"
+            },
+            {
+              "name": "--buildConfig",
+              "description": "Use the specified build configuration",
+              "takesValue": true
+            },
+            {
+              "name": "--target",
+              "description": "Deploy build to a device (use --list to see all)",
+              "takesValue": true
+            },
+            {
+              "name": "--no-native-run",
+              "description": "Do not use native-run to run the app; use Cordova instead"
+            },
+            {
+              "name": "--connect",
+              "description": "Tie the running app to the process"
+            },
+            {
+              "name": "--json",
+              "description": "Output targets in JSON"
+            },
+            {
+              "name": "--ssl",
+              "description": "Use HTTPS for the dev serve"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--consolelogs",
+              "description": "Print app console logs to the terminal"
+            },
+            {
+              "name": "--consolelogs-port",
+              "description": "Use specific port for console logs server",
+              "takesValue": true
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--buildconfig",
+              "description": "Use the specified build configuration",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "platform",
+          "description": "Manage Cordova platform targets",
+          "flags": [
+            {
+              "name": "--no-resources",
+              "description": "Do not pregenerate icons and splash screen resources (corresponds to add)"
+            }
+          ]
+        },
+        {
+          "name": "plugin",
+          "description": "Manage Cordova plugins",
+          "flags": [
+            {
+              "name": "--force",
+              "description": "Force overwrite the plugin if it exists (corresponds to add)"
+            },
+            {
+              "name": "--variable",
+              "description": "Specify plugin variables",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "prepare",
+          "description": "Copies assets to Cordova platforms, preparing them for native builds",
+          "flags": [
+            {
+              "name": "--no-build",
+              "description": "Do not invoke an Ionic build"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--source-map",
+              "description": "Output source maps"
+            },
+            {
+              "name": "--watch",
+              "description": "Rebuild when files change"
+            }
+          ]
+        },
+        {
+          "name": "requirements",
+          "description": "Checks and print out all the requirements for platforms"
+        },
+        {
+          "name": "resources",
+          "description": "Automatically create icon and splash screen resources",
+          "flags": [
+            {
+              "name": "--icon",
+              "description": "Generate icon resources",
+              "shorthand": "-i"
+            },
+            {
+              "name": "--splash",
+              "description": "Generate splash screen resources",
+              "shorthand": "-s"
+            }
+          ]
+        },
+        {
+          "name": "run",
+          "description": "Run an Ionic project on a connected device",
+          "flags": [
+            {
+              "name": "--list",
+              "description": "List all available targets"
+            },
+            {
+              "name": "--no-build",
+              "description": "Do not invoke Ionic build"
+            },
+            {
+              "name": "--external",
+              "description": "Host dev server on all network interfaces (i.e. --host=0.0.0.0)"
+            },
+            {
+              "name": "--host",
+              "description": "Use specific host for the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--port",
+              "description": "Use specific port for the dev server",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--public-host",
+              "description": "The host used for the browser or web view",
+              "takesValue": true
+            },
+            {
+              "name": "--livereload",
+              "description": "Spin up dev server to live-reload www files",
+              "shorthand": "-l"
+            },
+            {
+              "name": "--livereload-url",
+              "description": "Provide a custom URL to the dev server",
+              "takesValue": true
+            },
+            {
+              "name": "--debug",
+              "description": "Mark as a debug build"
+            },
+            {
+              "name": "--release",
+              "description": "Mark as a release build"
+            },
+            {
+              "name": "--device",
+              "description": "Deploy build to a device"
+            },
+            {
+              "name": "--emulator",
+              "description": "Deploy build to an emulator"
+            },
+            {
+              "name": "--buildConfig",
+              "description": "Use the specified build configuration",
+              "takesValue": true
+            },
+            {
+              "name": "--target",
+              "description": "Deploy build to a device (use --list to see all)",
+              "takesValue": true
+            },
+            {
+              "name": "--no-native-run",
+              "description": "Do not use native-run to run the app; use Cordova instead"
+            },
+            {
+              "name": "--connect",
+              "description": "Tie the running app to the process"
+            },
+            {
+              "name": "--json",
+              "description": "Output targets in JSON"
+            },
+            {
+              "name": "--ssl",
+              "description": "Use HTTPS for the dev server"
+            },
+            {
+              "name": "--prod",
+              "description": "Flag to use the production configuration"
+            },
+            {
+              "name": "--consolelogs",
+              "description": "Print app console logs to the terminal"
+            },
+            {
+              "name": "--consolelogs-port",
+              "description": "Use specific port for console logs server",
+              "takesValue": true
+            },
+            {
+              "name": "--configuration",
+              "description": "Specify the configuration to use",
+              "shorthand": "-c",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "grex",
+  "description": "Command-line tool for generating regular expressions from user-provided test cases",
+  "flags": [
+    {
+      "name": "--digits",
+      "description": "Converts any Unicode decimal digit to \\d",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--non-digits",
+      "description": "Converts any character which is not a Unicode decimal digit to \\D",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--spaces",
+      "description": "Converts any Unicode whitespace character to \\s",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--non-spaces",
+      "description": "Converts any character which is not a Unicode whitespace character to \\S",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--words",
+      "description": "Converts any Unicode word character to \\w",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--non-words",
+      "description": "Converts any character which is not a Unicode word character to \\W",
+      "shorthand": "-W"
+    },
+    {
+      "name": "--repetitions",
+      "description": "Detects repeated non-overlapping substrings and converts them to {min,max} quantifier notation",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--escape",
+      "description": "Replaces all non-ASCII characters with unicode escape sequences",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--with-surrogates",
+      "description": "Converts astral code points to surrogate pairs if --escape is set"
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Performs case-insensitive matching, letters match both upper and lower case",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--capture-groups",
+      "description": "Replaces non-capturing groups by capturing ones",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--colorize",
+      "description": "Provides syntax highlighting for the resulting regular expression",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--help",
+      "description": "Prints help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Prints version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--file",
+      "description": "Reads test cases on separate lines from a file",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--min-repetitions",
+      "description": "Specifies the minimum quantity of substring repetitions to be converted if --repetitions is set [default: 1]",
+      "takesValue": true,
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "name": "--min-substring-length",
+      "description": "Specifies the minimum length a repeated substring must have in order to be converted if --repetitions is set [default: 1]",
+      "takesValue": true,
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    }
+  ]
+}

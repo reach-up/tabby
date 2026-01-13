@@ -1,0 +1,62 @@
+{
+  "name": "xdg-mime",
+  "description": "Command line tool for querying information about file type handling and adding descriptions for new file types",
+  "subcommands": [
+    {
+      "name": "query",
+      "description": "Returns information related to file types"
+    },
+    {
+      "name": "default",
+      "description": "Ask the desktop environment to make application the default application for opening files of type mimetype"
+    },
+    {
+      "name": "install",
+      "description": "Adds the file type descriptions provided in mimetypes-file to the desktop environment",
+      "flags": [
+        {
+          "name": "--mode",
+          "description": "--mode",
+          "takesValue": true,
+          "values": [
+            "user",
+            "system"
+          ]
+        },
+        {
+          "name": "--novendor",
+          "description": "Disables xdg-mime checks that the mimetypes-file to be installed has a proper vendor prefix"
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Removes the file type descriptions provided in mimetypes-file and previously added with xdg-mime install from the desktop environment",
+      "flags": [
+        {
+          "name": "--mode",
+          "description": "--mode",
+          "takesValue": true,
+          "values": [
+            "user",
+            "system"
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show command synopsis"
+    },
+    {
+      "name": "--manual",
+      "description": "Show manual page"
+    },
+    {
+      "name": "--version",
+      "description": "Show the xdg-utils version information"
+    }
+  ]
+}

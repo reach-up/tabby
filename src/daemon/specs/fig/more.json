@@ -1,0 +1,56 @@
+{
+  "name": "more",
+  "description": "Opposite of less",
+  "flags": [
+    {
+      "name": "--silent",
+      "description": "Prompt with '[Press space to continue, 'q' to quit.]', and display '[Press 'h' for instructions.]' instead of ringing the bell when an illegal key is pressed",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--logical",
+      "description": "Do not pause after any line containing a ^L (form feed)",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--no-pause",
+      "description": "Count logical lines, rather than screen lines",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--print-over",
+      "description": "Instead, clear the whole screen and then display the text",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--clean-print",
+      "description": "Instead, paint each screen from the top, clearing the remainder of each line as it is displayed",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--squeeze",
+      "description": "Squeeze multiple blank lines into one",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--plain",
+      "description": "Silently ignored as backwards compatibility",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--lines",
+      "description": "Specify the number of lines per screenful",
+      "shorthand": "-n",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help text"
+    },
+    {
+      "name": "--version",
+      "description": "Display version information",
+      "shorthand": "-V"
+    }
+  ]
+}

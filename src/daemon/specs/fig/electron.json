@@ -1,0 +1,27 @@
+{
+  "name": "electron",
+  "description": "Build cross platform desktop apps with JavaScript, HTML and CSS",
+  "flags": [
+    {
+      "name": "--interactive",
+      "description": "Open a REPL to the main process",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--require",
+      "description": "Module to preload",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Print the version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--abi",
+      "description": "Print the Node ABI version",
+      "shorthand": "-a"
+    }
+  ]
+}

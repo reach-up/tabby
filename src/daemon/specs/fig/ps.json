@@ -1,0 +1,177 @@
+{
+  "name": "ps",
+  "description": "Report a snapshot of the current processes",
+  "flags": [
+    {
+      "name": "-A",
+      "description": "Select all processes"
+    },
+    {
+      "name": "-a",
+      "description": "Select all processes except both session leaders",
+      "takesValue": true
+    },
+    {
+      "name": "-d",
+      "description": "Select all processes except session leaders"
+    },
+    {
+      "name": "--deselect",
+      "description": "Select all processes except those that fulfill the specified conditions"
+    },
+    {
+      "name": "-N",
+      "description": "Select all processes except those that fulfill the specified conditions (negates the selection)"
+    },
+    {
+      "name": "--pid",
+      "description": "Select by process ID",
+      "takesValue": true
+    },
+    {
+      "name": "--ppid",
+      "description": "Select by parent process ID. This selects the processes with a parent process ID in pidlist",
+      "takesValue": true
+    },
+    {
+      "name": "--sid",
+      "description": "Select by session ID",
+      "takesValue": true
+    },
+    {
+      "name": "--tty",
+      "description": "Select by terminal",
+      "takesValue": true
+    },
+    {
+      "name": "U",
+      "description": "Select by effective user ID (EUID) or name",
+      "takesValue": true
+    },
+    {
+      "name": "-U",
+      "description": "Select by real user ID (RUID) or name",
+      "takesValue": true
+    },
+    {
+      "name": "-u",
+      "description": "Select by effective user ID (EUID) or name",
+      "takesValue": true
+    },
+    {
+      "name": "--User",
+      "description": "Select by real user ID (RUID) or name",
+      "takesValue": true
+    },
+    {
+      "name": "--user",
+      "description": "Select by effective user ID (EUID) or name",
+      "takesValue": true
+    },
+    {
+      "name": "-c",
+      "description": "Show different scheduler information for the -l option"
+    },
+    {
+      "name": "--context",
+      "description": "Display security context format (for SE Linux)"
+    },
+    {
+      "name": "-f",
+      "description": "Do full-format listing"
+    },
+    {
+      "name": "-F",
+      "description": "Extra full format"
+    },
+    {
+      "name": "--format",
+      "description": "--format",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "-M",
+      "description": "(for SE Linux)"
+    },
+    {
+      "name": "-y",
+      "description": "-y"
+    },
+    {
+      "name": "--cols",
+      "description": "Set screen width",
+      "takesValue": true
+    },
+    {
+      "name": "--columns",
+      "description": "Set screen width",
+      "takesValue": true
+    },
+    {
+      "name": "--cumulative",
+      "description": "Include some dead child process data (as a sum with the parent)"
+    },
+    {
+      "name": "--forest",
+      "description": "ASCII art process tree"
+    },
+    {
+      "name": "-H",
+      "description": "Show process hierarchy (forest)"
+    },
+    {
+      "name": "--headers",
+      "description": "Repeat header lines, one per page of output"
+    },
+    {
+      "name": "-n",
+      "description": "Set namelist file",
+      "takesValue": true
+    },
+    {
+      "name": "--lines",
+      "description": "Set screen height",
+      "takesValue": true
+    },
+    {
+      "name": "--no-headers",
+      "description": "Print no header line at all"
+    },
+    {
+      "name": "--rows",
+      "description": "Set screen height",
+      "takesValue": true
+    },
+    {
+      "name": "--sort",
+      "description": "Specify sorting order",
+      "takesValue": true
+    },
+    {
+      "name": "--width",
+      "description": "Set screen width",
+      "takesValue": true
+    },
+    {
+      "name": "-L",
+      "description": "Show threads, possibly with LWP and NLWP columns"
+    },
+    {
+      "name": "-T",
+      "description": "Show threads, possibly with SPID column"
+    },
+    {
+      "name": "--help",
+      "description": "Print a help message"
+    },
+    {
+      "name": "--info",
+      "description": "Print debugging info"
+    },
+    {
+      "name": "--version",
+      "description": "Print the procps version"
+    }
+  ]
+}

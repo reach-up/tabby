@@ -1,0 +1,53 @@
+{
+  "name": "klist",
+  "description": "Reads and displays the current tickets in the credential cache (also known as the ticket file)",
+  "flags": [
+    {
+      "name": "-c",
+      "description": "Credential cache to list",
+      "takesValue": true
+    },
+    {
+      "name": "--cache",
+      "description": "Credential cache to list",
+      "takesValue": true
+    },
+    {
+      "name": "--test",
+      "description": "Test for there being an active and valid TGT for the local realm of the user in the credential cache",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--tokens",
+      "description": "Display AFS tokens",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--v5",
+      "description": "Display v5 cred cache (this is the default)",
+      "shorthand": "-5"
+    },
+    {
+      "name": "-f",
+      "description": "Include ticket flags in short form, each character stands for a specific flag"
+    },
+    {
+      "name": "--verbose",
+      "description": "Verbose output. Include all possible information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--list-all",
+      "description": "List the credential caches for the current users, not all cache types supports listing multiple caches",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--json",
+      "description": "JSON formatted output"
+    },
+    {
+      "name": "--hidden",
+      "description": "Verbose output"
+    }
+  ]
+}

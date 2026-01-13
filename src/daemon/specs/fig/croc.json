@@ -1,0 +1,164 @@
+{
+  "name": "croc",
+  "description": "Croc is a tool that allows any two computers to simply and securely transfer files and folders",
+  "subcommands": [
+    {
+      "name": "send",
+      "description": "Send  or folder",
+      "flags": [
+        {
+          "name": "--code",
+          "description": "Codephrase used to connect to relay",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--hash",
+          "description": "Hash algorithm",
+          "takesValue": true,
+          "values": [
+            "xxhash",
+            "imohash",
+            "md5"
+          ]
+        },
+        {
+          "name": "--text",
+          "description": "Send some text",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--no-local",
+          "description": "Disable local relay when sending"
+        },
+        {
+          "name": "--no-multi",
+          "description": "Disable multiplexing"
+        },
+        {
+          "name": "--ports",
+          "description": "Ports of the local relay"
+        }
+      ]
+    },
+    {
+      "name": "relay",
+      "description": "Start your own relay",
+      "flags": [
+        {
+          "name": "--host",
+          "description": "Host of the relay",
+          "takesValue": true
+        },
+        {
+          "name": "--ports",
+          "description": "Ports of the local relay",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Shows a list of commands or help for one command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for croc",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--internal-dns",
+      "description": "Use a built-in DNS stub resolver rather than the host operating system"
+    },
+    {
+      "name": "--remember",
+      "description": "Save these settings to reuse next time"
+    },
+    {
+      "name": "--debug",
+      "description": "Toggle debug mode"
+    },
+    {
+      "name": "--yes",
+      "description": "Automatically agree to all prompts"
+    },
+    {
+      "name": "--stdout",
+      "description": "Redirect file to stdout"
+    },
+    {
+      "name": "--no-compress",
+      "description": "Disable compression"
+    },
+    {
+      "name": "--ask",
+      "description": "Make sure sender and recipient are prompted"
+    },
+    {
+      "name": "--local",
+      "description": "Force to use only local connections"
+    },
+    {
+      "name": "--ignore-stdin",
+      "description": "Ignore piped stdin"
+    },
+    {
+      "name": "--overwrite",
+      "description": "Do not prompt to overwrite"
+    },
+    {
+      "name": "--curve",
+      "description": "Choose an encryption curve",
+      "takesValue": true,
+      "values": [
+        "p521",
+        "p256",
+        "p384",
+        "siec"
+      ]
+    },
+    {
+      "name": "--ip",
+      "description": "Set sender ip if known",
+      "takesValue": true
+    },
+    {
+      "name": "--relay",
+      "description": "Address of the relay",
+      "takesValue": true
+    },
+    {
+      "name": "--relay6",
+      "description": "Ipv6 address of the relay",
+      "takesValue": true
+    },
+    {
+      "name": "--out",
+      "description": "Specify an output folder to receive the file",
+      "takesValue": true
+    },
+    {
+      "name": "--pass",
+      "description": "Password for the relay (default: \"pass123\")",
+      "takesValue": true
+    },
+    {
+      "name": "--socks5",
+      "description": "Add a socks5 proxy",
+      "takesValue": true
+    },
+    {
+      "name": "--throttleUpload",
+      "description": "Throttle the upload speed e.g. 500k",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Print the version",
+      "shorthand": "-v"
+    }
+  ]
+}

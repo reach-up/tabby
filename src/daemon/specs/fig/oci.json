@@ -1,0 +1,449 @@
+{
+  "name": "oci",
+  "description": "Oracle Cloud Infrastructure CLI",
+  "subcommands": [
+    {
+      "name": "compute",
+      "description": "Manage Compute resources like instances and images",
+      "subcommands": [
+        {
+          "name": "instance",
+          "description": "Manage Compute instances",
+          "subcommands": [
+            {
+              "name": "launch",
+              "description": "Launch a new compute instance",
+              "flags": [
+                {
+                  "name": "--availability-domain",
+                  "description": "The availability domain of the instance"
+                },
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                },
+                {
+                  "name": "--shape",
+                  "description": "The shape of the instance"
+                }
+              ]
+            },
+            {
+              "name": "terminate",
+              "description": "Terminate a compute instance",
+              "flags": [
+                {
+                  "name": "--instance-id",
+                  "description": "The OCID of the instance"
+                }
+              ]
+            },
+            {
+              "name": "start",
+              "description": "Start a stopped instance",
+              "flags": [
+                {
+                  "name": "--instance-id",
+                  "description": "The OCID of the instance"
+                }
+              ]
+            },
+            {
+              "name": "stop",
+              "description": "Stop a running instance",
+              "flags": [
+                {
+                  "name": "--instance-id",
+                  "description": "The OCID of the instance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "image",
+          "description": "Manage Custom Images",
+          "subcommands": [
+            {
+              "name": "list",
+              "description": "List available compute images",
+              "flags": [
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "description": "Manage Virtual Cloud Network resources",
+      "subcommands": [
+        {
+          "name": "vcn",
+          "description": "Manage Virtual Cloud Networks",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new VCN",
+              "flags": [
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                },
+                {
+                  "name": "--cidr-block",
+                  "description": "The CIDR block of the VCN"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "db",
+      "description": "Manage Database resources",
+      "subcommands": [
+        {
+          "name": "autonomous-database",
+          "description": "Manage Autonomous Databases",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create an Autonomous Database",
+              "flags": [
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                },
+                {
+                  "name": "--db-name",
+                  "description": "The database name"
+                },
+                {
+                  "name": "--cpu-core-count",
+                  "description": "Number of CPU cores"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "os",
+      "description": "Object Storage commands",
+      "subcommands": [
+        {
+          "name": "bucket",
+          "description": "Manage buckets",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new bucket",
+              "flags": [
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                },
+                {
+                  "name": "--name",
+                  "description": "The name of the bucket"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iam",
+      "description": "Manage Identity and Access Management resources",
+      "subcommands": [
+        {
+          "name": "user",
+          "description": "Manage users",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new user",
+              "flags": [
+                {
+                  "name": "--name",
+                  "description": "Name of the user"
+                },
+                {
+                  "name": "--description",
+                  "description": "Description for the user"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "policy",
+          "description": "Manage IAM policies",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new policy",
+              "flags": [
+                {
+                  "name": "--name",
+                  "description": "Name of the policy"
+                },
+                {
+                  "name": "--statements",
+                  "description": "Policy statements"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "description": "Manage IAM groups",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new group",
+              "flags": [
+                {
+                  "name": "--name",
+                  "description": "The name of the group"
+                },
+                {
+                  "name": "--description",
+                  "description": "Description for the group"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compartment",
+          "description": "Manage compartments",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new compartment",
+              "flags": [
+                {
+                  "name": "--name",
+                  "description": "The name of the compartment"
+                },
+                {
+                  "name": "--description",
+                  "description": "Description for the compartment"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kms",
+      "description": "Manage Key Management resources",
+      "subcommands": [
+        {
+          "name": "key",
+          "description": "Manage encryption keys",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new key",
+              "flags": [
+                {
+                  "name": "--compartment-id",
+                  "description": "The OCID of the compartment"
+                },
+                {
+                  "name": "--display-name",
+                  "description": "Display name of the key"
+                },
+                {
+                  "name": "--key-shape",
+                  "description": "Shape of the key",
+                  "takesValue": true,
+                  "values": [
+                    "AES",
+                    "RSA",
+                    "ECDSA"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "monitoring",
+      "description": "Manage Monitoring and Alerts",
+      "subcommands": [
+        {
+          "name": "alarm",
+          "description": "Manage monitoring alarms",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a new alarm",
+              "flags": [
+                {
+                  "name": "--display-name",
+                  "description": "Display name of the alarm"
+                },
+                {
+                  "name": "--metric-compartment-id",
+                  "description": "Compartment OCID containing the metric"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "budget",
+      "description": "Manage Budgets and Cost Controls",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a new budget",
+          "flags": [
+            {
+              "name": "--compartment-id",
+              "description": "The OCID of the compartment"
+            },
+            {
+              "name": "--amount",
+              "description": "The amount for the budget"
+            },
+            {
+              "name": "--reset-period",
+              "description": "The reset period for the budget",
+              "takesValue": true,
+              "values": [
+                "MONTHLY",
+                "YEARLY"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for oci",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--profile",
+      "description": "The profile to load from the config file",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--config-file",
+      "description": "The path to the config file",
+      "takesValue": true
+    },
+    {
+      "name": "--region",
+      "description": "The region to make calls against",
+      "takesValue": true,
+      "values": [
+        "us-ashburn-1",
+        "us-phoenix-1",
+        "us-chicago-1",
+        "ca-montreal-1",
+        "ca-toronto-1",
+        "sa-saopaulo-1",
+        "sa-vinhedo-1",
+        "sa-santiago-1",
+        "eu-frankfurt-1",
+        "eu-amsterdam-1"
+      ]
+    },
+    {
+      "name": "--output",
+      "description": "The output format",
+      "takesValue": true,
+      "values": [
+        "json",
+        "table",
+        "text"
+      ]
+    },
+    {
+      "name": "--debug",
+      "description": "Turn on debug logging"
+    },
+    {
+      "name": "--auth",
+      "description": "The type of auth to use",
+      "takesValue": true,
+      "values": [
+        "api_key",
+        "instance_principal",
+        "resource_principal",
+        "security_token",
+        "raw_token"
+      ]
+    },
+    {
+      "name": "--key-file",
+      "description": "The path to the private key file",
+      "takesValue": true
+    },
+    {
+      "name": "--wait-for-state",
+      "description": "Wait until resource reaches a given state",
+      "takesValue": true,
+      "values": [
+        "ACCEPTED",
+        "AVAILABLE",
+        "RUNNING",
+        "PROVISIONING",
+        "STOPPED",
+        "TERMINATED",
+        "FAILED"
+      ]
+    },
+    {
+      "name": "--wait-interval-seconds",
+      "description": "Check interval seconds for --wait-for-state",
+      "takesValue": true
+    },
+    {
+      "name": "--max-wait-seconds",
+      "description": "Maximum time to wait",
+      "takesValue": true
+    },
+    {
+      "name": "--raw-output",
+      "description": "Output raw response from OCI API"
+    },
+    {
+      "name": "--output-format",
+      "description": "The output format for commands",
+      "takesValue": true,
+      "values": [
+        "json",
+        "table",
+        "text"
+      ]
+    },
+    {
+      "name": "--query",
+      "description": "JMESPath query to filter the output"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "uniq",
+  "description": "Report or omit repeated line",
+  "flags": [
+    {
+      "name": "--count",
+      "description": "Prefix lines by the number of occurrences",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--repeated",
+      "description": "Only print duplicate lines",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--all-repeated",
+      "description": "Print all duplicate lines. Delimiting is done with blank lines",
+      "shorthand": "-D",
+      "takesValue": true,
+      "values": [
+        "none",
+        "prepend",
+        "separate"
+      ]
+    },
+    {
+      "name": "--skip-fields",
+      "description": "Avoid comparing the first N fields",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Ignore differences in case when comparing",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--skip-chars",
+      "description": "Avoid comparing the first N characters",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--unique",
+      "description": "Only print unique lines",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--zero-terminated",
+      "description": "End lines with 0 byte, not newline",
+      "shorthand": "-z"
+    },
+    {
+      "name": "--check-chars",
+      "description": "Compare no more than N characters in lines",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display this help and exit"
+    },
+    {
+      "name": "--version",
+      "description": "Output version information and exit"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "name": "csdx",
+  "description": "Content Stack CLI",
+  "subcommands": [
+    {
+      "name": "login",
+      "description": "The auth:login command lets you log in to Contentstack and save the session",
+      "flags": [
+        {
+          "name": "--username",
+          "description": "Email address of your Contentstack account",
+          "shorthand": "-u",
+          "takesValue": true
+        },
+        {
+          "name": "--password",
+          "description": "Password can be passed in command",
+          "shorthand": "-p",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "auth:tokens:add",
+      "description": "Lets you add an existing management token from your Contentstack account and save it to the session for further use",
+      "flags": [
+        {
+          "name": "--alias",
+          "description": "Alias (name) you want to assign to the token",
+          "shorthand": "-a",
+          "takesValue": true
+        },
+        {
+          "name": "--management",
+          "description": "Alias (name) you want to assign to the token"
+        },
+        {
+          "name": "--delivery",
+          "description": "Flag to set delivery token"
+        },
+        {
+          "name": "--stack-api-key",
+          "description": "API key of the stack where the token exists",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--token",
+          "description": "Value of the token",
+          "takesValue": true
+        },
+        {
+          "name": "--force",
+          "description": "Force token replace",
+          "shorthand": "-f"
+        }
+      ]
+    },
+    {
+      "name": "auth:tokens:remove",
+      "description": "The auth:tokens:remove command lets you delete a management/ delivery token from your local CLI session",
+      "flags": [
+        {
+          "name": "--alias",
+          "description": "Alias (name) you want to assign to the token",
+          "shorthand": "-a",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Ignores if token not present. Command",
+          "shorthand": "-i"
+        }
+      ]
+    },
+    {
+      "name": "cm:bootstrap",
+      "description": "The 'Bootstrap' plugin in Contentstack CLI allows users to automate the process of project setup for starter apps",
+      "flags": [
+        {
+          "name": "--app-name",
+          "description": "The name of the starter app you want to use. Example: reactjs-starter, nextjs-starter, gatsby-starter, angular-starter, nuxt-starter",
+          "takesValue": true,
+          "values": [
+            "reactjs-starter",
+            "nextjs-starter",
+            "gatsby-starter",
+            "angular-starter",
+            "nuxt-starter"
+          ]
+        },
+        {
+          "name": "--project-dir",
+          "description": "Directory/path to setup the project. If directory name has a space then provide the path as a string or escap the space using back slash as shown in the below example",
+          "takesValue": true
+        },
+        {
+          "name": "--app-type",
+          "description": "Sample or Starter app",
+          "takesValue": true,
+          "values": [
+            "Sample",
+            "Starter"
+          ]
+        },
+        {
+          "name": "--stack-api-key",
+          "description": "Provide stack API key to seed content",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--org",
+          "description": "Provide organization UID to create a new stack",
+          "takesValue": true
+        },
+        {
+          "name": "--stack-name",
+          "description": "Name of the new stack that will be created",
+          "shorthand": "-n",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "auth:tokens",
+      "description": "The auth:tokens command lists the existing tokens added to the session",
+      "flags": [
+        {
+          "name": "--extended",
+          "description": "To show extra columns",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--columns",
+          "description": "To display specific columns, separated by comma",
+          "takesValue": true
+        },
+        {
+          "name": "--csv",
+          "description": "Output is csv format"
+        },
+        {
+          "name": "--filter",
+          "description": "To filter the property by partial string matching, ex: name=foo",
+          "takesValue": true
+        },
+        {
+          "name": "--no-header",
+          "description": "To hide table’s header in output"
+        },
+        {
+          "name": "--no-truncate",
+          "description": "To not truncate output to fit screen"
+        },
+        {
+          "name": "--output",
+          "description": "To display output in a particular format",
+          "takesValue": true,
+          "values": [
+            "csv",
+            "json",
+            "yaml"
+          ]
+        },
+        {
+          "name": "--sort",
+          "description": "To sort the list, prepend '-' to sort in a descending order",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "config:get:region",
+      "description": "The config:get:region command will return the name of the region on which you are performing actions in Contentstack, via the CLI"
+    },
+    {
+      "name": "config:set:region",
+      "description": "The config:set:region command lets you select a region, from the available Contentstack regions, to perform actions using the CLI"
+    },
+    {
+      "name": "cm:stacks:export",
+      "description": "The cm:stacks:export command lets you export content from one stack to another",
+      "flags": [
+        {
+          "name": "--config",
+          "description": "[optional] path of the config",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--stack-api-key",
+          "description": "API key of the source stack",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--alias",
+          "description": "The management token of the source stack from which you will export content",
+          "shorthand": "-a",
+          "takesValue": true
+        },
+        {
+          "name": "--data-dir",
+          "description": "The path or the location in your file system to store the exported content. For e.g., ./content",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--branch",
+          "description": "The name of the branch where you want to export your content. If you don’t mention the branch name, then by default the content will be exported from all the branches of your stack",
+          "takesValue": true
+        },
+        {
+          "name": "--module",
+          "description": "[optional] Specific module name. If not specified, the export command will export all the modules to the stack. The available modules are assets, content-types, entries, environments, extensions, g...",
+          "takesValue": true,
+          "values": [
+            "assets",
+            "content-types",
+            "entries",
+            "environments",
+            "extensions",
+            "global-fields",
+            "labels",
+            "locales",
+            "webhooks",
+            "workflows"
+          ]
+        },
+        {
+          "name": "--content-types",
+          "description": "[optional] content type",
+          "takesValue": true
+        },
+        {
+          "name": "--secured-assets",
+          "description": "[optional] use when assets are secured",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "The auth:logout command lets you log out of Contentstack and clear the session"
+    },
+    {
+      "name": "whoami",
+      "description": "The csdx auth:whoami command returns the username (email address) of the user who is currently logged in to the session"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for csdx",
+      "shorthand": "-h"
+    }
+  ]
+}

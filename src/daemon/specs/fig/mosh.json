@@ -1,0 +1,91 @@
+{
+  "name": "mosh",
+  "description": "mosh command",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for mosh",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--client",
+      "description": "Mosh client on local machine (default: \"mosh-client\")"
+    },
+    {
+      "name": "--server",
+      "description": "Mosh server on remote machine (default: \"mosh-server\")"
+    },
+    {
+      "name": "--predict",
+      "description": "Local echo options",
+      "takesValue": true,
+      "values": [
+        "adaptive",
+        "always",
+        "never",
+        "experimental"
+      ]
+    },
+    {
+      "name": "-4",
+      "description": "Use IPv4 only"
+    },
+    {
+      "name": "-6",
+      "description": "Use IPv6 only"
+    },
+    {
+      "name": "--family",
+      "description": "Network Type",
+      "takesValue": true,
+      "values": [
+        "inet",
+        "ine6",
+        "auto",
+        "all",
+        "prefer-inet4",
+        "prefer-inet6"
+      ]
+    },
+    {
+      "name": "--port",
+      "description": "Server-side UDP port or range, (No effect on server-side SSH port)",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--bind-server",
+      "description": "{ssh|any|IP}, ask the server to reply from an IP address, (default: \"ssh\")"
+    },
+    {
+      "name": "--ssh",
+      "description": "Ssh command to run when setting up session, (example: \"ssh -p 2222\")",
+      "takesValue": true
+    },
+    {
+      "name": "--no-ssh-pty",
+      "description": "Do not allocate a pseudo tty on ssh connection"
+    },
+    {
+      "name": "--no-init",
+      "description": "Do not send terminal initialization string"
+    },
+    {
+      "name": "--local",
+      "description": "Run mosh-server locally without using ssh"
+    },
+    {
+      "name": "--experimental-remote-ip",
+      "description": "Select the method for discovering the remote IP address to use for mosh",
+      "takesValue": true,
+      "values": [
+        "local",
+        "remote",
+        "proxy"
+      ]
+    },
+    {
+      "name": "--version",
+      "description": "Version and copyright information"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "name": "ampx",
+  "description": "CLI for Amplify Gen 2",
+  "subcommands": [
+    {
+      "name": "sandbox",
+      "description": "Deploy to your personal cloud sandbox",
+      "subcommands": [
+        {
+          "name": "delete",
+          "description": "Delete your personal cloud sandbox",
+          "flags": [
+            {
+              "name": "--name",
+              "description": "Name to distinguish between sandbox environments",
+              "takesValue": true
+            },
+            {
+              "name": "--profile",
+              "description": "AWS profile name",
+              "takesValue": true
+            },
+            {
+              "name": "--yes",
+              "description": "Do not ask for confirmation before deleting",
+              "shorthand": "-y"
+            }
+          ]
+        },
+        {
+          "name": "secret",
+          "description": "Manage backend secrets for your personal cloud sandbox",
+          "subcommands": [
+            {
+              "name": "set",
+              "description": "Set a secret",
+              "flags": [
+                {
+                  "name": "--profile",
+                  "description": "AWS profile name",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "remove",
+              "description": "Remove a secret",
+              "flags": [
+                {
+                  "name": "--profile",
+                  "description": "AWS profile name",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "list",
+              "description": "List all available secrets",
+              "flags": [
+                {
+                  "name": "--profile",
+                  "description": "AWS profile name",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "View details of a secret",
+              "flags": [
+                {
+                  "name": "--profile",
+                  "description": "AWS profile name",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--dir-to-watch",
+          "description": "Directory to watch for file changes",
+          "takesValue": true
+        },
+        {
+          "name": "--exclude",
+          "description": "Paths or glob patterns to ignore",
+          "takesValue": true
+        },
+        {
+          "name": "--identifier",
+          "description": "Name to distinguish between sandbox environments",
+          "takesValue": true
+        },
+        {
+          "name": "--outputs-out-dir",
+          "description": "Directory where client config file is written",
+          "takesValue": true
+        },
+        {
+          "name": "--outputs-format",
+          "description": "Format of the client config file",
+          "takesValue": true,
+          "values": [
+            "json",
+            "dart"
+          ]
+        },
+        {
+          "name": "--outputs-version",
+          "description": "Version of the configuration",
+          "takesValue": true,
+          "values": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "AWS profile name",
+          "takesValue": true
+        },
+        {
+          "name": "--stream-function-logs",
+          "description": "Stream function execution logs",
+          "takesValue": true,
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "--logs-filter",
+          "description": "Regex pattern to filter logs",
+          "takesValue": true
+        },
+        {
+          "name": "--logs-out-file",
+          "description": "File to append streaming logs",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "generate",
+      "description": "Generate supplemental information or code",
+      "subcommands": [
+        {
+          "name": "outputs",
+          "description": "Generate backend outputs file",
+          "flags": [
+            {
+              "name": "--profile",
+              "description": "AWS profile name",
+              "takesValue": true
+            },
+            {
+              "name": "--format",
+              "description": "Format of the configuration",
+              "takesValue": true,
+              "values": [
+                "json",
+                "dart"
+              ]
+            },
+            {
+              "name": "--out-dir",
+              "description": "Directory where config is written",
+              "takesValue": true
+            },
+            {
+              "name": "--outputs-version",
+              "description": "Version of the configuration",
+              "takesValue": true,
+              "values": [
+                "0",
+                "1"
+              ]
+            },
+            {
+              "name": "--branch",
+              "description": "Git branch name",
+              "takesValue": true
+            },
+            {
+              "name": "--app-id",
+              "description": "Amplify App ID",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "graphql-client-code",
+          "description": "Generate GraphQL statements and types",
+          "flags": [
+            {
+              "name": "--out",
+              "description": "Directory where config is written",
+              "takesValue": true
+            },
+            {
+              "name": "--format",
+              "description": "Format of the GraphQL client code",
+              "takesValue": true,
+              "values": [
+                "modelgen",
+                "graphql-codegen",
+                "introspection"
+              ]
+            },
+            {
+              "name": "--model-target",
+              "description": "Modelgen export target",
+              "takesValue": true,
+              "values": [
+                "java",
+                "swift",
+                "javascript",
+                "typescript",
+                "dart"
+              ]
+            },
+            {
+              "name": "--statement-target",
+              "description": "Graphql codegen statement export target",
+              "takesValue": true,
+              "values": [
+                "javascript",
+                "graphql",
+                "flow",
+                "typescript",
+                "angular"
+              ]
+            },
+            {
+              "name": "--type-target",
+              "description": "Graphql-codegen type export target",
+              "takesValue": true,
+              "values": [
+                "json",
+                "swift",
+                "typescript",
+                "flow",
+                "scala",
+                "flow-modern",
+                "angular"
+              ]
+            },
+            {
+              "name": "--all",
+              "description": "Show hidden options"
+            },
+            {
+              "name": "--profile",
+              "description": "AWS profile name",
+              "takesValue": true
+            },
+            {
+              "name": "--debug",
+              "description": "Print debug logs to the console"
+            },
+            {
+              "name": "--statement-max-depth",
+              "description": "Maximum depth of the generated GraphQL statements",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "forms",
+          "description": "Generate React form components",
+          "flags": [
+            {
+              "name": "--out-dir",
+              "description": "Directory where generated forms are written",
+              "takesValue": true
+            },
+            {
+              "name": "--models",
+              "description": "Model names to generate",
+              "takesValue": true
+            },
+            {
+              "name": "--profile",
+              "description": "AWS profile name",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--stack",
+          "description": "CloudFormation stack name",
+          "takesValue": true
+        },
+        {
+          "name": "--app-id",
+          "description": "Amplify App ID",
+          "takesValue": true
+        },
+        {
+          "name": "--branch",
+          "description": "Git branch name",
+          "takesValue": true
+        },
+        {
+          "name": "--profile",
+          "description": "AWS profile name",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Generate system information for troubleshooting"
+    },
+    {
+      "name": "pipeline-deploy",
+      "description": "Deploy Amplify project in a CI/CD pipeline",
+      "flags": [
+        {
+          "name": "--branch",
+          "description": "Name of the git branch being deployed",
+          "takesValue": true
+        },
+        {
+          "name": "--app-id",
+          "description": "The app id of the target Amplify app",
+          "takesValue": true
+        },
+        {
+          "name": "--outputs-out-dir",
+          "description": "Directory where client config file is written",
+          "takesValue": true
+        },
+        {
+          "name": "--outputs-version",
+          "description": "Version of the configuration",
+          "takesValue": true,
+          "values": [
+            "0",
+            "1"
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help information"
+    },
+    {
+      "name": "--version",
+      "description": "Display version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--profile",
+      "description": "AWS profile name",
+      "takesValue": true
+    }
+  ]
+}

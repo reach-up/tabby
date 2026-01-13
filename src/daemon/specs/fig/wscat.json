@@ -1,0 +1,139 @@
+{
+  "name": "wscat",
+  "description": "Communicate over websocket",
+  "flags": [
+    {
+      "name": "--connect",
+      "description": "Connect to a WebSocket server",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--auth",
+      "description": "Add basic HTTP authentication header (--connect only)",
+      "takesValue": true
+    },
+    {
+      "name": "--ca",
+      "description": "Specify a Certificate Authority (--connect only)",
+      "takesValue": true
+    },
+    {
+      "name": "--cert",
+      "description": "Specify a Client SSL Certificate (--connect only)",
+      "takesValue": true
+    },
+    {
+      "name": "--host",
+      "description": "Optional host",
+      "takesValue": true
+    },
+    {
+      "name": "--key",
+      "description": "Specify a Client SSL Certificate's key (--connect only)",
+      "takesValue": true
+    },
+    {
+      "name": "--max-redirects",
+      "description": "Maximum number of redirects allowed (--connect only) (default: 10)",
+      "takesValue": true
+    },
+    {
+      "name": "--no-color",
+      "description": "Run without color"
+    },
+    {
+      "name": "--passphrase",
+      "description": "Specify a Client SSL Certificate Key's passphrase (--connect only). If you don't provide a value, it will be prompted for",
+      "takesValue": true
+    },
+    {
+      "name": "--proxy",
+      "description": "Connect via a proxy. Proxy must support CONNECT method",
+      "takesValue": true
+    },
+    {
+      "name": "--slash",
+      "description": "Enable slash commands for control frames (/ping, /pong, /close [code [ reason]])"
+    },
+    {
+      "name": "--header",
+      "description": "Set an HTTP header. Repeat to set multiple (--connect only) (default: [])",
+      "shorthand": "-H",
+      "takesValue": true
+    },
+    {
+      "name": "--location",
+      "description": "Follow redirects (--connect only)",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--listen",
+      "description": "Listen on port",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--no-check",
+      "description": "Do not check for unauthorized certificates",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--origin",
+      "description": "Optional origin",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--protocol",
+      "description": "Optional protocol version",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--show-ping-pong",
+      "description": "Print a notification when a ping or pong is received",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--subprotocol",
+      "description": "Optional subprotocol (default: [])",
+      "shorthand": "-s",
+      "takesValue": true,
+      "values": [
+        "MBWS.huawei.com",
+        "MBLWS.huawei.com",
+        "soap",
+        "wamp",
+        "v10.stomp",
+        "v11.stomp",
+        "v12.stomp",
+        "ocpp1.2",
+        "ocpp1.5",
+        "ocpp1.6"
+      ]
+    },
+    {
+      "name": "--wait",
+      "description": "Wait given seconds after executing command",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--execute",
+      "description": "Execute command after connecting",
+      "shorthand": "-x",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

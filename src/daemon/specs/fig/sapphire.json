@@ -1,0 +1,41 @@
+{
+  "name": "sapphire",
+  "description": "CLI for the Sapphire Framework",
+  "subcommands": [
+    {
+      "name": "new",
+      "description": "Creates a new Sapphire project",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose logging",
+          "shorthand": "-v"
+        }
+      ]
+    },
+    {
+      "name": "generate",
+      "description": "Generates a component/piece"
+    },
+    {
+      "name": "init",
+      "description": "Creates a config file on an existing Sapphire project"
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for sapphire",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-V"
+    }
+  ]
+}

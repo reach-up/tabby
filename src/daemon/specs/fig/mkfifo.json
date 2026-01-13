@@ -1,0 +1,16 @@
+{
+  "name": "mkfifo",
+  "description": "Make FIFOs (first-in, first-out)",
+  "flags": [
+    {
+      "name": "-m",
+      "description": "Set the file permission bits of newly-created fifos to mode, without respect to the current umask; the mode is specified as in ",
+      "takesValue": true,
+      "values": [
+        "0666",
+        "0644",
+        "0444"
+      ]
+    }
+  ]
+}

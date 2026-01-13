@@ -1,0 +1,55 @@
+{
+  "name": "wrk",
+  "description": "Wrk - a HTTP benchmarking tool",
+  "flags": [
+    {
+      "name": "--c",
+      "description": "Connections to keep open",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--duration",
+      "description": "Duration of test",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--threads",
+      "description": "Number of threads",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--script",
+      "description": "Load Lua script file",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--header",
+      "description": "Add header to request",
+      "shorthand": "-H",
+      "takesValue": true
+    },
+    {
+      "name": "--latency",
+      "description": "Print latency statistics"
+    },
+    {
+      "name": "--timeout",
+      "description": "Socket/request timeout",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Print version details",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--help",
+      "description": "Output usage information",
+      "shorthand": "-h"
+    }
+  ]
+}

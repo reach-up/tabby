@@ -1,0 +1,83 @@
+{
+  "name": "shasum",
+  "description": "Print or Check SHA Checksums",
+  "flags": [
+    {
+      "name": "--algorithm",
+      "description": "Select SHA algorithm",
+      "shorthand": "-a",
+      "takesValue": true,
+      "values": [
+        "1",
+        "224",
+        "256",
+        "384",
+        "512",
+        "512224",
+        "512256"
+      ]
+    },
+    {
+      "name": "--binary",
+      "description": "Read in binary mode",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--check",
+      "description": "Read SHA sums from the FILEs and check them",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--tag",
+      "description": "Create a BSD-style checksum"
+    },
+    {
+      "name": "--text",
+      "description": "Read in text mode (default)",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--UNIVERSAL",
+      "description": "Read in Universal Newlines mode - produces same digest on Windows/Unix/Mac",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--01",
+      "description": "Read in BITS mode - ASCII '0' as 0-bit, ASCII '1' as 1-bit, others ignored",
+      "shorthand": "-0"
+    },
+    {
+      "name": "--ignore-missing",
+      "description": "Don't fail or report status for missing files"
+    },
+    {
+      "name": "--quiet",
+      "description": "Don't print OK for each successfully verified file",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--status",
+      "description": "Don't output anything, status code shows success",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--strict",
+      "description": "Exit non-zero for improperly formatted checksum lines"
+    },
+    {
+      "name": "--warn",
+      "description": "Warn about improperly formatted checksum lines",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--help",
+      "description": "Display help and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Output version information and exit",
+      "shorthand": "-v"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "httpy",
+  "description": "Programmable command-line HTTP client for the API",
+  "flags": [
+    {
+      "name": "--exec",
+      "description": "Execute httpy command",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--status",
+      "description": "Print only the response status",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--header",
+      "description": "Print only the response headers",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--body",
+      "description": "Print only the response body",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--allow-redirect",
+      "description": "Allow requests to be redirected",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--verbose",
+      "description": "Show request and response in verbose",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Show help for httpy",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show version for httpy",
+      "shorthand": "-v"
+    }
+  ]
+}

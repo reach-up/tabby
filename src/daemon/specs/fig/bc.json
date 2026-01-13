@@ -1,0 +1,41 @@
+{
+  "name": "bc",
+  "description": "An arbitrary precision calculator language",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Print the usage and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--interactive",
+      "description": "Force interactive mode",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--mathlib",
+      "description": "Define the standard math library",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--warn",
+      "description": "Give warnings for extensions to POSIX bc",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--standard",
+      "description": "Process exactly the POSIX bc language",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--quiet",
+      "description": "Do not print the normal GNU bc welcome",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--version",
+      "description": "Print the version number and copyright and quit",
+      "shorthand": "-v"
+    }
+  ]
+}

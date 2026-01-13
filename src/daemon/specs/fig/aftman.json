@@ -1,0 +1,50 @@
+{
+  "name": "aftman",
+  "description": "A toolchain manager, enabling project-specific command line tools",
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "Creates a new aftman.toml file in the given directory"
+    },
+    {
+      "name": "add",
+      "description": "Adds a new tool to Aftman and installs it",
+      "flags": [
+        {
+          "name": "--global",
+          "description": "Install this tool globally"
+        }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "Install all tools listed in aftman.toml files based on your current directory",
+      "flags": [
+        {
+          "name": "--no-trust-check",
+          "description": "All tools will be installed, regardless of whether they are known"
+        }
+      ]
+    },
+    {
+      "name": "self-install",
+      "description": "Installs Aftman, upgrades any references to Aftman, and adds aftman to your system PATH if supported"
+    },
+    {
+      "name": "trust",
+      "description": "trust"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for aftman",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show aftman's version",
+      "shorthand": "-V"
+    }
+  ]
+}

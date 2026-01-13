@@ -1,0 +1,284 @@
+{
+  "name": "mikro-orm",
+  "description": "TypeScript ORM for Node.js based on Data Mapper, Unit of Work and Identity Map patterns. Supports MongoDB, MySQL, MariaDB, PostgreSQL and SQLite databases",
+  "subcommands": [
+    {
+      "name": "cache:clear",
+      "description": "Clear metadata cache"
+    },
+    {
+      "name": "cache:generate",
+      "description": "Generate metadata cache for production"
+    },
+    {
+      "name": "generate-entities",
+      "description": "Generate entities based on current database schema",
+      "flags": [
+        {
+          "name": "--save",
+          "description": "Saves entities to directory defined by --path",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--dump",
+          "description": "Dumps all entities to console",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--path",
+          "description": "Sets path to directory where to save entities",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--schema",
+          "description": "Generates entities only for given schema",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "database:create",
+      "description": "Create your database if it does not exist"
+    },
+    {
+      "name": "database:import",
+      "description": "Imports the SQL file to the database"
+    },
+    {
+      "name": "seeder:run",
+      "description": "Seed the database using the seeder class"
+    },
+    {
+      "name": "seeder:create",
+      "description": "Create a new seeder class",
+      "flags": [
+        {
+          "name": "--class",
+          "description": "Seeder class to run"
+        }
+      ]
+    },
+    {
+      "name": "schema:create",
+      "description": "Create database schema based on current metadata",
+      "flags": [
+        {
+          "name": "--run",
+          "description": "Runs queries",
+          "shorthand": "-r"
+        },
+        {
+          "name": "--dump",
+          "description": "Dumps all queries to console",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--fk-checks",
+          "description": "Do not skip foreign key checks"
+        },
+        {
+          "name": "--schema",
+          "description": "Set the current schema for wildcard schema entities",
+          "takesValue": true
+        },
+        {
+          "name": "--seed",
+          "description": "Allows to seed the database on create or drop and recreate",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "schema:drop",
+      "description": "Drop database schema based on current metadata",
+      "flags": [
+        {
+          "name": "--run",
+          "description": "Runs queries",
+          "shorthand": "-r"
+        },
+        {
+          "name": "--dump",
+          "description": "Dumps all queries to console",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--fk-checks",
+          "description": "Do not skip foreign key checks"
+        },
+        {
+          "name": "--schema",
+          "description": "Set the current schema for wildcard schema entities",
+          "takesValue": true
+        },
+        {
+          "name": "--drop-migrations-table",
+          "description": "Drop also migrations table"
+        },
+        {
+          "name": "--drop-db",
+          "description": "Drop the whole database"
+        }
+      ]
+    },
+    {
+      "name": "schema:update",
+      "description": "Update database schema based on current metadata",
+      "flags": [
+        {
+          "name": "--run",
+          "description": "Runs queries",
+          "shorthand": "-r"
+        },
+        {
+          "name": "--dump",
+          "description": "Dumps all queries to console",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--fk-checks",
+          "description": "Do not skip foreign key checks"
+        },
+        {
+          "name": "--schema",
+          "description": "Set the current schema for wildcard schema entities",
+          "takesValue": true
+        },
+        {
+          "name": "--safe",
+          "description": "Allows to disable table and column dropping"
+        },
+        {
+          "name": "--drop-tables",
+          "description": "Allows to disable table dropping"
+        }
+      ]
+    },
+    {
+      "name": "schema:fresh",
+      "description": "Drop and recreate database schema based on current metadata",
+      "flags": [
+        {
+          "name": "--run",
+          "description": "Runs queries",
+          "shorthand": "-r"
+        },
+        {
+          "name": "--schema",
+          "description": "Set the current schema for wildcard schema entities",
+          "takesValue": true
+        },
+        {
+          "name": "--seed",
+          "description": "Allows to seed the database on create or drop and recreate",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "migration:create",
+      "description": "Create new migration with current schema diff",
+      "flags": [
+        {
+          "name": "--blank",
+          "description": "Create blank migration",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--initial",
+          "description": "Create initial migration",
+          "shorthand": "-i"
+        },
+        {
+          "name": "--dump",
+          "description": "Dumps all queries to console",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--path",
+          "description": "Sets path to directory where to save entities",
+          "shorthand": "-p",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "migration:up",
+      "description": "Migrate up to the latest version",
+      "flags": [
+        {
+          "name": "--to",
+          "description": "Migrate up to specific version",
+          "shorthand": "-t"
+        },
+        {
+          "name": "--from",
+          "description": "Start migration from specific version",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--only",
+          "description": "Migrate only specified versions",
+          "shorthand": "-o"
+        }
+      ]
+    },
+    {
+      "name": "migration:down",
+      "description": "Migrate one step down",
+      "flags": [
+        {
+          "name": "--to",
+          "description": "Migrate down to specific version",
+          "shorthand": "-t"
+        },
+        {
+          "name": "--from",
+          "description": "Start migration from specific version",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--only",
+          "description": "Migrate only specified versions",
+          "shorthand": "-o"
+        }
+      ]
+    },
+    {
+      "name": "migration:list",
+      "description": "List all executed migrations"
+    },
+    {
+      "name": "migration:pending",
+      "description": "List all pending migrations"
+    },
+    {
+      "name": "migration:fresh",
+      "description": "Clear the database and rerun all migrations",
+      "flags": [
+        {
+          "name": "--seed",
+          "description": "Allows to seed the database on create or drop and recreate",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "Debug CLI configuration"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Show version number",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--help",
+      "description": "Show help",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "figterm",
+  "description": "Fig's terminal layer",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Print help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print version information",
+      "shorthand": "-V"
+    }
+  ]
+}

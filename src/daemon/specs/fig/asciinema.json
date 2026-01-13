@@ -1,0 +1,113 @@
+{
+  "name": "asciinema",
+  "description": "Terminal session recorder",
+  "subcommands": [
+    {
+      "name": "rec",
+      "description": "Start a recording",
+      "flags": [
+        {
+          "name": "--stdin",
+          "description": "Enable stdin (keyboard) recording"
+        },
+        {
+          "name": "--append",
+          "description": "Append to existing recording"
+        },
+        {
+          "name": "--raw",
+          "description": "Save raw output, without timing or other metadata"
+        },
+        {
+          "name": "--overwrite",
+          "description": "Overwrite the recording if it already exists"
+        },
+        {
+          "name": "--command",
+          "description": "Specify command to record, defaults to $SHELL",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--env",
+          "description": "List of environment variables to capture",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--title",
+          "description": "Specify the title of the asciicast",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--idle-time-limit",
+          "description": "Limit recorded terminal inactivity to max amount of seconds",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--cols",
+          "description": "Override terminal columns for recorded process",
+          "takesValue": true
+        },
+        {
+          "name": "--rows",
+          "description": "Override terminal rows for recorded process",
+          "takesValue": true
+        },
+        {
+          "name": "--yes",
+          "description": "Answer “yes” to all prompts (e.g. upload confirmation)",
+          "shorthand": "-y"
+        },
+        {
+          "name": "--quiet",
+          "description": "Be quiet, suppress all notices/warnings (implies -y)",
+          "shorthand": "-q"
+        }
+      ]
+    },
+    {
+      "name": "play",
+      "description": "Replay recorded asciicast in a terminal",
+      "flags": [
+        {
+          "name": "--idle-time-linit",
+          "description": "Limit replayed terminal inactivity",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--speed",
+          "description": "Playback speed",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "cat",
+      "description": "Print full output of recorded asciicast to a terminal"
+    },
+    {
+      "name": "upload",
+      "description": "Upload recorded asciicast to asciinema.org site"
+    },
+    {
+      "name": "auth",
+      "description": "Link and manage your install ID with your asciinema.org user account"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Ouput version information and exit"
+    },
+    {
+      "name": "--help",
+      "description": "Output help message and exit",
+      "shorthand": "-h"
+    }
+  ]
+}

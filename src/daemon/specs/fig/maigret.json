@@ -1,0 +1,208 @@
+{
+  "name": "maigret",
+  "description": "Maigret is an easy-to-use and powerful OSINT tool for collecting a dossier on a person by username only",
+  "flags": [
+    {
+      "name": "--all-sites",
+      "description": "Use all sites for scan",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--version",
+      "description": "Display version information and dependencies"
+    },
+    {
+      "name": "--timeout",
+      "description": "Time in seconds to wait for response to requests (default {settings.timeout}s). A longer timeout will be more likely to get results from slow sites. On the other hand, this may cause a long delay t...",
+      "takesValue": true
+    },
+    {
+      "name": "--retries",
+      "description": "Attempts to restart temporarily failed requests",
+      "takesValue": true
+    },
+    {
+      "name": "--max-connections",
+      "description": "Allowed number of concurrent connections (default {settings.max_connections})",
+      "shorthand": "-n",
+      "takesValue": true
+    },
+    {
+      "name": "--no-recursion",
+      "description": "Disable recursive search by additional data extracted from pages"
+    },
+    {
+      "name": "--no-extracting",
+      "description": "Disable parsing pages for additional data and other usernames"
+    },
+    {
+      "name": "--id-type",
+      "description": "Specify type (default: username)",
+      "takesValue": true,
+      "values": [
+        "username",
+        "yandex_public_id",
+        "gaia_id",
+        "vk_id",
+        "ok_id",
+        "wikimapia_uid",
+        "steam_id",
+        "uidme_uguid",
+        "yelp_userid"
+      ]
+    },
+    {
+      "name": "--db",
+      "description": "Load Maigret database from a JSON file or HTTP web resource",
+      "takesValue": true
+    },
+    {
+      "name": "--cookies-jar-file",
+      "description": "File with cookies",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-ids",
+      "description": "Do not make search by the specified username or other ids",
+      "takesValue": true
+    },
+    {
+      "name": "--folderoutput",
+      "description": "If using multiple usernames, the output of the results will be saved to this folder",
+      "shorthand": "-fo",
+      "takesValue": true
+    },
+    {
+      "name": "--proxy",
+      "description": "Make requests over a proxy. e.g. socks5://127.0.0.1:1080",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--tor-proxy",
+      "description": "Specify URL of your Tor gateway. Default is socks5://127.0.0.1:9050",
+      "takesValue": true
+    },
+    {
+      "name": "--i2p-proxy",
+      "description": "Specify URL of your I2P gateway. Default is http://127.0.0.1:4444",
+      "takesValue": true
+    },
+    {
+      "name": "--with-domains",
+      "description": "Enable (experimental) feature of checking domains on usernames"
+    },
+    {
+      "name": "--tags",
+      "description": "Specify tags of sites (see `--stats`)",
+      "takesValue": true
+    },
+    {
+      "name": "--site",
+      "description": "Limit analysis to just the specified sites (multiple option)",
+      "takesValue": true
+    },
+    {
+      "name": "--use-disabled-sites",
+      "description": "Use disabled sites to search (may cause many false positives)"
+    },
+    {
+      "name": "--parse",
+      "description": "Parse page by URL and extract username and IDs to use for search",
+      "takesValue": true
+    },
+    {
+      "name": "--submit",
+      "description": "URL of existing profile in new site to submit",
+      "takesValue": true
+    },
+    {
+      "name": "--self-check",
+      "description": "Do self check for sites and database and disable non-working ones"
+    },
+    {
+      "name": "--stats",
+      "description": "Show database statistics (most frequent sites engines and tags)"
+    },
+    {
+      "name": "--print-not-found",
+      "description": "Print sites where the username was not found"
+    },
+    {
+      "name": "--print-errors",
+      "description": "Print errors messages: connection, captcha, site country ban, etc"
+    },
+    {
+      "name": "--verbose",
+      "description": "Display extra information and metrics",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--vv",
+      "description": "Display extra/service information and metrics",
+      "shorthand": "-info"
+    },
+    {
+      "name": "--debug",
+      "description": "Display extra/service/debug information and metrics, save responses in debug.log",
+      "shorthand": "-vvv"
+    },
+    {
+      "name": "--no-color",
+      "description": "Don't color terminal output"
+    },
+    {
+      "name": "--no-progressbar",
+      "description": "Don't show progressbar"
+    },
+    {
+      "name": "--txt",
+      "description": "Create a TXT report (one report per username)",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--csv",
+      "description": "Create a CSV report (one report per username)",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--html",
+      "description": "Create an HTML report (one report per username)",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--xmind",
+      "description": "Create a XMind 8 mindmap report (one report per username)",
+      "shorthand": "-X"
+    },
+    {
+      "name": "--pdf",
+      "description": "Create a PDF report (one report per username)",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--graph",
+      "description": "Create a graph report (one report per username)",
+      "shorthand": "-G"
+    },
+    {
+      "name": "--json",
+      "description": "Generate a JSON report of specific type: simple, ndjson (one report per username)",
+      "shorthand": "-J",
+      "takesValue": true,
+      "values": [
+        "simple",
+        "ndjson"
+      ]
+    },
+    {
+      "name": "--reports-sorting",
+      "description": "Method of results sorting in reports (default: in order of getting the result)",
+      "takesValue": true,
+      "values": [
+        "default",
+        "data"
+      ]
+    }
+  ]
+}

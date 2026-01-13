@@ -1,0 +1,207 @@
+{
+  "name": "newman",
+  "description": "Newman is a command-line collection runner for Postman",
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "Initiate a Postman Collection run from a given URL or path",
+      "flags": [
+        {
+          "name": "--environment",
+          "description": "Specify a URL or path to a Postman Environment",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--globals",
+          "description": "Specify a URL or path to a file containing Postman Globals",
+          "shorthand": "-g",
+          "takesValue": true
+        },
+        {
+          "name": "--reporters",
+          "description": "Specify the reporters to use for this run",
+          "shorthand": "-r",
+          "takesValue": true
+        },
+        {
+          "name": "--iteration-count",
+          "description": "Define the number of iterations to run",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--iteration-data",
+          "description": "Specify a data file to use for iterations (either JSON or CSV)",
+          "shorthand": "-d",
+          "takesValue": true,
+          "values": [
+            "JSON",
+            "CSV"
+          ]
+        },
+        {
+          "name": "--folder",
+          "description": "Specify the folder to run from a collection. Can be specified multiple times to run multiple folders",
+          "takesValue": true
+        },
+        {
+          "name": "--global-var",
+          "description": "Allows the specification of global variables via the command line, in a key=value format",
+          "takesValue": true
+        },
+        {
+          "name": "--env-var",
+          "description": "Allows the specification of environment variables via the command line, in a key=value format",
+          "takesValue": true
+        },
+        {
+          "name": "--export-environment",
+          "description": "Exports the final environment to a file after completing the run",
+          "takesValue": true
+        },
+        {
+          "name": "--export-globals",
+          "description": "Exports the final globals to a file after completing the run",
+          "takesValue": true
+        },
+        {
+          "name": "--export-collection",
+          "description": "Exports the executed collection to a file after completing the run",
+          "takesValue": true
+        },
+        {
+          "name": "--postman-api-key",
+          "description": "API Key used to load the resources from the Postman API",
+          "takesValue": true
+        },
+        {
+          "name": "--bail",
+          "description": "Specify whether or not to gracefully stop a collection run on encountering an error and whether to end the run with an error based on the optional modifier",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore-redirects",
+          "description": "Prevents Newman from automatically following 3XX redirect responses"
+        },
+        {
+          "name": "--suppress-exit-code",
+          "description": "Specify whether or not to override the default exit code for the current run",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--silent",
+          "description": "Prevents Newman from showing output to CLI"
+        },
+        {
+          "name": "--disable-unicode",
+          "description": "Forces Unicode compliant symbols to be replaced by their plain text equivalents"
+        },
+        {
+          "name": "--color",
+          "description": "Enable/Disable colored output (auto|on|off)",
+          "takesValue": true,
+          "values": [
+            "auto",
+            "on",
+            "off"
+          ]
+        },
+        {
+          "name": "--delay-request",
+          "description": "Specify the extent of delay between requests (milliseconds)",
+          "takesValue": true
+        },
+        {
+          "name": "--timeout",
+          "description": "Specify a timeout for collection run (milliseconds)",
+          "takesValue": true
+        },
+        {
+          "name": "--timeout-request",
+          "description": "Specify a timeout for requests (milliseconds)",
+          "takesValue": true
+        },
+        {
+          "name": "--timeout-script",
+          "description": "Specify a timeout for scripts (milliseconds)",
+          "takesValue": true
+        },
+        {
+          "name": "--working-dir",
+          "description": "Specify the path to the working directory",
+          "takesValue": true
+        },
+        {
+          "name": "--no-insecure-file-read",
+          "description": "Prevents reading the files situated outside of the working directory"
+        },
+        {
+          "name": "--insecure",
+          "description": "Disables SSL validations",
+          "shorthand": "-k"
+        },
+        {
+          "name": "--ssl-client-cert-list",
+          "description": "Specify the path to a client certificates configurations (JSON)",
+          "takesValue": true
+        },
+        {
+          "name": "--ssl-client-cert",
+          "description": "Specify the path to a client certificate (PEM)",
+          "takesValue": true
+        },
+        {
+          "name": "--ssl-client-key",
+          "description": "Specify the path to a client certificate private key",
+          "takesValue": true
+        },
+        {
+          "name": "--ssl-client-passphrase",
+          "description": "Specify the client certificate passphrase (for protected key)",
+          "takesValue": true
+        },
+        {
+          "name": "--ssl-extra-ca-certs",
+          "description": "Specify additionally trusted CA certificates (PEM)",
+          "takesValue": true
+        },
+        {
+          "name": "--cookie-jar",
+          "description": "Specify the path to a custom cookie jar (serialized tough-cookie JSON)",
+          "takesValue": true
+        },
+        {
+          "name": "--export-cookie-jar",
+          "description": "Exports the cookie jar to a file after completing the run",
+          "takesValue": true
+        },
+        {
+          "name": "--verbose",
+          "description": "Show detailed information of collection run and each request sent"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "name": "railway",
+  "description": "CLI for managing Railway Apps",
+  "subcommands": [
+    {
+      "name": "add",
+      "description": "Add a plugin to your project"
+    },
+    {
+      "name": "completion",
+      "description": "Generate shell-completions"
+    },
+    {
+      "name": "connect",
+      "description": "Connect to a plugin"
+    },
+    {
+      "name": "delete",
+      "description": "Delete a project"
+    },
+    {
+      "name": "docs",
+      "description": "Open Railway Documentation in default browser"
+    },
+    {
+      "name": "down",
+      "description": "Remove the most recent deployment",
+      "flags": [
+        {
+          "name": "--environment",
+          "description": "Environment to delete from",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "environment",
+      "description": "Change your environment"
+    },
+    {
+      "name": "help",
+      "description": "Get help about any command"
+    },
+    {
+      "name": "init",
+      "description": "Create a new railway project"
+    },
+    {
+      "name": "link",
+      "description": "Connect to an existing railway project"
+    },
+    {
+      "name": "list",
+      "description": "List all railway projects"
+    },
+    {
+      "name": "login",
+      "description": "Login to railway",
+      "flags": [
+        {
+          "name": "--browserless",
+          "description": "Login without opening a browser"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "Logout of railway"
+    },
+    {
+      "name": "logs",
+      "description": "Show logs for the most-recent deployment",
+      "flags": [
+        {
+          "name": "--lines",
+          "description": "Output a specific number of lines",
+          "shorthand": "-n",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "open",
+      "description": "Open the project",
+      "subcommands": [
+        {
+          "name": "live",
+          "description": "Open the live project"
+        },
+        {
+          "name": "metrics",
+          "description": "Open project metrics"
+        },
+        {
+          "name": "settings",
+          "description": "Open project settings"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Run a local command using variables from the active environment",
+      "flags": [
+        {
+          "name": "--environment",
+          "description": "Environment to run in",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--service",
+          "description": "Define specific service",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "description": "Open a subshell with Railway variables available",
+      "flags": [
+        {
+          "name": "--service",
+          "description": "Deploy app to specific service",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "View the status of railway project"
+    },
+    {
+      "name": "unlink",
+      "description": "Disconnects the current directory from a Railway project"
+    },
+    {
+      "name": "up",
+      "description": "Deploy to railway",
+      "flags": [
+        {
+          "name": "--detach",
+          "description": "Detach from build logs",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run in",
+          "shorthand": "-e"
+        },
+        {
+          "name": "--service",
+          "description": "Deploy app to specific service",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "variables",
+      "description": "Work with environment variables",
+      "subcommands": [
+        {
+          "name": "delete",
+          "description": "Delete variable"
+        },
+        {
+          "name": "get",
+          "description": "Get variable value"
+        },
+        {
+          "name": "set",
+          "description": "Set variable value"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--environment",
+          "description": "Environment",
+          "shorthand": "-e"
+        },
+        {
+          "name": "--service",
+          "description": "Deploy app to specific service",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Get the version of railway's CLI"
+    },
+    {
+      "name": "whoami",
+      "description": "Get the logged in user"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for railway",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show railway version",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--verbose",
+      "description": "Enable verbose output",
+      "shorthand": "-v"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "name": "ag",
+  "description": "Recursively search for PATTERN in PATH. Like grep or ack, but faster",
+  "flags": [
+    {
+      "name": "--ackmate",
+      "description": "Output results in a format parseable by AckMate https://github.com/protocool/AckMate"
+    },
+    {
+      "name": "--affinity",
+      "description": "Set thread affinity (if platform supports it)"
+    },
+    {
+      "name": "--noaffinity",
+      "description": "Don't set thread affinity (if platform supports it)"
+    },
+    {
+      "name": "--all-types",
+      "description": "Search all files. This doesn't include hidden files, and doesn't respect any ignore files",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--after",
+      "description": "Print lines after match",
+      "shorthand": "-A",
+      "takesValue": true
+    },
+    {
+      "name": "--before",
+      "description": "Print lines before match",
+      "shorthand": "-B",
+      "takesValue": true
+    },
+    {
+      "name": "--nobreak",
+      "description": "Print a newline between matches in different files. Enabled by default"
+    },
+    {
+      "name": "--count",
+      "description": "Only  print the number of matches in each file. Note: This is the number of matches, not the number of matching lines. Pipe output to wc -l if you want the number of matching lines",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--color",
+      "description": "Print color codes in results"
+    },
+    {
+      "name": "--nocolor",
+      "description": "Don't print color codes in results"
+    },
+    {
+      "name": "--color-line-number",
+      "description": "Color codes for line numbers. Default is 1;33"
+    },
+    {
+      "name": "--color-match",
+      "description": "Color codes for result match numbers. Default is 30;43"
+    },
+    {
+      "name": "--color-path",
+      "description": "Color codes for path names. Default is 1;32"
+    },
+    {
+      "name": "--column",
+      "description": "Print column numbers in results"
+    },
+    {
+      "name": "--context",
+      "description": "Print lines before and after matches",
+      "shorthand": "-C",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Output ridiculous amounts of debugging info. Not useful unless you're actually debugging",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--depth",
+      "description": "Search up to NUM directories deep, -1 for unlimited",
+      "takesValue": true
+    },
+    {
+      "name": "--filename",
+      "description": "Print file names"
+    },
+    {
+      "name": "--nofilename",
+      "description": "Don't print file names"
+    },
+    {
+      "name": "--follow",
+      "description": "Follow symlinks",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--nofollow",
+      "description": "Don't follow symlinks"
+    },
+    {
+      "name": "--fixed-strings",
+      "description": "Alias for --literal for compatibility with grep",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--group",
+      "description": "Lumps multiple matches in the same file together, and presents them under a single occurrence of the filename"
+    },
+    {
+      "name": "--nogroup",
+      "description": "Refrains from lumping matches in the same file together, and instead places the filename at the start of each match line"
+    },
+    {
+      "name": "-g",
+      "description": "Print filenames matching PATTERN",
+      "takesValue": true
+    },
+    {
+      "name": "--file-search-regex",
+      "description": "Only search files whose names match PATTERN",
+      "shorthand": "-G",
+      "takesValue": true
+    },
+    {
+      "name": "--heading",
+      "description": "Print filenames above matching contents",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--noheading",
+      "description": "Don't print filenames above matching contents"
+    },
+    {
+      "name": "--hidden",
+      "description": "Search hidden files. This option obeys ignored files"
+    },
+    {
+      "name": "--ignore",
+      "description": "Ignore files/directories whose names match this pattern. Literal file and directory names are also allowed",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-dir",
+      "description": "Alias for --ignore for compatibility with ack",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Match case-insensitively",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--files-with-matches",
+      "description": "Only print the names of files containing matches, not the matching lines. An empty query will print all files that would be searched",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--files-without-matches",
+      "description": "Only print the names of files that don't contain matches",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--list-file-types",
+      "description": "See FILE TYPES below"
+    },
+    {
+      "name": "--max-count",
+      "description": "Skip the rest of a file after NUM matches. Default is 0, which never skips",
+      "shorthand": "-m",
+      "takesValue": true
+    },
+    {
+      "name": "--mmap",
+      "description": "Use of memory-mapped I/O. Defaults to true on platforms where is faster than . (All but macOS.)"
+    },
+    {
+      "name": "--nommap",
+      "description": "Don't use of memory-mapped I/O. Defaults to true on platforms where is faster than . (All but macOS.)"
+    },
+    {
+      "name": "--multiline",
+      "description": "Match regexes across newlines"
+    },
+    {
+      "name": "--nomultiline",
+      "description": "Don't match regexes across newlines"
+    },
+    {
+      "name": "--norecurse",
+      "description": "Don't recurse into directories",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--numbers",
+      "description": "Print line numbers"
+    },
+    {
+      "name": "--nonumbers",
+      "description": "Don't print line numbers"
+    },
+    {
+      "name": "--only-matching",
+      "description": "Print only the matching part of the lines",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--one-device",
+      "description": "When  recursing  directories, don't scan dirs that reside on other storage devices. This lets you avoid scanning slow network mounts. This feature is not supported on all platforms"
+    },
+    {
+      "name": "--path-to-ignore",
+      "description": "Provide a path to a specific .ignore file",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--pager",
+      "description": "Use a pager such as less. Use --nopager to override. This option is also ignored if output is piped to another program",
+      "takesValue": true,
+      "values": [
+        "more",
+        "less",
+        "most"
+      ]
+    },
+    {
+      "name": "--parallel",
+      "description": "Parse the input stream as a search term, not data to search. This is meant to be  used  with  tools  such  as  GNU  parallel.  For  example:  echo \"foo\nbar\nbaz\" | parallel \"ag {} .\" will run 3 inst..."
+    },
+    {
+      "name": "--print-long-lines",
+      "description": "Print matches on very long lines (> 2k characters by default)"
+    },
+    {
+      "name": "--passthrough",
+      "description": "When searching a stream, print all lines even if they don't match"
+    },
+    {
+      "name": "--literal",
+      "description": "Do not parse PATTERN as a regular expression. Try to match it literally",
+      "shorthand": "-Q"
+    },
+    {
+      "name": "--recurse",
+      "description": "Recurse into directories when searching. Default is true",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--case-sensitive",
+      "description": "Match case-sensitively",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--smart-case",
+      "description": "Match case-sensitively if there are any uppercase letters in PATTERN, case-insensitively otherwise. Enabled by default",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--search-binary",
+      "description": "Search binary files for matches"
+    },
+    {
+      "name": "--silent",
+      "description": "Suppress all log messages, including errors"
+    },
+    {
+      "name": "--stats",
+      "description": "Print stats (files scanned, time taken, etc)"
+    },
+    {
+      "name": "--stats-only",
+      "description": "Print stats (files scanned, time taken, etc) and nothing else"
+    },
+    {
+      "name": "--all-text",
+      "description": "Search all text files. This doesn't include hidden files",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--unrestricted",
+      "description": "Search all files. This ignores .ignore, .gitignore, etc. It searches binary and hidden files as well",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--skip-vcs-ignores",
+      "description": "Ignore VCS ignore files (.gitignore, .hgignore), but still use .ignore",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--invert-match",
+      "description": "Match every line not containing the specified pattern",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--version",
+      "description": "Print version info",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--vimgrep",
+      "description": "Output results in the same form as Vim's :vimgrep /pattern/g Here is a ~/.vimrc configuration example: set grepprg=ag --vimgrep $* set grepformat=%f:%l:%c:%m Then use :grep to grep for something. T..."
+    },
+    {
+      "name": "--word-regexp",
+      "description": "Only match whole words",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--workers",
+      "description": "Use NUM worker threads. Default is the number of CPU cores, with a max of 8",
+      "takesValue": true
+    },
+    {
+      "name": "--search-zip",
+      "description": "Search contents of compressed files. Currently, gz and xz are supported. This option requires that ag is built with lzma and zlib",
+      "shorthand": "-z"
+    },
+    {
+      "name": "--null",
+      "description": "Separate the filenames with \u0000, rather than \n: this allows xargs -0 <command> to correctly process filenames containing spaces or newlines",
+      "shorthand": "-0"
+    }
+  ]
+}

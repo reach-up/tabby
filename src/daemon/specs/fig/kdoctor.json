@@ -1,0 +1,29 @@
+{
+  "name": "kdoctor",
+  "description": "Tool that helps to set up the environment for Kotlin Multiplatform Mobile app development",
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Report a version of KDoctor"
+    },
+    {
+      "name": "--verbose",
+      "description": "Report an extended information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--all",
+      "description": "Run extra diagnostics",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--team-ids",
+      "description": "Report all available Apple dev team ids"
+    },
+    {
+      "name": "--help",
+      "description": "Usage info",
+      "shorthand": "-h"
+    }
+  ]
+}

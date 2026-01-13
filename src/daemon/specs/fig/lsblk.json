@@ -1,0 +1,153 @@
+{
+  "name": "lsblk",
+  "description": "List block devices",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for lsblk",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show version for lsblk",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--all",
+      "description": "Also list empty devices and RAM disk devices",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--bytes",
+      "description": "Print the SIZE column in bytes",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--discard",
+      "description": "Print information about the discarding capabilities (TRIM, UNMAP) for each device",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--nodeps",
+      "description": "Do not print holder devices or slaves",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--dedup",
+      "description": "Use column as a de-duplication key to de-duplicate output tree",
+      "shorthand": "-E",
+      "takesValue": true
+    },
+    {
+      "name": "--exclude",
+      "description": "Exclude the devices specified by the comma-separated list of major device numbers",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--fs",
+      "description": "Output info about filesystems",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--include",
+      "description": "Include devices specified by the comma-separated list of major device numbers",
+      "shorthand": "-I",
+      "takesValue": true
+    },
+    {
+      "name": "--ascii",
+      "description": "Use ASCII characters for tree formatting",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--json",
+      "description": "Use JSON output format",
+      "shorthand": "-J"
+    },
+    {
+      "name": "--list",
+      "description": "Produce output in the form of a list",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--merge",
+      "description": "Group parents of sub-trees to provide more readable output for RAIDs and Multi-path devices",
+      "shorthand": "-M"
+    },
+    {
+      "name": "--perms",
+      "description": "Output info about device owner, group and mode",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--noheadings",
+      "description": "Do not print a header line",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--output",
+      "description": "Specify which output columns to print",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--output-all",
+      "description": "Output all available columns",
+      "shorthand": "-O"
+    },
+    {
+      "name": "--pairs",
+      "description": "Produce output in the form of key-value pairs",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--raw",
+      "description": "Produce output in raw format",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--scsi",
+      "description": "Output info about SCSI devices only",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--inverse",
+      "description": "Print dependencies in inverse order",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--tree",
+      "description": "Force tree-like output format",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--topology",
+      "description": "Output info about block-device topology",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--width",
+      "description": "Specifies output width as a number of characters",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--sort",
+      "description": "Sort output lines by column",
+      "shorthand": "-x",
+      "takesValue": true
+    },
+    {
+      "name": "--zoned",
+      "description": "Print the zone model for each device",
+      "shorthand": "-z"
+    },
+    {
+      "name": "--sysroot",
+      "description": "Gather data for a Linux instance other than the instance from which the lsblk command is issued",
+      "takesValue": true
+    }
+  ]
+}

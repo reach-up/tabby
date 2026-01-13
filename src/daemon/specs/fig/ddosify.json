@@ -1,0 +1,106 @@
+{
+  "name": "ddosify",
+  "description": "High-performance load testing tool, written in Golang",
+  "flags": [
+    {
+      "name": "-t",
+      "description": "Target website URL. Example: https://ddosify.com",
+      "takesValue": true
+    },
+    {
+      "name": "-n",
+      "description": "Total request count. Default: 100",
+      "takesValue": true
+    },
+    {
+      "name": "-d",
+      "description": "Test duration in seconds. Default: 10",
+      "takesValue": true
+    },
+    {
+      "name": "-l",
+      "description": "Type of the request. Default: linear",
+      "takesValue": true,
+      "values": [
+        "linear",
+        "incremental",
+        "waved"
+      ]
+    },
+    {
+      "name": "-m",
+      "description": "HTTP Methods. Default: GET",
+      "takesValue": true,
+      "values": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "HEAD",
+        "PATCH",
+        "OPTIONS"
+      ]
+    },
+    {
+      "name": "-b",
+      "description": "Body for the request",
+      "takesValue": true
+    },
+    {
+      "name": "-a",
+      "description": "Basic authentication",
+      "takesValue": true,
+      "values": [
+        "username:password"
+      ]
+    },
+    {
+      "name": "-h",
+      "description": "Headers of the request. You can provide multiple headers",
+      "takesValue": true,
+      "values": [
+        "Content-Type: application/json",
+        "User-Agent: DdosifyLoadGenerator/0.8.1"
+      ]
+    },
+    {
+      "name": "-T",
+      "description": "Timeout in seconds. Default: 5",
+      "takesValue": true
+    },
+    {
+      "name": "-P",
+      "description": "Proxy address",
+      "takesValue": true,
+      "values": [
+        "http://user:pass@proxy_host.com:port"
+      ]
+    },
+    {
+      "name": "-o",
+      "description": "Test result output format. Default: stdout",
+      "takesValue": true,
+      "values": [
+        "stdout",
+        "stdout-json"
+      ]
+    },
+    {
+      "name": "--config",
+      "description": "Config file of the load test i.e example_ddosify_config.json",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Prints version, git commit, built date (utc)"
+    },
+    {
+      "name": "--debug",
+      "description": "Iterates the scenario once and prints curl-like verbose result"
+    },
+    {
+      "name": "--help",
+      "description": "Prints CLI flags"
+    }
+  ]
+}

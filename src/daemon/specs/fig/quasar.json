@@ -1,0 +1,172 @@
+{
+  "name": "quasar",
+  "description": "Quasar Framework CLI",
+  "subcommands": [
+    {
+      "name": "create",
+      "description": "Create a new Quasar project",
+      "flags": [
+        {
+          "name": "--kit",
+          "description": "Use specific starter kit",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--branch",
+          "description": "Use specific branch of the starter kit",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--clone",
+          "description": "Use git clone",
+          "shorthand": "-c"
+        },
+        {
+          "name": "--offline",
+          "description": "Use a cached starter kit",
+          "shorthand": "-o"
+        },
+        {
+          "name": "--help",
+          "description": "Output usage information",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Gather environment information for issue reporting",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Output usage information",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrade Quasar Framework packages",
+      "flags": [
+        {
+          "name": "--install",
+          "description": "Also perform package upgrades",
+          "shorthand": "-i"
+        },
+        {
+          "name": "--prerelease",
+          "description": "Allow pre-release versions (alpha/beta)",
+          "shorthand": "-p"
+        },
+        {
+          "name": "--major",
+          "description": "Allow newer major versions (breaking changes)",
+          "shorthand": "-m"
+        },
+        {
+          "name": "--help",
+          "description": "Output usage information",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "serve",
+      "description": "Start development server",
+      "flags": [
+        {
+          "name": "--port",
+          "description": "Port to use",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--hostname",
+          "description": "Address to use",
+          "shorthand": "-H",
+          "takesValue": true
+        },
+        {
+          "name": "--gzip",
+          "description": "Compress content",
+          "shorthand": "-g"
+        },
+        {
+          "name": "--silent",
+          "description": "Suppress log message",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--colors",
+          "description": "Log messages with colors"
+        },
+        {
+          "name": "--open",
+          "description": "Open browser window after starting",
+          "shorthand": "-o"
+        },
+        {
+          "name": "--cache",
+          "description": "Cache time (max-age) in seconds",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--micro",
+          "description": "Use micro-cache",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--history",
+          "description": "Use history api fallback"
+        },
+        {
+          "name": "--index",
+          "description": "History mode (only!) index url path",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--https",
+          "description": "Enable HTTPS"
+        },
+        {
+          "name": "--cert",
+          "description": "Path to SSL cert file (Optional)",
+          "shorthand": "-C",
+          "takesValue": true
+        },
+        {
+          "name": "--key",
+          "description": "Path to SSL key file (Optional)",
+          "shorthand": "-K",
+          "takesValue": true
+        },
+        {
+          "name": "--proxy",
+          "description": "Proxy specific requests defined in file",
+          "takesValue": true
+        },
+        {
+          "name": "--cors",
+          "description": "Enable CORS for all requests"
+        },
+        {
+          "name": "--help",
+          "description": "Output usage information",
+          "shorthand": "-h"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Output usage information",
+      "shorthand": "-h"
+    }
+  ]
+}

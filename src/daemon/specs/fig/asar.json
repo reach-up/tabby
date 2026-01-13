@@ -1,0 +1,33 @@
+{
+  "name": "asar",
+  "description": "A simple extensive tar-like archive format with indexing",
+  "subcommands": [
+    {
+      "name": "pack",
+      "description": "Create asar archive"
+    },
+    {
+      "name": "list",
+      "description": "List files of asar archive"
+    },
+    {
+      "name": "extract-file",
+      "description": "Extract one file from archive"
+    },
+    {
+      "name": "extract",
+      "description": "Extract archive"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for asar",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--V",
+      "description": "Output the version number"
+    }
+  ]
+}

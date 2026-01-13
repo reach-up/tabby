@@ -1,0 +1,112 @@
+{
+  "name": "vapor",
+  "description": "Vapor Toolbox (Server-side Swift web framework)",
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Builds an app in the console"
+    },
+    {
+      "name": "new",
+      "description": "Generates a new app",
+      "flags": [
+        {
+          "name": "--template",
+          "description": "The URL of a Git repository to use as a template",
+          "shorthand": "-T"
+        },
+        {
+          "name": "--branch",
+          "description": "Template repository branch to use"
+        },
+        {
+          "name": "--output",
+          "description": "The directory to place the new project in",
+          "shorthand": "-o"
+        },
+        {
+          "name": "--no-commit",
+          "description": "Skips adding a first commit to the newly created repo"
+        }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "Cleans temporary files",
+      "flags": [
+        {
+          "name": "--update",
+          "description": "Delete Package.resolved file if it exists",
+          "shorthand": "-u"
+        },
+        {
+          "name": "--global",
+          "description": "Clean Xcode's global DerivedData cache",
+          "shorthand": "-g"
+        },
+        {
+          "name": "--swiftpm",
+          "description": "Delete .swiftpm folder",
+          "shorthand": "-s"
+        }
+      ]
+    },
+    {
+      "name": "heroku",
+      "description": "Commands for working with Heroku",
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "Configures app for deployment to Heroku"
+        },
+        {
+          "name": "push",
+          "description": "Deploys app to Heroku"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Runs an app from the console. Equivalent to `swift run --enable-test-discovery Run`"
+    },
+    {
+      "name": "supervisor",
+      "description": "Commands for working with Supervisord",
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "Creates a Supervisor entry for the current project"
+        },
+        {
+          "name": "restart",
+          "description": "Restarts current project in Supervisor"
+        },
+        {
+          "name": "update",
+          "description": "Updates Supervisor entry for current project"
+        }
+      ]
+    },
+    {
+      "name": "xcode",
+      "description": "Opens an app in Xcode"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for vapor",
+      "shorthand": "-h",
+      "takesValue": true,
+      "values": [
+        "clean",
+        "heroku",
+        "new",
+        "run",
+        "supervisor",
+        "xcode",
+        "build"
+      ]
+    }
+  ]
+}

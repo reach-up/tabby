@@ -1,0 +1,358 @@
+{
+  "name": "eza",
+  "description": "A modern replacement for ls",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show list of command-line options",
+      "shorthand": "-?"
+    },
+    {
+      "name": "--version",
+      "description": "Show version of eza",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--oneline",
+      "description": "Display one entry per line",
+      "shorthand": "-1"
+    },
+    {
+      "name": "--long",
+      "description": "Display extended file metadata as a table",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--grid",
+      "description": "Display entries as a grid (default)",
+      "shorthand": "-G"
+    },
+    {
+      "name": "--across",
+      "description": "Sort the grid across, rather than downward",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--recurse",
+      "description": "Recurse into directories",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--tree",
+      "description": "Recurse into directories as a tree",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--dereference",
+      "description": "Dereference symbolic links when displaying information",
+      "shorthand": "-X"
+    },
+    {
+      "name": "--classify",
+      "description": "Display type indicator by file names",
+      "shorthand": "-F",
+      "takesValue": true,
+      "values": [
+        "always",
+        "never"
+      ]
+    },
+    {
+      "name": "--color",
+      "description": "When to use terminal colours",
+      "takesValue": true,
+      "values": [
+        "always",
+        "never"
+      ]
+    },
+    {
+      "name": "--color-scale",
+      "description": "Highlight levels of 'field' distinctly",
+      "takesValue": true,
+      "values": [
+        "all",
+        "age",
+        "size"
+      ]
+    },
+    {
+      "name": "--color-scale-mode",
+      "description": "Use gradient or fixed colors in --color-scale",
+      "takesValue": true,
+      "values": [
+        "fixed",
+        "gradient"
+      ]
+    },
+    {
+      "name": "--icons",
+      "description": "When to display icons",
+      "takesValue": true,
+      "values": [
+        "always",
+        "never"
+      ]
+    },
+    {
+      "name": "--no-quotes",
+      "description": "Don't quote file names with spaces"
+    },
+    {
+      "name": "--hyperlink",
+      "description": "Display entries as hyperlinks"
+    },
+    {
+      "name": "--absolute",
+      "description": "Display entries with their absolute path",
+      "takesValue": true,
+      "values": [
+        "off",
+        "on",
+        "follow"
+      ]
+    },
+    {
+      "name": "--follow-symlinks",
+      "description": "Drill down into symbolic links that point to directories"
+    },
+    {
+      "name": "--width",
+      "description": "Set screen width in columns",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--all",
+      "description": "Show hidden and 'dot' files",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--almost-all",
+      "description": "Equivalent to '--all'",
+      "shorthand": "-A"
+    },
+    {
+      "name": "--list-dirs",
+      "description": "List directories like regular files",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--only-dirs",
+      "description": "List only directories",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--only-files",
+      "description": "List only files",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--show-symlinks",
+      "description": "Explicitly show symbolic links"
+    },
+    {
+      "name": "--no-symlinks",
+      "description": "Do not show symbolic links"
+    },
+    {
+      "name": "--level",
+      "description": "Limit the depth of recursion",
+      "shorthand": "-L",
+      "takesValue": true
+    },
+    {
+      "name": "--reverse",
+      "description": "Reverse the sort order",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--sort",
+      "description": "Which field to sort by",
+      "shorthand": "-s",
+      "takesValue": true,
+      "values": [
+        "name",
+        "Name",
+        "extension",
+        "Extension",
+        "size",
+        "modified",
+        "changed",
+        "accessed",
+        "created",
+        "inode"
+      ]
+    },
+    {
+      "name": "--group-directories-first",
+      "description": "List directories before other files"
+    },
+    {
+      "name": "--group-directories-last",
+      "description": "List directories after other files"
+    },
+    {
+      "name": "--ignore-glob",
+      "description": "Glob patterns (pipe-separated) of files to ignore",
+      "shorthand": "-I",
+      "takesValue": true
+    },
+    {
+      "name": "--git-ignore",
+      "description": "Ignore files mentioned in '.gitignore'"
+    },
+    {
+      "name": "--binary",
+      "description": "List file sizes with binary prefixes",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--bytes",
+      "description": "List file sizes in bytes, without any prefixes",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--group",
+      "description": "List each file's group",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--smart-group",
+      "description": "Only show group if it has a different name from owner"
+    },
+    {
+      "name": "--header",
+      "description": "Add a header row to each column",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--links",
+      "description": "List each file's number of hard links",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--inode",
+      "description": "List each file's inode number",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--mounts",
+      "description": "Show mount details",
+      "shorthand": "-M"
+    },
+    {
+      "name": "--numeric",
+      "description": "List numeric user and group IDs",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--flags",
+      "description": "List file flags",
+      "shorthand": "-O"
+    },
+    {
+      "name": "--blocksize",
+      "description": "Show size of allocated file system blocks",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--time",
+      "description": "Which timestamp field to list",
+      "shorthand": "-t",
+      "takesValue": true,
+      "values": [
+        "modified",
+        "changed",
+        "accessed",
+        "created"
+      ]
+    },
+    {
+      "name": "--modified",
+      "description": "Use the modified timestamp field",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--accessed",
+      "description": "Use the accessed timestamp field",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--created",
+      "description": "Use the created timestamp field",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--changed",
+      "description": "Use the changed timestamp field"
+    },
+    {
+      "name": "--time-style",
+      "description": "How to format timestamps",
+      "takesValue": true,
+      "values": [
+        "default",
+        "iso",
+        "long-iso",
+        "relative",
+        "+%Y-%m-%d %H:%M"
+      ]
+    },
+    {
+      "name": "--total-size",
+      "description": "Show the size of a directory as the size of all files and directories inside"
+    },
+    {
+      "name": "--octal-permissions",
+      "description": "List each file's permission in octal format",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--no-permissions",
+      "description": "Suppress the permissions field"
+    },
+    {
+      "name": "--no-filesize",
+      "description": "Suppress the filesize field"
+    },
+    {
+      "name": "--no-user",
+      "description": "Suppress the user field"
+    },
+    {
+      "name": "--no-time",
+      "description": "Suppress the time field"
+    },
+    {
+      "name": "--stdin",
+      "description": "Read file names from stdin, one per line or other separator specified in environment"
+    },
+    {
+      "name": "--git",
+      "description": "List each file's Git status, if tracked or ignored"
+    },
+    {
+      "name": "--no-git",
+      "description": "Suppress Git status"
+    },
+    {
+      "name": "--git-repos",
+      "description": "List root of git-tree status"
+    },
+    {
+      "name": "--git-repos-no-status",
+      "description": "List each git-repos branch name (much faster)"
+    },
+    {
+      "name": "--extended",
+      "description": "List each file's extended attributes and sizes",
+      "shorthand": "-@"
+    },
+    {
+      "name": "--context",
+      "description": "List each file's security context",
+      "shorthand": "-Z"
+    }
+  ]
+}

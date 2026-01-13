@@ -1,0 +1,39 @@
+{
+  "name": "hx",
+  "description": "A post-modern text editor",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--tutor",
+      "description": "Open the tutorial"
+    },
+    {
+      "name": "--health",
+      "description": "Check for errors in editor setup",
+      "takesValue": true
+    },
+    {
+      "name": "-v",
+      "description": "Increases logging verbosity"
+    },
+    {
+      "name": "--grammar",
+      "description": "Fetch or build tree-sitter grammars",
+      "shorthand": "-g",
+      "takesValue": true,
+      "values": [
+        "fetch",
+        "build"
+      ]
+    },
+    {
+      "name": "--version",
+      "description": "Print version information",
+      "shorthand": "-V"
+    }
+  ]
+}

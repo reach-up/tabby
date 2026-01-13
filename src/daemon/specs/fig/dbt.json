@@ -1,0 +1,711 @@
+{
+  "name": "dbt",
+  "description": "CLI for dbt - Data Build Tool",
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Run models, test tests, snapshot snapshots, and seed seeds",
+      "flags": [
+        {
+          "name": "--full-refresh",
+          "description": "Treat incremental models as table models"
+        },
+        {
+          "name": "--fail-fast",
+          "description": "Exit immediately if a single model fails to build",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "Use the selected profile",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--target",
+          "description": "Target profile configuration i.e. prod/dev",
+          "takesValue": true,
+          "values": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "name": "--vars",
+          "description": "Variable values to override dbt_project.yml",
+          "takesValue": true
+        },
+        {
+          "name": "--threads",
+          "description": "Number of concurrent database jobs",
+          "takesValue": true
+        },
+        {
+          "name": "--select",
+          "description": "Select subset of models",
+          "shorthand": "-s",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Runs the models in a project",
+      "flags": [
+        {
+          "name": "--full-refresh",
+          "description": "Treat incremental models as table models"
+        },
+        {
+          "name": "--fail-fast",
+          "description": "Exit immediately if a single model fails to build",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--use-colors",
+          "description": "Default value -- colorize run logs"
+        },
+        {
+          "name": "--no-use-colors",
+          "description": "Disable log colorizing"
+        },
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "Select the profile to use",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--target",
+          "description": "The target profile",
+          "takesValue": true,
+          "values": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "name": "--vars",
+          "description": "Variable values to override dbt_project.yml",
+          "takesValue": true
+        },
+        {
+          "name": "--threads",
+          "description": "Number of concurrent database jobs",
+          "takesValue": true
+        },
+        {
+          "name": "--select",
+          "description": "Select subset of models",
+          "shorthand": "-s",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "description": "Debugs dbt connections and projects",
+      "flags": [
+        {
+          "name": "--config-dir",
+          "description": "--config-dir"
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Initializes a new dbt project",
+      "flags": [
+        {
+          "name": "--adapter",
+          "description": "Add an adapter",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "compile",
+      "description": "Compiles (but does not run) the models in a project",
+      "flags": [
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "Select the profile to use",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--target",
+          "description": "The target profile",
+          "takesValue": true,
+          "values": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "name": "--vars",
+          "description": "Variable values to override dbt_project.yml",
+          "takesValue": true
+        },
+        {
+          "name": "--threads",
+          "description": "Number of concurrent database jobs",
+          "takesValue": true
+        },
+        {
+          "name": "--select",
+          "description": "Select subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        },
+        {
+          "name": "--selector",
+          "description": "This flag specifies one or more named selectors, defined in a <selector name>.yml file",
+          "takesValue": true
+        },
+        {
+          "name": "--defer",
+          "description": "Defer"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Executes tests defined in a project",
+      "flags": [
+        {
+          "name": "--fail-fast",
+          "description": "Exit immediately if a single model fails to build",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "Select the profile to use",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--data",
+          "description": "Run only custom data tests"
+        },
+        {
+          "name": "--schema",
+          "description": "Run only schema tests"
+        },
+        {
+          "name": "--select",
+          "description": "Select subset of models",
+          "shorthand": "-s",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        },
+        {
+          "name": "--selector",
+          "description": "This flag specifies one or more named selectors, defined in a <selector name>.yml file",
+          "takesValue": true
+        },
+        {
+          "name": "--defer",
+          "description": "Defer"
+        }
+      ]
+    },
+    {
+      "name": "deps",
+      "description": "Downloads dependencies for a project"
+    },
+    {
+      "name": "snapshot",
+      "description": "Executes 'snapshot' jobs defined in a project",
+      "flags": [
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--fail-fast",
+          "description": "Exit immediately if a single model fails to build",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--profile",
+          "description": "Select the profile to use",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--target",
+          "description": "The target profile",
+          "takesValue": true,
+          "values": [
+            "dev",
+            "prod"
+          ]
+        },
+        {
+          "name": "--vars",
+          "description": "Variable values to override dbt_project.yml",
+          "takesValue": true
+        },
+        {
+          "name": "--threads",
+          "description": "Number of concurrent database jobs",
+          "takesValue": true
+        },
+        {
+          "name": "--select",
+          "description": "Select subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "Deletes artifacts present in the dbt project"
+    },
+    {
+      "name": "seed",
+      "description": "Loads CSV files into the database",
+      "flags": [
+        {
+          "name": "--profiles-dir",
+          "description": "Set the profiles directory",
+          "takesValue": true,
+          "values": [
+            "profiles"
+          ]
+        },
+        {
+          "name": "--profile",
+          "description": "Select the profile to use",
+          "takesValue": true,
+          "values": [
+            "default"
+          ]
+        },
+        {
+          "name": "--fail-fast",
+          "description": "Exit immediately if a single model fails to build",
+          "shorthand": "-x"
+        },
+        {
+          "name": "--select",
+          "description": "Run specific seeds",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Exclude subset of models",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--bypass-cache",
+          "description": "Bypass the cache"
+        },
+        {
+          "name": "--selector",
+          "description": "This flag specifies one or more named selectors, defined in a <selector name>.yml file",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "docs",
+      "description": "Generates documentation for a project",
+      "subcommands": [
+        {
+          "name": "generate",
+          "description": "Generate your project's documentation website",
+          "flags": [
+            {
+              "name": "--no-compile",
+              "description": "Skip re-compilation"
+            }
+          ]
+        },
+        {
+          "name": "serve",
+          "description": "Serve your documentation on a local webserver (default prot 8000)",
+          "flags": [
+            {
+              "name": "--profiles-dir",
+              "description": "Skip re-compilation",
+              "takesValue": true
+            },
+            {
+              "name": "--profile",
+              "description": "Choose a profile",
+              "takesValue": true
+            },
+            {
+              "name": "--target",
+              "description": "The target profile",
+              "takesValue": true,
+              "values": [
+                "dev",
+                "prod"
+              ]
+            },
+            {
+              "name": "--port",
+              "description": "Choose a port",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "description": "Provides tools for working with source data (including validating that sources are 'fresh')",
+      "subcommands": [
+        {
+          "name": "snapshot-freshness",
+          "description": "snapshot-freshness",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Override the destination for sources.json",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--select",
+              "description": "This flag specifies one or more selection-type arguments used to filter the nodes returned by the dbt ls command",
+              "takesValue": true,
+              "values": [
+                "path:",
+                "tag:",
+                "config:",
+                "test_type:",
+                "test_name:"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run-operation",
+      "description": "Runs arbitrary maintenance SQL against the database",
+      "flags": [
+        {
+          "name": "--args",
+          "description": "Supply arguments to the macro",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "rpc",
+      "description": "Runs an RPC server that clients can submit queries to",
+      "flags": [
+        {
+          "name": "--host",
+          "description": "Specify the host to listen on",
+          "takesValue": true
+        },
+        {
+          "name": "--port",
+          "description": "The port to use",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "ls",
+      "description": "Lists resources defined in a dbt project",
+      "flags": [
+        {
+          "name": "--resource-type",
+          "description": "This flag limits the 'resource types' that dbt will return in the dbt ls command. By default, the following resources are included in the results of dbt ls: models, snapshots, seeds, tests, and sou...",
+          "takesValue": true,
+          "values": [
+            "source",
+            "analysis",
+            "model",
+            "snapshot",
+            "test",
+            "seed",
+            "default",
+            "all"
+          ]
+        },
+        {
+          "name": "--select",
+          "description": "This flag specifies one or more selection-type arguments used to filter the nodes returned by the dbt ls command",
+          "shorthand": "-s",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--exclude",
+          "description": "Specify selectors that should be excluded from the list of returned nodes",
+          "takesValue": true,
+          "values": [
+            "path:",
+            "tag:",
+            "config:",
+            "test_type:",
+            "test_name:"
+          ]
+        },
+        {
+          "name": "--selector",
+          "description": "This flag specifies one or more named selectors, defined in a <selector name>.yml file",
+          "takesValue": true
+        },
+        {
+          "name": "--output",
+          "description": "This flag controls the format of output from the dbt ls command",
+          "takesValue": true,
+          "values": [
+            "json",
+            "name",
+            "path",
+            "selector"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "parse",
+      "description": "Parse dbt project and write detailed timing information"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Currently installed version"
+    },
+    {
+      "name": "--record-timing-info",
+      "description": "Create a new file to record timing info",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Redirect debug logs to standard out",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--log-format",
+      "description": "Specify how dbt's logs should be formatted",
+      "takesValue": true,
+      "values": [
+        "text",
+        "json",
+        "default"
+      ]
+    },
+    {
+      "name": "--no-write-json",
+      "description": "Prevent dbt from writing JSOn artifacts to the 'target/' directory"
+    },
+    {
+      "name": "--strict",
+      "description": "Perform extra validation of dbt objects and internal consistency checks during compilation. Use only during development",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--warn-error",
+      "description": "Convert dbt warnings into errors"
+    },
+    {
+      "name": "--partial-parse",
+      "description": "Configure partial parsing for your project"
+    },
+    {
+      "name": "--no-partial-parse",
+      "description": "Turn off partial parsing for your project"
+    },
+    {
+      "name": "--use-colors",
+      "description": "Default value -- colorize run logs"
+    },
+    {
+      "name": "--no-use-colors",
+      "description": "Disable log colorizing"
+    }
+  ]
+}

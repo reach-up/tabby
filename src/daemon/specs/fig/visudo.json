@@ -1,0 +1,53 @@
+{
+  "name": "visudo",
+  "description": "Visudo edits the sudoers file, which defines the users and groups with administrator rights",
+  "flags": [
+    {
+      "name": "--check",
+      "description": "Checking existing sudoers file for syntax errors",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--file",
+      "description": "Set an alternative sudoers file location",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display a short help message",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--quiet",
+      "description": "Enable quiet mode (syntax error not printed)",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--strict",
+      "description": "Enable strict checking of the sudoers file",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--version",
+      "description": "Display version and exit",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--export",
+      "description": "Export JSON and write it to output_file",
+      "shorthand": "-x",
+      "takesValue": true
+    },
+    {
+      "name": "--perms",
+      "description": "Enforce default mode for the sudoers file",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--owner",
+      "description": "Enforce the default ownership for the sudoers file",
+      "shorthand": "-O"
+    }
+  ]
+}

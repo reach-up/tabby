@@ -1,0 +1,45 @@
+{
+  "name": "progressline",
+  "description": "⏳Track commands progress in a compact one-line format",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for progressline",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--log-all",
+      "description": "Log all lines above the progress line",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--static-text",
+      "description": "Set static text to display instead of the latest stdin data",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--activity-style",
+      "description": "Set style of the activity indicator",
+      "shorthand": "-s",
+      "takesValue": true,
+      "values": [
+        "dots",
+        "kitt",
+        "snake"
+      ]
+    },
+    {
+      "name": "--original-log-path",
+      "description": "Save the original log to a file",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--log-matches",
+      "description": "Log above progress line lines matching the given regular expressions",
+      "shorthand": "-m",
+      "takesValue": true
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "name": "lsd",
+  "description": "An ls command with a lot of pretty colors and some other stuff",
+  "flags": [
+    {
+      "name": "--oneline",
+      "description": "Display one entry per line",
+      "shorthand": "-1"
+    },
+    {
+      "name": "--almost-all",
+      "description": "Do not list implied . and",
+      "shorthand": "-A"
+    },
+    {
+      "name": "--all",
+      "description": "Do not ignore entries starting with",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--directory-only",
+      "description": "Display directories themselves, and not their contents (recursively when used with --tree)",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--classify",
+      "description": "Append indicator (one of */=>@|) at the end of the file names",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--human-readable",
+      "description": "For ls compatibility purposes ONLY, currently set by default",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--inode",
+      "description": "Display the index number of each file",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--dereference",
+      "description": "When showing file information for a symbolic link, show information for the file the link references rather than for the link itself",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--long",
+      "description": "Display the extended file metadata as a table",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--recursive",
+      "description": "Recurse into directories",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--reverse",
+      "description": "Reverse the order of the sort",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--sizesort",
+      "description": "Sort by size",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--timesort",
+      "description": "Sort by time modified",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--versionsort",
+      "description": "Natural sort of (version) numbers within text",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--classic",
+      "description": "Enable classic mode (no colors or icons)"
+    },
+    {
+      "name": "--extensionsort",
+      "description": "Sort by file extension",
+      "shorthand": "-X"
+    },
+    {
+      "name": "--help",
+      "description": "Prints help information"
+    },
+    {
+      "name": "--ignore-config",
+      "description": "Ignore the configuration file"
+    },
+    {
+      "name": "--no-symlink",
+      "description": "Do not display symlink target"
+    },
+    {
+      "name": "--total-size",
+      "description": "Display the total size of directories"
+    },
+    {
+      "name": "--tree",
+      "description": "Recurse into directories and present the result as a tree"
+    },
+    {
+      "name": "--version",
+      "description": "Prints version information",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--blocks",
+      "description": "Specify the blocks that will be displayed and in what order",
+      "takesValue": true,
+      "values": [
+        "permission",
+        "user",
+        "group",
+        "size",
+        "date",
+        "name",
+        "inode",
+        "links"
+      ]
+    },
+    {
+      "name": "--color",
+      "description": "When to use terminal colours",
+      "takesValue": true,
+      "values": [
+        "always",
+        "auto",
+        "never"
+      ]
+    },
+    {
+      "name": "--date",
+      "description": "How to display date",
+      "takesValue": true,
+      "values": [
+        "date",
+        "relative",
+        "+date-time-format"
+      ]
+    },
+    {
+      "name": "--depth",
+      "description": "Stop recursing into directories after reaching depth",
+      "takesValue": true
+    },
+    {
+      "name": "--group-dirs",
+      "description": "Sort the directories then the files",
+      "takesValue": true,
+      "values": [
+        "none",
+        "first",
+        "last"
+      ]
+    },
+    {
+      "name": "--icon",
+      "description": "When to print the icons",
+      "takesValue": true,
+      "values": [
+        "always",
+        "auto",
+        "never"
+      ]
+    },
+    {
+      "name": "--icon-theme",
+      "description": "Whether to use fancy or unicode icons",
+      "takesValue": true,
+      "values": [
+        "fancy",
+        "unicode"
+      ]
+    },
+    {
+      "name": "--ignore-glob",
+      "description": "Do not display files/directories with names matching the glob . More than one can be specified by repeating the argument",
+      "takesValue": true
+    },
+    {
+      "name": "--size",
+      "description": "How to display size",
+      "takesValue": true,
+      "values": [
+        "default",
+        "short",
+        "bytes"
+      ]
+    },
+    {
+      "name": "--sort",
+      "description": "Sort by WORD instead of name",
+      "takesValue": true,
+      "values": [
+        "size",
+        "time",
+        "version",
+        "extension"
+      ]
+    }
+  ]
+}

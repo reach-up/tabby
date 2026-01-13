@@ -1,0 +1,30 @@
+{
+  "name": "tac",
+  "description": "Concatenate and print files in reverse",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display this help and exit"
+    },
+    {
+      "name": "--before",
+      "description": "Attach the separator before instead of after",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--regex",
+      "description": "Interpret the separator as a regular expression",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--separator",
+      "description": "Use STRING as the separator instead of newline",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Output version information and exit"
+    }
+  ]
+}

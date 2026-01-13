@@ -1,0 +1,521 @@
+{
+  "name": "tb",
+  "description": "Tinybird CLI",
+  "subcommands": [
+    {
+      "name": "check",
+      "description": "Check file syntax",
+      "flags": [
+        {
+          "name": "--debug",
+          "description": "Print internal representation"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "dependencies",
+      "description": "Print all data sources dependencies",
+      "flags": [
+        {
+          "name": "--no-deps",
+          "description": "Print only data sources with no pipes using them"
+        },
+        {
+          "name": "--match",
+          "description": "Retrieve any resource matching the pattern",
+          "takesValue": true
+        },
+        {
+          "name": "--pipe",
+          "description": "Retrieve any resource used by pipe",
+          "takesValue": true
+        },
+        {
+          "name": "--datasource",
+          "description": "Retrieve resources depending on this Data Source",
+          "takesValue": true
+        },
+        {
+          "name": "--check-for-partial-replace",
+          "description": "Retrieve dependant Data Sources that will have their data replaced if a partial replace is executed in the Data Source selected"
+        },
+        {
+          "name": "--recursive",
+          "description": "Calculate recursive dependencies"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "description": "Diffs local datafiles to the corresponding remote files in the workspace",
+      "flags": [
+        {
+          "name": "--fmt",
+          "description": "Format files before doing the diff, default is True so both files match the format"
+        },
+        {
+          "name": "--no-fmt",
+          "description": "Format files before doing the diff, default is True so both files match the format"
+        },
+        {
+          "name": "--no-color",
+          "description": "Don't colorize diff"
+        },
+        {
+          "name": "--main",
+          "description": "Diffs local datafiles to the corresponding remote files in the main workspace. Only works when authenticated on a branch"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "drop-prefix",
+      "description": "Drop all the resources inside a project with prefix. This command is dangerous because it removes everything, use with care",
+      "flags": [
+        {
+          "name": "--yes",
+          "description": "Do not ask for confirmation"
+        },
+        {
+          "name": "--dry-run",
+          "description": "Run the command without removing anything"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "Formats a .datasource, .pipe or .incl file\n\nThis command removes comments starting with # from the file, use DESCRIPTION instead.\n\nThe format command tries to parse the datafile so syntax errors mi...",
+      "flags": [
+        {
+          "name": "--line-length",
+          "description": "A number indicating the maximum characters per line in the node SQL, lines will be splitted based on the SQL syntax and the number of characters passed as a parameter",
+          "takesValue": true
+        },
+        {
+          "name": "--dry-run",
+          "description": "Don't ask to override the local file"
+        },
+        {
+          "name": "--yes",
+          "description": "Do not ask for confirmation to overwrite the local file"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Initialize folder layout",
+      "flags": [
+        {
+          "name": "--generate-datasources",
+          "description": "Generate datasources based on CSV, NDJSON and Parquet files in this folder"
+        },
+        {
+          "name": "--folder",
+          "description": "Folder where files will be placed",
+          "takesValue": true
+        },
+        {
+          "name": "--force",
+          "description": "Overrides existing files"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "materialize",
+      "description": "[BETA] Given a local Pipe datafile path (FILENAME) and optionally a Materialized View name (TARGET_DATASOURCE), choose one of its nodes to materialize.\n\nThis command guides you to generate the Mate...",
+      "flags": [
+        {
+          "name": "--prefix",
+          "description": "Use prefix for all the resources",
+          "takesValue": true
+        },
+        {
+          "name": "--push-deps",
+          "description": "Push dependencies, disabled by default"
+        },
+        {
+          "name": "--workspace_map",
+          "description": "--workspace_map",
+          "takesValue": true
+        },
+        {
+          "name": "--workspace",
+          "description": "Add a workspace path to the list of external workspaces, usage: --workspace name path/to/folder",
+          "takesValue": true
+        },
+        {
+          "name": "--no-versions",
+          "description": "When set, resource dependency versions are not used, it pushes the dependencies as-is"
+        },
+        {
+          "name": "--verbose",
+          "description": "Prints more log"
+        },
+        {
+          "name": "--force-populate",
+          "description": "Subset or full",
+          "takesValue": true
+        },
+        {
+          "name": "--unlink-on-populate-error",
+          "description": "If the populate job fails the Materialized View is unlinked and new data won't be ingested in the Materialized View. First time a populate job fails, the Materialized View is always unlinked"
+        },
+        {
+          "name": "--override-pipe",
+          "description": "Override pipe if exists or prompt"
+        },
+        {
+          "name": "--override-datasource",
+          "description": "Override data source if exists or prompt"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "description": "Learn how to include info about the CLI in your shell PROMPT",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "pull",
+      "description": "Retrieve latest versions for project files from Tinybird",
+      "flags": [
+        {
+          "name": "--folder",
+          "description": "Folder where files will be placed",
+          "takesValue": true
+        },
+        {
+          "name": "--auto",
+          "description": "Saves datafiles automatically into their default directories (/datasources or /pipes)"
+        },
+        {
+          "name": "--match",
+          "description": "Retrieve any resourcing matching the pattern. eg --match _test",
+          "takesValue": true
+        },
+        {
+          "name": "--prefix",
+          "description": "Download only resources with this prefix",
+          "takesValue": true
+        },
+        {
+          "name": "--force",
+          "description": "Override existing files"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "Push files to Tinybird\n",
+      "flags": [
+        {
+          "name": "--prefix",
+          "description": "Use prefix for all the resources",
+          "takesValue": true
+        },
+        {
+          "name": "--dry-run",
+          "description": "Run the command without creating resources on the Tinybird account or any side effect"
+        },
+        {
+          "name": "--check",
+          "description": "Enable/Disable output checking, enabled by default"
+        },
+        {
+          "name": "--no-check",
+          "description": "Enable/Disable output checking, enabled by default"
+        },
+        {
+          "name": "--push-deps",
+          "description": "Push dependencies, disabled by default"
+        },
+        {
+          "name": "--debug",
+          "description": "Prints internal representation, can be combined with any command to get more information"
+        },
+        {
+          "name": "--force",
+          "description": "Override pipes when they already exist",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--override-datasource",
+          "description": "When pushing a pipe with a Materialized node if the target Data Source exists it will try to override it"
+        },
+        {
+          "name": "--populate",
+          "description": "Populate materialized nodes when pushing them"
+        },
+        {
+          "name": "--subset",
+          "description": "Populate with a subset percent of the data (limited to a maximum of 2M rows), this is useful to quickly test a materialized node with some data. The subset must be greater than 0 and lower than 0.1...",
+          "takesValue": true
+        },
+        {
+          "name": "--sql-condition",
+          "description": "Populate with a SQL condition to be applied to the trigger Data Source of the Materialized View. For instance, `--sql-condition='date == )'` it'll populate taking all the rows from the trigger Data...",
+          "takesValue": true
+        },
+        {
+          "name": "--unlink-on-populate-error",
+          "description": "If the populate job fails the Materialized View is unlinked and new data won't be ingested in the Materialized View. First time a populate job fails, the Materialized View is always unlinked"
+        },
+        {
+          "name": "--fixtures",
+          "description": "Append fixtures to data sources"
+        },
+        {
+          "name": "--wait",
+          "description": "To be used along with --populate command. Waits for populate jobs to finish, showing a progress bar. Disabled by default"
+        },
+        {
+          "name": "--yes",
+          "description": "Do not ask for confirmation"
+        },
+        {
+          "name": "--only-response-times",
+          "description": "Checks only response times, when --force push a pipe"
+        },
+        {
+          "name": "--workspace_map",
+          "description": "--workspace_map",
+          "takesValue": true
+        },
+        {
+          "name": "--workspace",
+          "description": "Add a workspace path to the list of external workspaces, usage: --workspace name path/to/folder",
+          "takesValue": true
+        },
+        {
+          "name": "--no-versions",
+          "description": "When set, resource dependency versions are not used, it pushes the dependencies as-is"
+        },
+        {
+          "name": "--timeout",
+          "description": "Timeout you want to use for the job populate",
+          "takesValue": true
+        },
+        {
+          "name": "--limit",
+          "description": "Number of requests to validate",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--sample-by-params",
+          "description": "When set, we will aggregate the pipe_stats_rt requests by ) and for each combination we will take a sample of N requests",
+          "takesValue": true
+        },
+        {
+          "name": "--failfast",
+          "description": "When set, the checker will exit as soon one test fails",
+          "shorthand": "-ff"
+        },
+        {
+          "name": "--ignore-order",
+          "description": "When set, the checker will ignore the order of list properties"
+        },
+        {
+          "name": "--validate-processed-bytes",
+          "description": "When set, the checker will validate that the new version doesn't process more than 25% than the current version"
+        },
+        {
+          "name": "--last-requests-from-main",
+          "description": "When set, the checker will get top requests requests from main"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    },
+    {
+      "name": "sql",
+      "description": "Run SQL query over data sources and pipes",
+      "flags": [
+        {
+          "name": "--rows_limit",
+          "description": "Max number of rows retrieved",
+          "takesValue": true
+        },
+        {
+          "name": "--pipeline",
+          "description": "The name of the Pipe to run the SQL Query",
+          "takesValue": true
+        },
+        {
+          "name": "--pipe",
+          "description": "The path to the .pipe file to run the SQL Query of a specific NODE",
+          "takesValue": true
+        },
+        {
+          "name": "--node",
+          "description": "The NODE name",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Output format",
+          "takesValue": true,
+          "values": [
+            "json",
+            "csv",
+            "human"
+          ]
+        },
+        {
+          "name": "--stats",
+          "description": "Show query stats"
+        },
+        {
+          "name": "--no-stats",
+          "description": "Show query stats"
+        },
+        {
+          "name": "--help",
+          "description": "Show this message and exit"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--debug",
+      "description": "Prints internal representation, can be combined with any command to get more information"
+    },
+    {
+      "name": "--no-debug",
+      "description": "Prints internal representation, can be combined with any command to get more information"
+    },
+    {
+      "name": "--token",
+      "description": "Use auth token, defaults to TB_TOKEN envvar, then to the .tinyb file",
+      "takesValue": true
+    },
+    {
+      "name": "--host",
+      "description": "Use custom host, defaults to TB_HOST envvar, then to https://api.tinybird.co",
+      "takesValue": true
+    },
+    {
+      "name": "--gcp-project-id",
+      "description": "The Google Cloud project ID",
+      "takesValue": true
+    },
+    {
+      "name": "--gcs-bucket",
+      "description": "The Google Cloud Storage bucket to write temp files when using the connectors",
+      "takesValue": true
+    },
+    {
+      "name": "--google-application-credentials",
+      "description": "Set GOOGLE_APPLICATION_CREDENTIALS",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-account",
+      "description": "The Snowflake Account (e.g. your-domain.west-europe.azure)",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-warehouse",
+      "description": "The Snowflake warehouse name",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-database",
+      "description": "The Snowflake database name",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-schema",
+      "description": "The Snowflake schema name",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-role",
+      "description": "The Snowflake role name",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-user",
+      "description": "The Snowflake user name",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-password",
+      "description": "The Snowflake password",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-storage-integration",
+      "description": "The Snowflake GCS storage integration name (leave empty to auto-generate one)",
+      "takesValue": true
+    },
+    {
+      "name": "--sf-stage",
+      "description": "The Snowflake GCS stage name (leave empty to auto-generate one)",
+      "takesValue": true
+    },
+    {
+      "name": "--with-headers",
+      "description": "Flag to enable connector to export with headers"
+    },
+    {
+      "name": "--version-warning",
+      "description": "Don't print version warning message if there's a new available version. You can use TB_VERSION_WARNING envar"
+    },
+    {
+      "name": "--no-version-warning",
+      "description": "Don't print version warning message if there's a new available version. You can use TB_VERSION_WARNING envar"
+    },
+    {
+      "name": "--hide-tokens",
+      "description": "Disable the output of tokens"
+    },
+    {
+      "name": "--version",
+      "description": "Show the version and exit"
+    },
+    {
+      "name": "--help",
+      "description": "Show this message and exit"
+    }
+  ]
+}

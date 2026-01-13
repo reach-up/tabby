@@ -1,0 +1,211 @@
+{
+  "name": "rustc",
+  "description": "CLI for rustc",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Prints out help info",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--cfg",
+      "description": "Configures compilation settings",
+      "takesValue": true
+    },
+    {
+      "name": "-L",
+      "description": "Adds a directory to the library search path",
+      "takesValue": true,
+      "values": [
+        "dependency",
+        "crate",
+        "native",
+        "framework",
+        "all"
+      ]
+    },
+    {
+      "name": "--l",
+      "description": "Links the generated crate to a native library",
+      "takesValue": true,
+      "values": [
+        "dylib",
+        "static",
+        "framework"
+      ]
+    },
+    {
+      "name": "--crate-type",
+      "description": "Specify types of crates for the compiler to emit",
+      "takesValue": true,
+      "values": [
+        "bin",
+        "lib",
+        "rlib",
+        "dylib",
+        "cdylib",
+        "staticlib",
+        "proc-macro"
+      ]
+    },
+    {
+      "name": "--crate-name",
+      "description": "Specify the name of the crate being built",
+      "takesValue": true
+    },
+    {
+      "name": "--edition",
+      "description": "Specify the edition to use",
+      "takesValue": true,
+      "values": [
+        "2015",
+        "2018",
+        "2021"
+      ]
+    },
+    {
+      "name": "--emit",
+      "description": "Specify the types of output files to generate",
+      "takesValue": true,
+      "values": [
+        "asm",
+        "llvm-bc",
+        "llvm-ir",
+        "obj",
+        "metadata",
+        "link",
+        "dep-info",
+        "mir"
+      ]
+    },
+    {
+      "name": "--print",
+      "description": "Prints compiler info",
+      "takesValue": true,
+      "values": [
+        "crate-name",
+        "file-names",
+        "sysroot",
+        "target-libdir",
+        "cfg",
+        "target-list",
+        "target-cpus",
+        "target-features",
+        "relocation-models",
+        "code-models"
+      ]
+    },
+    {
+      "name": "-g",
+      "description": "Synonym for -C debuginfo=2"
+    },
+    {
+      "name": "-O",
+      "description": "Synonym for -C opt-level=2"
+    },
+    {
+      "name": "-o",
+      "description": "Specify the filename to write output",
+      "takesValue": true
+    },
+    {
+      "name": "--out-dir",
+      "description": "Specify directory to write output",
+      "takesValue": true
+    },
+    {
+      "name": "--explain",
+      "description": "Provides a detailed explanation of an error message",
+      "takesValue": true
+    },
+    {
+      "name": "--test",
+      "description": "Builds a test harness"
+    },
+    {
+      "name": "--target",
+      "description": "Selects a target triple to build",
+      "takesValue": true
+    },
+    {
+      "name": "--warn",
+      "description": "Sets lint warnings",
+      "shorthand": "-W",
+      "takesValue": true
+    },
+    {
+      "name": "--allow",
+      "description": "Set lint allowed",
+      "shorthand": "-A",
+      "takesValue": true
+    },
+    {
+      "name": "--deny",
+      "description": "Set lint denied",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--forbid",
+      "description": "Set lint forbid",
+      "shorthand": "-F",
+      "takesValue": true
+    },
+    {
+      "name": "--cap-lints",
+      "description": "Set the most restrictive lint level",
+      "takesValue": true
+    },
+    {
+      "name": "--codegen",
+      "description": "Set a codegen option",
+      "shorthand": "-C",
+      "takesValue": true
+    },
+    {
+      "name": "-Z",
+      "description": "Set unstable options",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Prints version",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--verbose",
+      "description": "Use verbose output",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--extern",
+      "description": "Specify where an external library is located",
+      "takesValue": true
+    },
+    {
+      "name": "--sysroot",
+      "description": "Overrides the system root",
+      "takesValue": true
+    },
+    {
+      "name": "--error-format",
+      "description": "Controls how errors are produced",
+      "takesValue": true,
+      "values": [
+        "human",
+        "json",
+        "short"
+      ]
+    },
+    {
+      "name": "--color",
+      "description": "Configures coloring of output",
+      "takesValue": true,
+      "values": [
+        "auto",
+        "always",
+        "never"
+      ]
+    }
+  ]
+}

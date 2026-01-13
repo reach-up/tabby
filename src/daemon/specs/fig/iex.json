@@ -1,0 +1,16 @@
+{
+  "name": "iex",
+  "description": "Elixir Interactive Shell",
+  "flags": [
+    {
+      "name": "--dot-iex",
+      "description": "Overrides default .iex.exs file and uses path instead; path can be empty, then no file will be loaded",
+      "takesValue": true
+    },
+    {
+      "name": "--remsh",
+      "description": "Connects to a node using a remote shell",
+      "takesValue": true
+    }
+  ]
+}

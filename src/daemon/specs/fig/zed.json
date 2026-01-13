@@ -1,0 +1,27 @@
+{
+  "name": "zed",
+  "description": "A lightning-fast, collaborative code editor written in Rust",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Print help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print Zed's version and the app path",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--wait",
+      "description": "Wait for all of the given paths to be closed before exiting",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--bundle-path",
+      "description": "Custom Zed.app path",
+      "shorthand": "-b",
+      "takesValue": true
+    }
+  ]
+}

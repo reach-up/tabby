@@ -1,0 +1,736 @@
+{
+  "name": "supabase",
+  "description": "Supabase CLI",
+  "subcommands": [
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "db",
+      "description": "Manage local Postgres databases",
+      "subcommands": [
+        {
+          "name": "branch",
+          "description": "Manage local database branches",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a branch"
+            },
+            {
+              "name": "delete",
+              "description": "Delete a branch"
+            },
+            {
+              "name": "list",
+              "description": "List branches"
+            },
+            {
+              "name": "switch",
+              "description": "Switch the active branch"
+            }
+          ]
+        },
+        {
+          "name": "diff",
+          "description": "Diffs the local database for schema changes",
+          "flags": [
+            {
+              "name": "--file",
+              "description": "Saves schema diff to a file",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--schema",
+              "description": "List of schema to include",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--use-migra",
+              "description": "Use migra to generate schema diff"
+            }
+          ]
+        },
+        {
+          "name": "dump",
+          "description": "Dumps data or schemas from the remote database",
+          "flags": [
+            {
+              "name": "--data-only",
+              "description": "Dumps only data records"
+            },
+            {
+              "name": "--db-url",
+              "description": "Dumps from the database specified by the connection string (must be percent-encoded)",
+              "takesValue": true
+            },
+            {
+              "name": "--dry-run",
+              "description": "Prints the pg_dump script that would be executed"
+            },
+            {
+              "name": "--file",
+              "description": "File path to save the dumped contents",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--help",
+              "description": "Help for dump",
+              "shorthand": "-h"
+            },
+            {
+              "name": "--keep-comments",
+              "description": "Keeps commented lines from pg_dump output"
+            },
+            {
+              "name": "--linked",
+              "description": "Dumps from the linked project. (default true)"
+            },
+            {
+              "name": "--local",
+              "description": "Dumps from the local database"
+            },
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--role-only",
+              "description": "Dumps only cluster roles"
+            },
+            {
+              "name": "--schema",
+              "description": "Comma separated list of schema to include. (default all)",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--use-copy",
+              "description": "Uses copy statements in place of inserts"
+            }
+          ]
+        },
+        {
+          "name": "lint",
+          "description": "Checks local database for typing error",
+          "flags": [
+            {
+              "name": "--level",
+              "description": "Error level to emit",
+              "takesValue": true
+            },
+            {
+              "name": "--schema",
+              "description": "List of schema to include",
+              "shorthand": "-s",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "pull",
+          "description": "Pull schema from the remote database"
+        },
+        {
+          "name": "push",
+          "description": "Push new migrations to the remote database",
+          "flags": [
+            {
+              "name": "--dry-run",
+              "description": "Print the migrations that would be applied, but don't actually apply them"
+            },
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "remote",
+          "description": "Manage remote databases",
+          "subcommands": [
+            {
+              "name": "changes",
+              "description": "Show changes on the remote database"
+            },
+            {
+              "name": "commit",
+              "description": "Commit remote changes as a new migration"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "reset",
+          "description": "Resets the local database to current migrations"
+        }
+      ]
+    },
+    {
+      "name": "functions",
+      "description": "Manage Supabase Edge functions",
+      "subcommands": [
+        {
+          "name": "delete",
+          "description": "Delete a Function from Supabase",
+          "flags": [
+            {
+              "name": "--project-ref",
+              "description": "Project ref of the Supabase project",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "deploy",
+          "description": "Deploy a Function to Supabase",
+          "flags": [
+            {
+              "name": "--no-verify-jwt",
+              "description": "Disable JWT verification for the Function"
+            },
+            {
+              "name": "--project-ref",
+              "description": "Project ref of the Supabase project",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "new",
+          "description": "Create a new Function locally"
+        },
+        {
+          "name": "serve",
+          "description": "Serve a Function locally",
+          "flags": [
+            {
+              "name": "--env-file",
+              "description": "Path to an env file to be populated to the Function environment",
+              "takesValue": true
+            },
+            {
+              "name": "--no-verify-jwt",
+              "description": "Disable JWT verification for the Function"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gen",
+      "description": "Run code generation tools",
+      "subcommands": [
+        {
+          "name": "types",
+          "description": "Generate types from Postgres schema",
+          "subcommands": [
+            {
+              "name": "typescript",
+              "description": "Generate types for TypeScript",
+              "flags": [
+                {
+                  "name": "--db-url",
+                  "description": "Generate types from a database url",
+                  "takesValue": true
+                },
+                {
+                  "name": "--local",
+                  "description": "Generate types from the local dev database"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "description": "Initialize a local project"
+    },
+    {
+      "name": "link",
+      "description": "Link to a Supabase project",
+      "flags": [
+        {
+          "name": "--password",
+          "description": "Password to your remote Postgres database",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--project-ref",
+          "description": "Project ref of the Supabase project",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Authenticate using an access token"
+    },
+    {
+      "name": "migration",
+      "description": "Manage database migration scripts",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List local and remote migrations",
+          "flags": [
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--local",
+              "description": "Lists migrations applied to the local database"
+            },
+            {
+              "name": "--linked",
+              "description": "Lists migrations applied to the linked project (default true)"
+            },
+            {
+              "name": "--db-url",
+              "description": "Database URL to connect to",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "new",
+          "description": "Create an empty migration script"
+        },
+        {
+          "name": "repair",
+          "description": "Repair the migration history table",
+          "flags": [
+            {
+              "name": "--status",
+              "description": "Version status to update",
+              "takesValue": true,
+              "values": [
+                "applied",
+                "reverted"
+              ]
+            },
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--local",
+              "description": "Repairs the migration history of the local database"
+            },
+            {
+              "name": "--linked",
+              "description": "Repairs the migration history of the linked project (default true)"
+            },
+            {
+              "name": "--db-url",
+              "description": "Database URL to connect to",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "squash",
+          "description": "Squash migrations to a single file",
+          "flags": [
+            {
+              "name": "--password",
+              "description": "Password to your remote Postgres database",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--local",
+              "description": "Squashes the migration history of the local database"
+            },
+            {
+              "name": "--version",
+              "description": "Squash up to the specified version",
+              "takesValue": true
+            },
+            {
+              "name": "--linked",
+              "description": "Squashes the migration history of the linked project (default true)"
+            },
+            {
+              "name": "--db-url",
+              "description": "Database URL to connect to",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "up",
+          "description": "Apply pending migrations to local database"
+        }
+      ]
+    },
+    {
+      "name": "orgs",
+      "description": "Manage Supabase organizations",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List all organizations"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "description": "Manage Supabase projects",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a project on Supabase",
+          "flags": [
+            {
+              "name": "--db-password",
+              "description": "Database password of the project",
+              "takesValue": true
+            },
+            {
+              "name": "--interactive",
+              "description": "Enables interactive mode",
+              "shorthand": "-i"
+            },
+            {
+              "name": "--org-id",
+              "description": "Organization ID to create the project in",
+              "takesValue": true
+            },
+            {
+              "name": "--plan",
+              "description": "Select a plan that suits your needs",
+              "takesValue": true
+            },
+            {
+              "name": "--region",
+              "description": "Select a region close to you for the best performance",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List all Supabase projects"
+        }
+      ]
+    },
+    {
+      "name": "secrets",
+      "description": "Manage Supabase secrets",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List all secrets on Supabase"
+        },
+        {
+          "name": "set",
+          "description": "Set a on Supabase",
+          "flags": [
+            {
+              "name": "--env-file",
+              "description": "Read secrets from a .env file",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "unset",
+          "description": "Unset a on Supabase"
+        }
+      ]
+    },
+    {
+      "name": "start",
+      "description": "Start containers for Supabase local development"
+    },
+    {
+      "name": "status",
+      "description": "Show status of local Supabase containers"
+    },
+    {
+      "name": "stop",
+      "description": "Stop all local Supabase containers"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "completion",
+          "description": "Generate the autocompletion script for the specified shell",
+          "subcommands": [
+            {
+              "name": "bash",
+              "description": "Generate the autocompletion script for bash"
+            },
+            {
+              "name": "fish",
+              "description": "Generate the autocompletion script for fish"
+            },
+            {
+              "name": "powershell",
+              "description": "Generate the autocompletion script for powershell"
+            },
+            {
+              "name": "zsh",
+              "description": "Generate the autocompletion script for zsh"
+            }
+          ]
+        },
+        {
+          "name": "db",
+          "description": "Manage local Postgres databases",
+          "subcommands": [
+            {
+              "name": "branch",
+              "description": "Manage local database branches",
+              "subcommands": [
+                {
+                  "name": "create",
+                  "description": "Create a branch"
+                },
+                {
+                  "name": "delete",
+                  "description": "Delete a branch"
+                },
+                {
+                  "name": "list",
+                  "description": "List branches"
+                },
+                {
+                  "name": "switch",
+                  "description": "Switch the active branch"
+                }
+              ]
+            },
+            {
+              "name": "diff",
+              "description": "Diffs the local database for schema changes"
+            },
+            {
+              "name": "lint",
+              "description": "Checks local database for typing error"
+            },
+            {
+              "name": "push",
+              "description": "Push new migrations to the remote database"
+            },
+            {
+              "name": "remote",
+              "description": "Manage remote databases",
+              "subcommands": [
+                {
+                  "name": "changes",
+                  "description": "Show changes on the remote database"
+                },
+                {
+                  "name": "commit",
+                  "description": "Commit remote changes as a new migration"
+                }
+              ]
+            },
+            {
+              "name": "reset",
+              "description": "Resets the local database to current migrations"
+            }
+          ]
+        },
+        {
+          "name": "functions",
+          "description": "Manage Supabase Edge functions",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a Function from Supabase"
+            },
+            {
+              "name": "deploy",
+              "description": "Deploy a Function to Supabase"
+            },
+            {
+              "name": "new",
+              "description": "Create a new Function locally"
+            },
+            {
+              "name": "serve",
+              "description": "Serve a Function locally"
+            }
+          ]
+        },
+        {
+          "name": "gen",
+          "description": "Run code generation tools",
+          "subcommands": [
+            {
+              "name": "types",
+              "description": "Generate types from Postgres schema",
+              "subcommands": [
+                {
+                  "name": "typescript",
+                  "description": "Generate types for TypeScript"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Initialize a local project"
+        },
+        {
+          "name": "link",
+          "description": "Link to a Supabase project"
+        },
+        {
+          "name": "login",
+          "description": "Authenticate using an access token"
+        },
+        {
+          "name": "migration",
+          "description": "Manage database migration scripts",
+          "subcommands": [
+            {
+              "name": "list",
+              "description": "List local and remote migrations"
+            },
+            {
+              "name": "new",
+              "description": "Create an empty migration script"
+            }
+          ]
+        },
+        {
+          "name": "orgs",
+          "description": "Manage Supabase organizations",
+          "subcommands": [
+            {
+              "name": "list",
+              "description": "List all organizations"
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "description": "Manage Supabase projects",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a project on Supabase"
+            },
+            {
+              "name": "list",
+              "description": "List all Supabase projects"
+            }
+          ]
+        },
+        {
+          "name": "secrets",
+          "description": "Manage Supabase secrets",
+          "subcommands": [
+            {
+              "name": "list",
+              "description": "List all secrets on Supabase"
+            },
+            {
+              "name": "set",
+              "description": "Set a on Supabase"
+            },
+            {
+              "name": "unset",
+              "description": "Unset a on Supabase"
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "description": "Start containers for Supabase local development"
+        },
+        {
+          "name": "status",
+          "description": "Show status of local Supabase containers"
+        },
+        {
+          "name": "stop",
+          "description": "Stop all local Supabase containers"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--debug",
+      "description": "Output debug logs to stderr"
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

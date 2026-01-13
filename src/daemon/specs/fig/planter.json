@@ -1,0 +1,140 @@
+{
+  "name": "planter",
+  "description": "planter command",
+  "subcommands": [
+    {
+      "name": "create",
+      "description": "Create a new project using a planter or public repo",
+      "flags": [
+        {
+          "name": "--force",
+          "description": "Force the created directory to overwrite an existing one",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List available planters",
+      "flags": [
+        {
+          "name": "--alphanumeric",
+          "description": "Sorts list of planters alphanumerically",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "Add a planter to your list",
+      "flags": [
+        {
+          "name": "--local",
+          "description": "Treat the location as a local repo instead of a remote repo",
+          "shorthand": "-L"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "edit",
+      "description": "Edit a planter in your list",
+      "flags": [
+        {
+          "name": "--name",
+          "description": "Edit the name of a planter",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--location",
+          "description": "Edit the location of a planter",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--delete",
+          "description": "Remove a planter from your list",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--force",
+          "description": "Edit something... dangerously. (Force the edit without any prompts.)",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--remote",
+          "description": "Set the location type to remote",
+          "shorthand": "-R"
+        },
+        {
+          "name": "--local",
+          "description": "Set the location type to local",
+          "shorthand": "-L"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "pin",
+      "description": "Pins a planter to the top of your list",
+      "flags": [
+        {
+          "name": "--unpin",
+          "description": "Removes position from the planter",
+          "shorthand": "-u"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "description": "Prints all info about a planter in your list",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

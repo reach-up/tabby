@@ -1,0 +1,37 @@
+{
+  "name": "elm-format",
+  "description": "Format your code in the Elm idiomatic way",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for elm-format",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--output",
+      "description": "Write output to FILE instead of overwriting the given source file",
+      "takesValue": true
+    },
+    {
+      "name": "--yes",
+      "description": "Reply 'yes' to all automated prompts"
+    },
+    {
+      "name": "--validate",
+      "description": "Check if files are formatted without changing them"
+    },
+    {
+      "name": "--stdin",
+      "description": "Read from stdin, output to stdout"
+    },
+    {
+      "name": "--elm-version",
+      "description": "The Elm version of the source files being formatted",
+      "takesValue": true,
+      "values": [
+        "0.19",
+        "0.18"
+      ]
+    }
+  ]
+}

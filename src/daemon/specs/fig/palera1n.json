@@ -1,0 +1,140 @@
+{
+  "name": "palera1n",
+  "description": "Jailbreaking tool for iOS/iPadOS 15.x-16.x arm64",
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Print version"
+    },
+    {
+      "name": "--force-revert",
+      "description": "Remove jailbreak"
+    },
+    {
+      "name": "--setup-partial-fakefs",
+      "description": "Setup partial fakefs",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--setup-fakefs",
+      "description": "Setup fakefs",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--demote",
+      "description": "Demote",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--dfuhelper",
+      "description": "Exit after entering DFU",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--boot-args",
+      "description": "XNU boot arguments",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--enter-recovery",
+      "description": "Enter recovery mode",
+      "shorthand": "-E"
+    },
+    {
+      "name": "--fakefs",
+      "description": "Boot fakefs",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--help",
+      "description": "Show help for palera1n",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--override-checkra1n",
+      "description": "Override checkra1n",
+      "shorthand": "-i",
+      "takesValue": true
+    },
+    {
+      "name": "--override-pongo",
+      "description": "Override Pongo image",
+      "shorthand": "-k",
+      "takesValue": true
+    },
+    {
+      "name": "--override-kpf",
+      "description": "Override kernel patchfinder",
+      "shorthand": "-K",
+      "takesValue": true
+    },
+    {
+      "name": "--rootless",
+      "description": "Boot rootless. This is the default",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--jbinit-log-to-file",
+      "description": "Make jbinit log to /cores/jbinit.log (can be read from sandbox while jailbroken)",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--exit-recovery",
+      "description": "Exit recovery mode",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--device-info",
+      "description": "Print info about the connected device",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--override-overlay",
+      "description": "Override overlay",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--pongo-shell",
+      "description": "Boots to PongoOS shell",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--pongo-full",
+      "description": "Boots to a PongoOS shell with default images already uploaded",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--override-ramdisk",
+      "description": "Override ramdisk",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--reboot-device",
+      "description": "Reboot connected device in normal mode",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--safe-mode",
+      "description": "Enter safe mode",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--no-colors",
+      "description": "Disable colors on the command line",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--debug-logging",
+      "description": "Enable debug logging. This option can be repeated for extra verbosity",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--verbose-boot",
+      "description": "Verbose boot",
+      "shorthand": "-V"
+    }
+  ]
+}

@@ -1,0 +1,2505 @@
+{
+  "name": "nylas",
+  "description": "A command line interface for Nylas's API",
+  "subcommands": [
+    {
+      "name": "api",
+      "description": "Access the Nylas API endpoints",
+      "subcommands": [
+        {
+          "name": "a",
+          "description": "A API commands",
+          "subcommands": [
+            {
+              "name": "accounts",
+              "description": "Accounts commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete an Account",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Accounts",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--limit",
+                      "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--metadata_key",
+                      "description": "Pass in your keys to search for metadata. `?metadata_key=goodmorning`.  You can also combine this with `metadata_value`, `?metadata_key=goodmorning&metadata_value=goodbye`. See [Metadata](/docs/dev...",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--metadata_pair",
+                      "description": "Pass in your metadata key and value pair to search for metadata. `?metadata_pair=goodmorning:goodnight`. See [Metadata](/docs/developer-tools/api/metadata/)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--metadata_value",
+                      "description": "Pass in your value to search for metadata. `?metadata_value=goodnight`. You can also combine this with `metadata_key`, `?metadata_key=goodmorning&metadata_value=goodbye`.  See [Metadata](/docs/deve...",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--offset",
+                      "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "accounts:downgrade",
+              "description": "Accounts:downgrade commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Cancel an Account",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "accounts:revoke-all",
+              "description": "Accounts:revoke-all commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Revoke All Tokens",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "accounts:token-info",
+              "description": "Accounts:token-info commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Return Token Information",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "accounts:upgrade",
+              "description": "Accounts:upgrade commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Reactivate an Account",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "accounts",
+          "description": "Gets a list of authed accounts",
+          "flags": [
+            {
+              "name": "--limit",
+              "description": "This is usage",
+              "shorthand": "-l",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "applications",
+          "description": "Gets your application info"
+        },
+        {
+          "name": "calendars",
+          "description": "Calendars API commands",
+          "subcommands": [
+            {
+              "name": "availability",
+              "description": "Availability commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Availability for a Single Meeting",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "availability:consecutive",
+              "description": "Availability:consecutive commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Availability for Multiple Meetings",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "description": "Delete a Calendar",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "free-busy",
+              "description": "Free-busy commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Calendar Free or Busy",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Calendars",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_key",
+                  "description": "Pass in your keys to search for metadata. `?metadata_key=goodmorning`.  You can also combine this with `metadata_value`, `?metadata_key=goodmorning&metadata_value=goodbye`. See [Metadata](/docs/dev...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_pair",
+                  "description": "Pass in your metadata key and value pair to search for metadata. `?metadata_pair=goodmorning:goodnight`. See [Metadata](/docs/developer-tools/api/metadata/)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_value",
+                  "description": "Pass in your value to search for metadata. `?metadata_value=goodnight`. You can also combine this with `metadata_key`, `?metadata_key=goodmorning&metadata_value=goodbye`.  See [Metadata](/docs/deve...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "If using Search, only `view=expanded` is supported. See [Views](/docs/api/#overview--views) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create a Calendar",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update A Calendar",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "connect",
+          "description": "Connect API commands",
+          "subcommands": [
+            {
+              "name": "detect-provider",
+              "description": "Detect-provider commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Detect Provider",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "contacts",
+          "description": "Contacts API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a Contact",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Contacts",
+              "flags": [
+                {
+                  "name": "--country",
+                  "description": "Returns the contacts matching the contact's exact physical addresses",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--email",
+                  "description": "Returns the contacts matching the exact contact's email",
+                  "takesValue": true
+                },
+                {
+                  "name": "--group",
+                  "description": "Returns the contacts belonging to the Contact Group matching this ID",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--phone_number",
+                  "description": "Returns the contacts matching the contact's exact phone number",
+                  "takesValue": true
+                },
+                {
+                  "name": "--postal_code",
+                  "description": "Returns the contacts matching the contact's exact postal code of one of the contact's addresses",
+                  "takesValue": true
+                },
+                {
+                  "name": "--source",
+                  "description": "Returns the contacts matching from the address book or auto-generated contacts from emails. For example of contacts only from the address book: `/`contacts?source=address_book` or for only autogene...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--state",
+                  "description": "Returns the contacts matching the contact's exact state for one of the contact's physical addresses",
+                  "takesValue": true
+                },
+                {
+                  "name": "--street_address",
+                  "description": "Returns the contacts matching the one of the contact's exact street address",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "groups",
+              "description": "Groups commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Return Contact Groups",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "picture",
+              "description": "Picture commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Returns a Contacts Picture",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create a Contact",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Contact",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "delta",
+          "description": "Delta API commands",
+          "subcommands": [
+            {
+              "name": "get",
+              "description": "Request Delta Cursors",
+              "flags": [
+                {
+                  "name": "--cursor",
+                  "description": "The data cursor from `/delta/latest_cursor`",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--excluded_types",
+                  "description": "A comma-separated list of object types to exclude from the returned deltas. You can not use `included_types` and `excluded_types` together",
+                  "takesValue": true
+                },
+                {
+                  "name": "--include_types",
+                  "description": "A comma-separated list of the object types that will only be included in the returned deltas. You can not use `included_types` and `excluded_types` together",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "This value indicates if the data expands thread and message objects in the response to include additional information, when the value is set to expanded",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "latest:cursor",
+              "description": "Latest:cursor commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Get a Delta Cursor",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "longpoll",
+              "description": "Longpoll commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Return Long-Polling Deltas",
+                  "flags": [
+                    {
+                      "name": "--cursor",
+                      "description": "The data cursor from `/delta/latest_cursor`",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--excluded_types",
+                      "description": "A comma-separated list of object types to exclude from the returned deltas. You can not use `included_types` and `excluded_types` together",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--include_types",
+                      "description": "A comma-separated list of the object types that will only be included in the returned deltas. You can not use `included_types` and `excluded_types` together",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--timeout",
+                      "description": "The time difference between the deltas retrieved",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--view",
+                      "description": "This value indicates if the data expands thread and message objects in the response to include additional information, when the value is set to expanded",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "streaming",
+              "description": "Streaming commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Streaming Deltas",
+                  "flags": [
+                    {
+                      "name": "--cursor",
+                      "description": "The data cursor from `/delta/latest_cursor`",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--excluded_types",
+                      "description": "A comma-separated list of object types to exclude from the returned deltas. You can not use `included_types` and `excluded_types` together",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--include_types",
+                      "description": "A comma-separated list of the object types that will only be included in the returned deltas. You can not use `included_types` and `excluded_types` together",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--view",
+                      "description": "This value indicates if the data expands thread and message objects in the response to include additional information, when the value is set to expanded",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "drafts",
+          "description": "Drafts API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a Draft",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Drafts",
+              "flags": [
+                {
+                  "name": "--any_email",
+                  "description": "Return emails that have been sent or received from this comma-separated list of email addresses. For example: mail1@mail.com,mail2@mail.com. A maximum of 25 emails may be specified",
+                  "takesValue": true
+                },
+                {
+                  "name": "--bcc",
+                  "description": "Return threads containing messages that were BCC'd to this email address, likely sent from the parent account. (Most SMTP gateways remove BCC information.)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cc",
+                  "description": "Return threads containing messages that were CC'd to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--filename",
+                  "description": "Return object with the filename",
+                  "takesValue": true
+                },
+                {
+                  "name": "--in",
+                  "description": "This parameter supports the name, display_name, or id of a folder or label. To return drafts, pass in `drafts`",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_message_after",
+                  "description": "Return threads whose most recent message was received after this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_message_before",
+                  "description": "Return threads whose most recent message was received before this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--not_in",
+                  "description": "Filter messages not in a given folder or label. The filter supports the name, display, or ID of a folder or label",
+                  "takesValue": true
+                },
+                {
+                  "name": "--started_after",
+                  "description": "Return threads whose first message was received after this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--started_before",
+                  "description": "Return threads whose first message was received before this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--subject",
+                  "description": "Return threads with a matching literal subject",
+                  "takesValue": true
+                },
+                {
+                  "name": "--thread_id",
+                  "description": "Return messages belonging to a specific thread",
+                  "takesValue": true
+                },
+                {
+                  "name": "--to",
+                  "description": "Return threads containing messages sent to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "If using Search, only `view=expanded` is supported. See [Views](/docs/api/#overview--views) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create a New Draft",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Draft",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "events",
+          "description": "Events API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete An Event",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Events",
+              "flags": [
+                {
+                  "name": "--calendar_id",
+                  "description": "Return events belonging to the specified calendar ID",
+                  "takesValue": true
+                },
+                {
+                  "name": "--count",
+                  "description": "See [Count](/docs/api/#overview--count-view) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--description",
+                  "description": "Return events matching the specified description",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--ends_after",
+                  "description": "Return events ending after the specified unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--ends_before",
+                  "description": "Return events ending before the specified unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--event_id",
+                  "description": "Return the event matching the specified event ID",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--location",
+                  "description": "Return events matching the specified location",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_key",
+                  "description": "Pass in your keys to search for metadata. `?metadata_key=goodmorning`.  You can also combine this with `metadata_value`, `?metadata_key=goodmorning&metadata_value=goodbye`. See [Metadata](/docs/dev...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_pair",
+                  "description": "Pass in your metadata key and value pair to search for metadata. `?metadata_pair=goodmorning:goodnight`. See [Metadata](/docs/developer-tools/api/metadata/)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--metadata_value",
+                  "description": "Pass in your value to search for metadata. `?metadata_value=goodnight`. You can also combine this with `metadata_key`, `?metadata_key=goodmorning&metadata_value=goodbye`.  See [Metadata](/docs/deve...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--show_cancelled",
+                  "description": "Return events that have a status of `cancelled`. If an event is recurring, then it returns no matter the value of show_cancelled. Default false",
+                  "takesValue": true
+                },
+                {
+                  "name": "--starts_after",
+                  "description": "Return events starting after the specified unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--starts_before",
+                  "description": "Return events starting before the specified unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--title",
+                  "description": "Return events matching the specified title",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create an Event",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update An Event",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "to-ics",
+              "description": "To-ics commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Generate ICS File",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "files",
+          "description": "Files API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a File",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "download",
+              "description": "Download commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Download a File",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Files",
+              "flags": [
+                {
+                  "name": "--content_type",
+                  "description": "Return objects matching the specified content type",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--filename",
+                  "description": "Return object with the filename",
+                  "takesValue": true
+                },
+                {
+                  "name": "--message_id",
+                  "description": "Return objects matching the specified message ID",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "If using Search, only `view=expanded` is supported. See [Views](/docs/api/#overview--views) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Upload a New File",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "folders",
+          "description": "Folders API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a Folder",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Folders",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create a Folder",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Folder",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ip-addresses",
+          "description": "Gets a list of Nylas IP addresses (paid customers only)"
+        },
+        {
+          "name": "job-statuses",
+          "description": "Job-Statuses API commands",
+          "subcommands": [
+            {
+              "name": "get",
+              "description": "Return All Job Statuses",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "labels",
+          "description": "Labels API commands",
+          "subcommands": [
+            {
+              "name": "delete",
+              "description": "Delete a Label",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Return All Labels",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "description": "Create a Label",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Label",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "messages",
+          "description": "Messages API commands",
+          "subcommands": [
+            {
+              "name": "get",
+              "description": "Return All Messages",
+              "flags": [
+                {
+                  "name": "--any_email",
+                  "description": "Return emails that have been sent or received from this comma-separated list of email addresses. For example: mail1@mail.com,mail2@mail.com. A maximum of 25 emails may be specified",
+                  "takesValue": true
+                },
+                {
+                  "name": "--bcc",
+                  "description": "Return threads containing messages that were BCC'd to this email address, likely sent from the parent account. (Most SMTP gateways remove BCC information.)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cc",
+                  "description": "Return threads containing messages that were CC'd to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--filename",
+                  "description": "Return object with the filename",
+                  "takesValue": true
+                },
+                {
+                  "name": "--from",
+                  "description": "Return threads containing messages sent from this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--in",
+                  "description": "This parameter supports the name, display_name, or id of a folder or label. To return drafts, pass in `drafts`",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--not_in",
+                  "description": "Filter messages not in a given folder or label. The filter supports the name, display, or ID of a folder or label",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--received_after",
+                  "description": "Return messages received after this unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--received_before",
+                  "description": "Return messages received before this unix timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--subject",
+                  "description": "Return threads with a matching literal subject",
+                  "takesValue": true
+                },
+                {
+                  "name": "--thread_id",
+                  "description": "Return messages belonging to a specific thread",
+                  "takesValue": true
+                },
+                {
+                  "name": "--to",
+                  "description": "Return threads containing messages sent to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "If using Search, only `view=expanded` is supported. See [Views](/docs/api/#overview--views) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Message",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "neural",
+          "description": "Neural API commands",
+          "subcommands": [
+            {
+              "name": "categorize",
+              "description": "Categorize commands",
+              "subcommands": [
+                {
+                  "name": "put",
+                  "description": "Categorize a Message",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "categorize:feedback",
+              "description": "Categorize:feedback commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Categorize Message Feedback",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "conversation",
+              "description": "Conversation commands",
+              "subcommands": [
+                {
+                  "name": "put",
+                  "description": "Clean Conversation",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "conversation:feedback",
+              "description": "Conversation:feedback commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Clean Conversations Feedback",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ocr",
+              "description": "Ocr commands",
+              "subcommands": [
+                {
+                  "name": "put",
+                  "description": "Optical Character Recognition",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ocr:feedback",
+              "description": "Ocr:feedback commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Optical Character Recognition Feedback",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sentiment",
+              "description": "Sentiment commands",
+              "subcommands": [
+                {
+                  "name": "put",
+                  "description": "Sentiment Analysis",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sentiment:feedback",
+              "description": "Sentiment:feedback commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Sentiment Analysis Feedback",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "signature",
+              "description": "Signature commands",
+              "subcommands": [
+                {
+                  "name": "put",
+                  "description": "Signature Extraction",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "signature:feedback",
+              "description": "Signature:feedback commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Signature Extraction Feedback",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "resources",
+          "description": "Resources API commands",
+          "subcommands": [
+            {
+              "name": "get",
+              "description": "Return Room Resource Information",
+              "flags": [
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "send",
+          "description": "Send API commands",
+          "subcommands": [
+            {
+              "name": "post",
+              "description": "Send a Message",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "send-rsvp",
+          "description": "Send-Rsvp API commands",
+          "subcommands": [
+            {
+              "name": "post",
+              "description": "Send RSVP",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "threads",
+          "description": "Threads API commands",
+          "subcommands": [
+            {
+              "name": "get",
+              "description": "Returns All Threads",
+              "flags": [
+                {
+                  "name": "--any_email",
+                  "description": "Return emails that have been sent or received from this comma-separated list of email addresses. For example: mail1@mail.com,mail2@mail.com. A maximum of 25 emails may be specified",
+                  "takesValue": true
+                },
+                {
+                  "name": "--bcc",
+                  "description": "Return threads containing messages that were BCC'd to this email address, likely sent from the parent account. (Most SMTP gateways remove BCC information.)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cc",
+                  "description": "Return threads containing messages that were CC'd to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                },
+                {
+                  "name": "--filename",
+                  "description": "Return object with the filename",
+                  "takesValue": true
+                },
+                {
+                  "name": "--from",
+                  "description": "Return threads containing messages sent from this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--in",
+                  "description": "This parameter supports the name, display_name, or id of a folder or label. To return drafts, pass in `drafts`",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_message_after",
+                  "description": "Return threads whose most recent message was received after this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_message_before",
+                  "description": "Return threads whose most recent message was received before this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_updated_after",
+                  "description": "Return threads whose most recent last updated date is after this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_updated_before",
+                  "description": "Return threads whose most recent last updated date is before this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--last_updated_timestamp",
+                  "description": "Return threads that been updated or changed recently. UNIX timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--limit",
+                  "description": "The number of objects to return. Defaults to 100. If set too high, requests may fail to prevent excessively large response bodies",
+                  "takesValue": true
+                },
+                {
+                  "name": "--not_in",
+                  "description": "Filter messages not in a given folder or label. The filter supports the name, display, or ID of a folder or label",
+                  "takesValue": true
+                },
+                {
+                  "name": "--offset",
+                  "description": "Zero-based offset from default object sorting. See [pagination](/docs/api/#overview--pagintaion) for more information",
+                  "takesValue": true
+                },
+                {
+                  "name": "--started_after",
+                  "description": "Return threads whose first message was received after this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--started_before",
+                  "description": "Return threads whose first message was received before this Unix-based timestamp",
+                  "takesValue": true
+                },
+                {
+                  "name": "--subject",
+                  "description": "Return threads with a matching literal subject",
+                  "takesValue": true
+                },
+                {
+                  "name": "--to",
+                  "description": "Return threads containing messages sent to this email address",
+                  "takesValue": true
+                },
+                {
+                  "name": "--view",
+                  "description": "If using Search, only `view=expanded` is supported. See [Views](/docs/api/#overview--views) for more information",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "put",
+              "description": "Update a Thread",
+              "flags": [
+                {
+                  "name": "--body",
+                  "description": "Request body (or use < to redirect a JSON file)",
+                  "takesValue": true
+                },
+                {
+                  "name": "--display_columns",
+                  "description": "(optional) A comma separated list of column headers to display for the table output",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "v2",
+          "description": "V2 API commands",
+          "subcommands": [
+            {
+              "name": "outbox",
+              "description": "Outbox commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete Scheduled Message",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Messages to Be Sent",
+                  "flags": [
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                },
+                {
+                  "name": "post",
+                  "description": "Send a Message",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                },
+                {
+                  "name": "put",
+                  "description": "Update Send Time",
+                  "flags": [
+                    {
+                      "name": "--body",
+                      "description": "Request body (or use < to redirect a JSON file)",
+                      "takesValue": true
+                    },
+                    {
+                      "name": "--display_columns",
+                      "description": "(optional) A comma separated list of column headers to display for the table output",
+                      "takesValue": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "webhooks",
+          "description": "Gets a list of webhooks",
+          "flags": [
+            {
+              "name": "--limit",
+              "description": "This is usage",
+              "shorthand": "-l",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "Auth your email account"
+    },
+    {
+      "name": "docs",
+      "description": "Documentation lookup (preview)"
+    },
+    {
+      "name": "init",
+      "description": "Setup your dashboard application credentials"
+    },
+    {
+      "name": "version",
+      "description": "Gets the current CLI version"
+    },
+    {
+      "name": "webhook",
+      "description": "Create and test Nylas' Webhooks",
+      "subcommands": [
+        {
+          "name": "tunnel",
+          "description": "Starts listening for incoming Nylas webhook events",
+          "flags": [
+            {
+              "name": "--callback_domain",
+              "description": "The domain for the callback URL",
+              "takesValue": true
+            },
+            {
+              "name": "--forward",
+              "description": "Address to forward requests to (e.g. http://localhost:3000)",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--print",
+              "description": "Prints the (json) payload to the console",
+              "shorthand": "-p"
+            },
+            {
+              "name": "--triggers",
+              "description": "The triggers to register for your webhooks",
+              "shorthand": "-t",
+              "takesValue": true,
+              "values": [
+                "account.connected",
+                "account.running",
+                "account.stopped",
+                "account.invalid",
+                "account.sync_error",
+                "message.created",
+                "message.opened",
+                "message.updated",
+                "message.link_clicked",
+                "message.bounced"
+              ]
+            },
+            {
+              "name": "--websocket_domain",
+              "description": "The domain for the websocket server",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "api",
+          "description": "Access the Nylas API endpoints",
+          "subcommands": [
+            {
+              "name": "a",
+              "description": "A API commands",
+              "subcommands": [
+                {
+                  "name": "accounts",
+                  "description": "Accounts commands",
+                  "subcommands": [
+                    {
+                      "name": "delete",
+                      "description": "Delete an Account"
+                    },
+                    {
+                      "name": "get",
+                      "description": "Return All Accounts"
+                    }
+                  ]
+                },
+                {
+                  "name": "accounts:downgrade",
+                  "description": "Accounts:downgrade commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Cancel an Account"
+                    }
+                  ]
+                },
+                {
+                  "name": "accounts:revoke-all",
+                  "description": "Accounts:revoke-all commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Revoke All Tokens"
+                    }
+                  ]
+                },
+                {
+                  "name": "accounts:token-info",
+                  "description": "Accounts:token-info commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Return Token Information"
+                    }
+                  ]
+                },
+                {
+                  "name": "accounts:upgrade",
+                  "description": "Accounts:upgrade commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Reactivate an Account"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "accounts",
+              "description": "Gets a list of authed accounts"
+            },
+            {
+              "name": "applications",
+              "description": "Gets your application info"
+            },
+            {
+              "name": "calendars",
+              "description": "Calendars API commands",
+              "subcommands": [
+                {
+                  "name": "availability",
+                  "description": "Availability commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Availability for a Single Meeting"
+                    }
+                  ]
+                },
+                {
+                  "name": "availability:consecutive",
+                  "description": "Availability:consecutive commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Availability for Multiple Meetings"
+                    }
+                  ]
+                },
+                {
+                  "name": "delete",
+                  "description": "Delete a Calendar"
+                },
+                {
+                  "name": "free-busy",
+                  "description": "Free-busy commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Calendar Free or Busy"
+                    }
+                  ]
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Calendars"
+                },
+                {
+                  "name": "post",
+                  "description": "Create a Calendar"
+                },
+                {
+                  "name": "put",
+                  "description": "Update A Calendar"
+                }
+              ]
+            },
+            {
+              "name": "connect",
+              "description": "Connect API commands",
+              "subcommands": [
+                {
+                  "name": "detect-provider",
+                  "description": "Detect-provider commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Detect Provider"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "contacts",
+              "description": "Contacts API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete a Contact"
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Contacts"
+                },
+                {
+                  "name": "groups",
+                  "description": "Groups commands",
+                  "subcommands": [
+                    {
+                      "name": "get",
+                      "description": "Return Contact Groups"
+                    }
+                  ]
+                },
+                {
+                  "name": "picture",
+                  "description": "Picture commands",
+                  "subcommands": [
+                    {
+                      "name": "get",
+                      "description": "Returns a Contacts Picture"
+                    }
+                  ]
+                },
+                {
+                  "name": "post",
+                  "description": "Create a Contact"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Contact"
+                }
+              ]
+            },
+            {
+              "name": "delta",
+              "description": "Delta API commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Request Delta Cursors"
+                },
+                {
+                  "name": "latest:cursor",
+                  "description": "Latest:cursor commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Get a Delta Cursor"
+                    }
+                  ]
+                },
+                {
+                  "name": "longpoll",
+                  "description": "Longpoll commands",
+                  "subcommands": [
+                    {
+                      "name": "get",
+                      "description": "Return Long-Polling Deltas"
+                    }
+                  ]
+                },
+                {
+                  "name": "streaming",
+                  "description": "Streaming commands",
+                  "subcommands": [
+                    {
+                      "name": "get",
+                      "description": "Streaming Deltas"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "drafts",
+              "description": "Drafts API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete a Draft"
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Drafts"
+                },
+                {
+                  "name": "post",
+                  "description": "Create a New Draft"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Draft"
+                }
+              ]
+            },
+            {
+              "name": "events",
+              "description": "Events API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete An Event"
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Events"
+                },
+                {
+                  "name": "post",
+                  "description": "Create an Event"
+                },
+                {
+                  "name": "put",
+                  "description": "Update An Event"
+                },
+                {
+                  "name": "to-ics",
+                  "description": "To-ics commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Generate ICS File"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "files",
+              "description": "Files API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete a File"
+                },
+                {
+                  "name": "download",
+                  "description": "Download commands",
+                  "subcommands": [
+                    {
+                      "name": "get",
+                      "description": "Download a File"
+                    }
+                  ]
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Files"
+                },
+                {
+                  "name": "post",
+                  "description": "Upload a New File"
+                }
+              ]
+            },
+            {
+              "name": "folders",
+              "description": "Folders API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete a Folder"
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Folders"
+                },
+                {
+                  "name": "post",
+                  "description": "Create a Folder"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Folder"
+                }
+              ]
+            },
+            {
+              "name": "ip-addresses",
+              "description": "Gets a list of Nylas IP addresses (paid customers only)"
+            },
+            {
+              "name": "job-statuses",
+              "description": "Job-Statuses API commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Return All Job Statuses"
+                }
+              ]
+            },
+            {
+              "name": "labels",
+              "description": "Labels API commands",
+              "subcommands": [
+                {
+                  "name": "delete",
+                  "description": "Delete a Label"
+                },
+                {
+                  "name": "get",
+                  "description": "Return All Labels"
+                },
+                {
+                  "name": "post",
+                  "description": "Create a Label"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Label"
+                }
+              ]
+            },
+            {
+              "name": "messages",
+              "description": "Messages API commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Return All Messages"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Message"
+                }
+              ]
+            },
+            {
+              "name": "neural",
+              "description": "Neural API commands",
+              "subcommands": [
+                {
+                  "name": "categorize",
+                  "description": "Categorize commands",
+                  "subcommands": [
+                    {
+                      "name": "put",
+                      "description": "Categorize a Message"
+                    }
+                  ]
+                },
+                {
+                  "name": "categorize:feedback",
+                  "description": "Categorize:feedback commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Categorize Message Feedback"
+                    }
+                  ]
+                },
+                {
+                  "name": "conversation",
+                  "description": "Conversation commands",
+                  "subcommands": [
+                    {
+                      "name": "put",
+                      "description": "Clean Conversation"
+                    }
+                  ]
+                },
+                {
+                  "name": "conversation:feedback",
+                  "description": "Conversation:feedback commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Clean Conversations Feedback"
+                    }
+                  ]
+                },
+                {
+                  "name": "ocr",
+                  "description": "Ocr commands",
+                  "subcommands": [
+                    {
+                      "name": "put",
+                      "description": "Optical Character Recognition"
+                    }
+                  ]
+                },
+                {
+                  "name": "ocr:feedback",
+                  "description": "Ocr:feedback commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Optical Character Recognition Feedback"
+                    }
+                  ]
+                },
+                {
+                  "name": "sentiment",
+                  "description": "Sentiment commands",
+                  "subcommands": [
+                    {
+                      "name": "put",
+                      "description": "Sentiment Analysis"
+                    }
+                  ]
+                },
+                {
+                  "name": "sentiment:feedback",
+                  "description": "Sentiment:feedback commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Sentiment Analysis Feedback"
+                    }
+                  ]
+                },
+                {
+                  "name": "signature",
+                  "description": "Signature commands",
+                  "subcommands": [
+                    {
+                      "name": "put",
+                      "description": "Signature Extraction"
+                    }
+                  ]
+                },
+                {
+                  "name": "signature:feedback",
+                  "description": "Signature:feedback commands",
+                  "subcommands": [
+                    {
+                      "name": "post",
+                      "description": "Signature Extraction Feedback"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "resources",
+              "description": "Resources API commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Return Room Resource Information"
+                }
+              ]
+            },
+            {
+              "name": "send",
+              "description": "Send API commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Send a Message"
+                }
+              ]
+            },
+            {
+              "name": "send-rsvp",
+              "description": "Send-Rsvp API commands",
+              "subcommands": [
+                {
+                  "name": "post",
+                  "description": "Send RSVP"
+                }
+              ]
+            },
+            {
+              "name": "threads",
+              "description": "Threads API commands",
+              "subcommands": [
+                {
+                  "name": "get",
+                  "description": "Returns All Threads"
+                },
+                {
+                  "name": "put",
+                  "description": "Update a Thread"
+                }
+              ]
+            },
+            {
+              "name": "v2",
+              "description": "V2 API commands",
+              "subcommands": [
+                {
+                  "name": "outbox",
+                  "description": "Outbox commands",
+                  "subcommands": [
+                    {
+                      "name": "delete",
+                      "description": "Delete Scheduled Message"
+                    },
+                    {
+                      "name": "get",
+                      "description": "Return All Messages to Be Sent"
+                    },
+                    {
+                      "name": "post",
+                      "description": "Send a Message"
+                    },
+                    {
+                      "name": "put",
+                      "description": "Update Send Time"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "webhooks",
+              "description": "Gets a list of webhooks"
+            }
+          ]
+        },
+        {
+          "name": "auth",
+          "description": "Auth your email account"
+        },
+        {
+          "name": "docs",
+          "description": "Documentation lookup (preview)"
+        },
+        {
+          "name": "init",
+          "description": "Setup your dashboard application credentials"
+        },
+        {
+          "name": "version",
+          "description": "Gets the current CLI version"
+        },
+        {
+          "name": "webhook",
+          "description": "Create and test Nylas' Webhooks",
+          "subcommands": [
+            {
+              "name": "tunnel",
+              "description": "Starts listening for incoming Nylas webhook events"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--access_token",
+      "description": "Nylas account access token",
+      "takesValue": true
+    },
+    {
+      "name": "--config_dir",
+      "description": "Config directory",
+      "takesValue": true
+    },
+    {
+      "name": "--config_file",
+      "description": "Config file (default is config.yaml)",
+      "takesValue": true
+    },
+    {
+      "name": "--dashboard_api_url",
+      "description": "Dashboard API URL",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Enable debugging output"
+    },
+    {
+      "name": "--disable_telemetry",
+      "description": "Disables sending telemetry data"
+    },
+    {
+      "name": "--nylas_api_url",
+      "description": "Nylas API URL",
+      "takesValue": true
+    },
+    {
+      "name": "--output",
+      "description": "Output format (e.g. json, table)",
+      "shorthand": "-o",
+      "takesValue": true,
+      "values": [
+        "json",
+        "table"
+      ]
+    },
+    {
+      "name": "--region",
+      "description": "Nylas Region (values: us, ireland, canada, australia)",
+      "takesValue": true,
+      "values": [
+        "us",
+        "ireland",
+        "canada",
+        "australia"
+      ]
+    },
+    {
+      "name": "--silent",
+      "description": "Silences the output"
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "name": "splash",
+  "description": "Get stunning wallpapers from Unsplash",
+  "subcommands": [
+    {
+      "name": "settings",
+      "description": "Manage settings",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "get"
+        },
+        {
+          "name": "set",
+          "description": "Setup the configuration"
+        },
+        {
+          "name": "restore",
+          "description": "Restore default settings"
+        }
+      ]
+    },
+    {
+      "name": "aliases",
+      "description": "Manage aliases",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Get an alias"
+        },
+        {
+          "name": "set",
+          "description": "Set an alias"
+        },
+        {
+          "name": "help",
+          "description": "Show help menu"
+        }
+      ]
+    },
+    {
+      "name": "collection",
+      "description": "Manage collections",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Get a collection"
+        },
+        {
+          "name": "delete",
+          "description": "Delete a collection"
+        },
+        {
+          "name": "create",
+          "description": "Create a collection"
+        },
+        {
+          "name": "photos:add",
+          "description": "Add photos to a collection"
+        },
+        {
+          "name": "photos:remove",
+          "description": "Remove photos to a collection"
+        },
+        {
+          "name": "help",
+          "description": "Show help for this command"
+        }
+      ]
+    },
+    {
+      "name": "dir",
+      "description": "Manage SplashCLI download directory",
+      "subcommands": [
+        {
+          "name": "get",
+          "description": "Get the download directory path"
+        },
+        {
+          "name": "set",
+          "description": "Set the download directory path"
+        },
+        {
+          "name": "clean",
+          "description": "Delete all the downloaded photos"
+        },
+        {
+          "name": "count",
+          "description": "Count all the downloaded photos"
+        },
+        {
+          "name": "help",
+          "description": "Show help for this command"
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "description": "user",
+      "subcommands": [
+        {
+          "name": "login",
+          "description": "Login with your Unsplash account"
+        },
+        {
+          "name": "logout",
+          "description": "Removes all user data"
+        },
+        {
+          "name": "liked",
+          "description": "List last 10 liked photos"
+        },
+        {
+          "name": "collections",
+          "description": "List all user's collections"
+        },
+        {
+          "name": "get",
+          "description": "Get user infos"
+        },
+        {
+          "name": "edit",
+          "description": "Update user infos"
+        },
+        {
+          "name": "help",
+          "description": "Help Menu"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Help Message",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Prints `splash-cli` version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--scale",
+      "description": "Scale of the image",
+      "takesValue": true,
+      "values": [
+        "auto",
+        "fill",
+        "fit",
+        "stretch",
+        "center"
+      ]
+    },
+    {
+      "name": "--screen",
+      "description": "Set wallpaper on selected screen",
+      "takesValue": true,
+      "values": [
+        "all",
+        "main"
+      ]
+    },
+    {
+      "name": "--save",
+      "description": "Save photo without setting as wallpaper",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--set",
+      "description": "Set wallpaper from local file",
+      "takesValue": true
+    },
+    {
+      "name": "--info",
+      "description": "Show image exif data",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--quiet",
+      "description": "Hide output",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--rotate",
+      "description": "Rotate image",
+      "takesValue": true,
+      "values": [
+        "90",
+        "180",
+        "270"
+      ]
+    },
+    {
+      "name": "--colorspace",
+      "description": "Define image colorspace",
+      "takesValue": true,
+      "values": [
+        "srgb",
+        "rgb",
+        "cmyk",
+        "lab",
+        "b-w"
+      ]
+    },
+    {
+      "name": "--flip",
+      "description": "Flip image on the Y axis"
+    },
+    {
+      "name": "--featured",
+      "description": "Limit to only featured photos",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--query",
+      "description": "Filter by keywords",
+      "takesValue": true
+    },
+    {
+      "name": "--orientation",
+      "description": "Filter by orientation",
+      "takesValue": true,
+      "values": [
+        "landscape",
+        "portrait",
+        "squarish"
+      ]
+    },
+    {
+      "name": "--curated",
+      "description": "Random Curated photo",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--user",
+      "description": "Random photo from user",
+      "shorthand": "-u",
+      "takesValue": true
+    },
+    {
+      "name": "--collection",
+      "description": "Random photo from collection",
+      "takesValue": true
+    },
+    {
+      "name": "--id",
+      "description": "Get photo by ID",
+      "takesValue": true
+    },
+    {
+      "name": "--day",
+      "description": "Photo of the day"
+    }
+  ]
+}

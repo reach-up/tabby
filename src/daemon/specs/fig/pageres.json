@@ -1,0 +1,97 @@
+{
+  "name": "pageres",
+  "description": "Capture website screenshots",
+  "flags": [
+    {
+      "name": "--verbose",
+      "description": "Verbose output to see errors if you need to troubleshoot",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--crop",
+      "description": "Crop to the set height",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--delay",
+      "description": "Delay screenshot capture",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--filename",
+      "description": "Custom filename",
+      "takesValue": true
+    },
+    {
+      "name": "--overwrite",
+      "description": "Overwrite destination file if it exists. Defaults to appending (n) to the file name if --overwrite is not set"
+    },
+    {
+      "name": "--selector",
+      "description": "Capture DOM element",
+      "takesValue": true
+    },
+    {
+      "name": "--hide",
+      "description": "Hide DOM element. Can be set multiple times",
+      "takesValue": true
+    },
+    {
+      "name": "--no-crop",
+      "description": "Override a global crop option within a group"
+    },
+    {
+      "name": "--css",
+      "description": "Apply custom CSS to the webpage. Specify some CSS or the path to a CSS file",
+      "takesValue": true
+    },
+    {
+      "name": "--cookie",
+      "description": "Browser cookie. Can be set multiple times",
+      "takesValue": true
+    },
+    {
+      "name": "--header",
+      "description": "Custom HTTP request header. Can be set multiple times",
+      "takesValue": true
+    },
+    {
+      "name": "--username",
+      "description": "Username for HTTP auth",
+      "takesValue": true
+    },
+    {
+      "name": "--password",
+      "description": "Password for HTTP auth",
+      "takesValue": true
+    },
+    {
+      "name": "--scale",
+      "description": "Scale webpage n of times",
+      "takesValue": true
+    },
+    {
+      "name": "--format",
+      "description": "Image format. Either png (default) or jpg",
+      "takesValue": true,
+      "values": [
+        "png",
+        "jpg"
+      ]
+    },
+    {
+      "name": "--user-agent",
+      "description": "Custom user agent",
+      "takesValue": true
+    },
+    {
+      "name": "--transparent",
+      "description": "Set background color to transparent instead of white if no background is set"
+    },
+    {
+      "name": "--darkMode",
+      "description": "Emulate preference of dark color scheme"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "gron",
+  "description": "Gron is a tool to make it easier to understand big blobs of JSON",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for gron",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--ungron",
+      "description": "Reverse the operation (turn assignments back into JSON)",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--values",
+      "description": "Print just the values of provided assignments",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--colorize",
+      "description": "Colorize output (default on tty)",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--monochrome",
+      "description": "Monochrome (don't colorize output)",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--stream",
+      "description": "Treat each line of input as a separate JSON object",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--insecure",
+      "description": "Disable certificate validation",
+      "shorthand": "-k"
+    },
+    {
+      "name": "--json",
+      "description": "Represent gron data as JSON stream",
+      "shorthand": "-j"
+    },
+    {
+      "name": "--no-sort",
+      "description": "Don't sort output (faster)"
+    },
+    {
+      "name": "--version",
+      "description": "Print version information"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "name": "onboardbase",
+  "description": "Onboardbase manages app secrets and credentials securely with team work and contractors in mind",
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Run a command with secrets injected into the environment",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--command",
+          "description": "Command to run",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--prefix",
+          "description": "Prefix",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--passphrase",
+          "description": "Passphrase",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "config:get-token",
+      "description": "Get all tokens",
+      "flags": [
+        {
+          "name": "--scope",
+          "description": "Scope",
+          "shorthand": "-S",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "config:set",
+      "description": "Update your onboardbase config",
+      "flags": [
+        {
+          "name": "--scope",
+          "description": "Scope",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--token",
+          "description": "Auth Token",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--api-host",
+          "description": "API Host",
+          "shorthand": "-A",
+          "takesValue": true
+        },
+        {
+          "name": "--dashboard-host",
+          "description": "Dashboard Host",
+          "shorthand": "-D",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "config:set-token",
+      "description": "Set up Configuration token manually",
+      "flags": [
+        {
+          "name": "--scope",
+          "description": "Scope",
+          "shorthand": "-S",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "destroy",
+      "description": "Cleanup Onboardbase artifacts including backup and authentication"
+    },
+    {
+      "name": "environment:create",
+      "description": "Create an environment under a project",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment Title",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Describe the command here",
+      "flags": [
+        {
+          "name": "--overwrite",
+          "description": "--overwrite"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "Log out of the CLI"
+    },
+    {
+      "name": "project:create",
+      "description": "Create a project",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--title",
+          "description": "Name of project",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--description",
+          "description": "Project description",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "recommendation:create",
+      "description": "Create a recommendation",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--note",
+          "description": "Note",
+          "shorthand": "-n",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "secrets",
+      "description": "Log secrets in JSON file",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--json",
+          "description": "JSON format",
+          "shorthand": "-J"
+        }
+      ]
+    },
+    {
+      "name": "secrets:delete",
+      "description": "Update secrets on Onboardbase",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "secrets:update",
+      "description": "Update secrets on Onboardbase",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "secrets:upload",
+      "description": "Upload secrets",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Name of project",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--environment",
+          "description": "Environment to run by default",
+          "shorthand": "-e",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "setup",
+      "description": "Setup the Onboardbase CLI for managing secrets"
+    },
+    {
+      "name": "share",
+      "description": "Share your local onboardbase.yaml secrets with a teammate",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show CLI help",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--project",
+          "description": "Project name",
+          "shorthand": "-p",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for <%= config.bin %>",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "See all commands in CLI"
+        }
+      ]
+    }
+  ]
+}

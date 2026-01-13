@@ -1,0 +1,141 @@
+{
+  "name": "lvim",
+  "description": "Hyperextensible Vim-based text editor",
+  "flags": [
+    {
+      "name": "+",
+      "description": "Start at end of file"
+    },
+    {
+      "name": "--cmd",
+      "description": "Execute <cmd> before any config",
+      "takesValue": true
+    },
+    {
+      "name": "-c",
+      "description": "Execute <cmd> after config and first file",
+      "takesValue": true
+    },
+    {
+      "name": "-b",
+      "description": "Binary mode"
+    },
+    {
+      "name": "-d",
+      "description": "Diff mode"
+    },
+    {
+      "name": "-e",
+      "description": "Ex mode"
+    },
+    {
+      "name": "-es",
+      "description": "Silent (batch) mode"
+    },
+    {
+      "name": "--help",
+      "description": "Print this help message",
+      "shorthand": "-h"
+    },
+    {
+      "name": "-i",
+      "description": "Use this shada file",
+      "takesValue": true
+    },
+    {
+      "name": "-m",
+      "description": "Modifications (writing files) not allowed"
+    },
+    {
+      "name": "-M",
+      "description": "Modifications in text not allowed"
+    },
+    {
+      "name": "-n",
+      "description": "No swap file, use memory only"
+    },
+    {
+      "name": "-o",
+      "description": "Open N windows (default: one per file)",
+      "takesValue": true
+    },
+    {
+      "name": "-O",
+      "description": "Open N vertical windows (default: one per file)",
+      "takesValue": true
+    },
+    {
+      "name": "-p",
+      "description": "Open N tab pages (default: one per file)",
+      "takesValue": true
+    },
+    {
+      "name": "-L",
+      "description": "List swap files"
+    },
+    {
+      "name": "-r",
+      "description": "Recover edit state for this file",
+      "takesValue": true
+    },
+    {
+      "name": "-R",
+      "description": "Read-only mode"
+    },
+    {
+      "name": "-S",
+      "description": "Source <session> after loading the first file",
+      "takesValue": true
+    },
+    {
+      "name": "-s",
+      "description": "Read Normal mode commands from <scriptin>",
+      "takesValue": true
+    },
+    {
+      "name": "-u",
+      "description": "Use this config file",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Print version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--api-info",
+      "description": "Write msgpack-encoded API metadata to stdout"
+    },
+    {
+      "name": "--embed",
+      "description": "Use stdin/stdout as a msgpack-rpc channel"
+    },
+    {
+      "name": "--headless",
+      "description": "Don't start a user interface"
+    },
+    {
+      "name": "--listen",
+      "description": "Serve RPC API from this address",
+      "takesValue": true
+    },
+    {
+      "name": "--noplugin",
+      "description": "Don't load plugins"
+    },
+    {
+      "name": "--remote",
+      "description": "Execute commands remotely on a server"
+    },
+    {
+      "name": "--server",
+      "description": "Specify RPC server to send commands to",
+      "takesValue": true
+    },
+    {
+      "name": "--startuptime",
+      "description": "Write startup timing messages to <file>",
+      "takesValue": true
+    }
+  ]
+}

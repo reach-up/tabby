@@ -1,0 +1,50 @@
+{
+  "name": "luz",
+  "description": "A next-generation build system for Apple Darwin-based systems",
+  "subcommands": [
+    {
+      "name": "build",
+      "description": "Build the target in the current directory",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show help for the build command",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--clean",
+          "description": "Clean the build directory before building",
+          "shorthand": "-c"
+        }
+      ]
+    },
+    {
+      "name": "gen",
+      "description": "Generate a new project",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Show help for the gen command",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--type",
+          "description": "The type of project to generate",
+          "shorthand": "-t",
+          "takesValue": true,
+          "values": [
+            "tool",
+            "tweak"
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for Luz",
+      "shorthand": "-h"
+    }
+  ]
+}

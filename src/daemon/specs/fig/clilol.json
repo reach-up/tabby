@@ -1,0 +1,897 @@
+{
+  "name": "clilol",
+  "description": "A cli for omg.lol",
+  "subcommands": [
+    {
+      "name": "create",
+      "description": "Create things",
+      "subcommands": [
+        {
+          "name": "dns",
+          "description": "Create a DNS record",
+          "flags": [
+            {
+              "name": "--priority",
+              "description": "Priority of the DNS record",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--ttl",
+              "description": "Time to live of the DNS record",
+              "shorthand": "-T",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "paste",
+          "description": "Create or update a paste",
+          "flags": [
+            {
+              "name": "--filename",
+              "description": "File to read paste from (default stdin)",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--listed",
+              "description": "Create paste as listed (default false)",
+              "shorthand": "-l"
+            }
+          ]
+        },
+        {
+          "name": "picture",
+          "description": "Upload a picture to some.pics",
+          "flags": [
+            {
+              "name": "--description",
+              "description": "Description of the picture (default empty/unlisted)",
+              "shorthand": "-d"
+            }
+          ]
+        },
+        {
+          "name": "purl",
+          "description": "Create a PURL",
+          "flags": [
+            {
+              "name": "--listed",
+              "description": "Create as listed (default false)",
+              "shorthand": "-l"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "Create a status",
+          "flags": [
+            {
+              "name": "--emoji",
+              "description": "Emoji to add to status (default sparkles)",
+              "shorthand": "-e",
+              "takesValue": true
+            },
+            {
+              "name": "--skip-mastodon-post",
+              "description": "Do not cross-post to Mastodon"
+            }
+          ]
+        },
+        {
+          "name": "weblog",
+          "description": "Create a weblog entry",
+          "flags": [
+            {
+              "name": "--filename",
+              "description": "File to read entry from (default stdin)",
+              "shorthand": "-f",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Delete things",
+      "subcommands": [
+        {
+          "name": "account",
+          "description": "Delete information about your account",
+          "subcommands": [
+            {
+              "name": "session",
+              "description": "Delete a session"
+            }
+          ]
+        },
+        {
+          "name": "dns",
+          "description": "Delete a DNS record"
+        },
+        {
+          "name": "paste",
+          "description": "Delete a paste"
+        },
+        {
+          "name": "picture",
+          "description": "Delete a picture from some.pics"
+        },
+        {
+          "name": "purl",
+          "description": "Delete a PURL"
+        },
+        {
+          "name": "status",
+          "description": "Delete a status"
+        },
+        {
+          "name": "weblog",
+          "description": "Delete a weblog entry"
+        }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "Get things",
+      "subcommands": [
+        {
+          "name": "account",
+          "description": "Get information about your account",
+          "subcommands": [
+            {
+              "name": "info",
+              "description": "Get info about your account"
+            },
+            {
+              "name": "name",
+              "description": "Get your account name"
+            },
+            {
+              "name": "settings",
+              "description": "Get your account settings"
+            }
+          ]
+        },
+        {
+          "name": "address",
+          "description": "Get information about an address",
+          "subcommands": [
+            {
+              "name": "availability",
+              "description": "Get address availability"
+            },
+            {
+              "name": "expiration",
+              "description": "Get address expiration"
+            },
+            {
+              "name": "info",
+              "description": "Get information about an address",
+              "subcommands": [
+                {
+                  "name": "private",
+                  "description": "Get private information about an address"
+                },
+                {
+                  "name": "public",
+                  "description": "Get public information about an address"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "email",
+          "description": "Get email forwarding "
+        },
+        {
+          "name": "now",
+          "description": "Get a Now page",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose Now page to get",
+              "shorthand": "-a",
+              "takesValue": true
+            },
+            {
+              "name": "--filename",
+              "description": "File to write Now page to (default stdout)",
+              "shorthand": "-f",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "paste",
+          "description": "Get a paste",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose paste to get",
+              "shorthand": "-a",
+              "takesValue": true
+            },
+            {
+              "name": "--filename",
+              "description": "File to write paste to (default stdout)",
+              "shorthand": "-f",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "purl",
+          "description": "Get a PURL",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose PURL to get",
+              "shorthand": "-a",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "description": "Get service stats"
+        },
+        {
+          "name": "status",
+          "description": "Get status",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose status to get",
+              "shorthand": "-a",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "status-bio",
+          "description": "Get status bio",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose status bio to get",
+              "shorthand": "-a",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "theme",
+          "description": "Get theme information",
+          "subcommands": [
+            {
+              "name": "preview",
+              "description": "Get theme preview",
+              "flags": [
+                {
+                  "name": "--filename",
+                  "description": "File to write preview to (default stdout)",
+                  "shorthand": "-f",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "web",
+          "description": "Get your webpage content",
+          "flags": [
+            {
+              "name": "--filename",
+              "description": "File to write webpage to (default stdout)",
+              "shorthand": "-f",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "weblog",
+          "description": "Get a weblog entry",
+          "subcommands": [
+            {
+              "name": "config",
+              "description": "Get your weblog config",
+              "flags": [
+                {
+                  "name": "--filename",
+                  "description": "File to write configuration to (default stdout)",
+                  "shorthand": "-f",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "latest",
+              "description": "Get the latest weblog entry"
+            },
+            {
+              "name": "template",
+              "description": "Get your weblog template",
+              "flags": [
+                {
+                  "name": "--filename",
+                  "description": "File to write template to (default stdout)",
+                  "shorthand": "-f",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List things",
+      "subcommands": [
+        {
+          "name": "account",
+          "description": "List information about your account",
+          "subcommands": [
+            {
+              "name": "addresses",
+              "description": "List your addresses"
+            },
+            {
+              "name": "sessions",
+              "description": "List your sessions"
+            }
+          ]
+        },
+        {
+          "name": "directory",
+          "description": "List the address directory"
+        },
+        {
+          "name": "dns",
+          "description": "List your dns records"
+        },
+        {
+          "name": "now",
+          "description": "List Now pages"
+        },
+        {
+          "name": "paste",
+          "description": "List pastes",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose pastes to list",
+              "shorthand": "-a",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "picture",
+          "description": "List pictures"
+        },
+        {
+          "name": "purl",
+          "description": "List all PURLs",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose PURLs to get",
+              "shorthand": "-a",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "List statuses",
+          "flags": [
+            {
+              "name": "--address",
+              "description": "Address whose to get",
+              "shorthand": "-a",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "How many to get (default all)",
+              "shorthand": "-l",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "statuslog",
+          "description": "List the statuslog",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Get the entire statuslog (default is latest statuses only)",
+              "shorthand": "-A"
+            }
+          ]
+        },
+        {
+          "name": "theme",
+          "description": "List profile themes"
+        },
+        {
+          "name": "weblog",
+          "description": "List all weblog entries"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Update things",
+      "subcommands": [
+        {
+          "name": "account",
+          "description": "Update information about your account",
+          "subcommands": [
+            {
+              "name": "name",
+              "description": "Set the name on your account"
+            },
+            {
+              "name": "settings",
+              "description": "Set the settings on your account",
+              "flags": [
+                {
+                  "name": "--communication",
+                  "description": "Communication preference",
+                  "shorthand": "-c",
+                  "takesValue": true
+                },
+                {
+                  "name": "--date-format",
+                  "description": "Date format preference",
+                  "shorthand": "-d",
+                  "takesValue": true
+                },
+                {
+                  "name": "--web-editor",
+                  "description": "Web editor preference",
+                  "shorthand": "-w",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dns",
+          "description": "Update a DNS record",
+          "flags": [
+            {
+              "name": "--priority",
+              "description": "Updated priority",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--ttl",
+              "description": "Updated TTL",
+              "shorthand": "-T",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "email",
+          "description": "Set email forwarding ",
+          "flags": [
+            {
+              "name": "--destination",
+              "description": "to forward to",
+              "shorthand": "-d",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "preference",
+          "description": "Set a preference"
+        },
+        {
+          "name": "set",
+          "description": "Set Now page content",
+          "flags": [
+            {
+              "name": "--filename",
+              "description": "File to read Now page from (default stdin)",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--listed",
+              "description": "Create Now page as listed (default false)",
+              "shorthand": "-l"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "description": "Update a status",
+          "flags": [
+            {
+              "name": "--emoji",
+              "description": "Emoji to add to status (default sparkles)",
+              "shorthand": "-e",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "status-bio",
+          "description": "Update your status bio"
+        },
+        {
+          "name": "web",
+          "description": "Set webpage content",
+          "subcommands": [
+            {
+              "name": "pfp",
+              "description": "Set your profile picture"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--filename",
+              "description": "File to read webpage from (default stdin)",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--publish",
+              "description": "Publish the updated page (default false)",
+              "shorthand": "-p"
+            }
+          ]
+        },
+        {
+          "name": "weblog",
+          "description": "Set your weblog config",
+          "subcommands": [
+            {
+              "name": "config",
+              "description": "Set your weblog config",
+              "flags": [
+                {
+                  "name": "--filename",
+                  "description": "File to read config from (default stdin)",
+                  "shorthand": "-f",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "template",
+              "description": "Set your weblog template",
+              "flags": [
+                {
+                  "name": "--filename",
+                  "description": "File to read template from (default stdin)",
+                  "shorthand": "-f",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create things",
+          "subcommands": [
+            {
+              "name": "dns",
+              "description": "Create a DNS record"
+            },
+            {
+              "name": "paste",
+              "description": "Create or update a paste"
+            },
+            {
+              "name": "purl",
+              "description": "Create a PURL"
+            },
+            {
+              "name": "status",
+              "description": "Create a status"
+            },
+            {
+              "name": "weblog",
+              "description": "Create a weblog entry"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete things",
+          "subcommands": [
+            {
+              "name": "account",
+              "description": "Delete information about your account",
+              "subcommands": [
+                {
+                  "name": "session",
+                  "description": "Delete a session"
+                }
+              ]
+            },
+            {
+              "name": "dns",
+              "description": "Delete a DNS record"
+            },
+            {
+              "name": "paste",
+              "description": "Delete a paste"
+            },
+            {
+              "name": "purl",
+              "description": "Delete a PURL"
+            },
+            {
+              "name": "weblog",
+              "description": "Delete a weblog entry"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Get things",
+          "subcommands": [
+            {
+              "name": "account",
+              "description": "Get information about your account",
+              "subcommands": [
+                {
+                  "name": "info",
+                  "description": "Get info about your account"
+                },
+                {
+                  "name": "name",
+                  "description": "Get your account name"
+                },
+                {
+                  "name": "settings",
+                  "description": "Get your account settings"
+                }
+              ]
+            },
+            {
+              "name": "address",
+              "description": "Get information about an address",
+              "subcommands": [
+                {
+                  "name": "availability",
+                  "description": "Get address availability"
+                },
+                {
+                  "name": "expiration",
+                  "description": "Get address expiration"
+                },
+                {
+                  "name": "info",
+                  "description": "Get information about an address",
+                  "subcommands": [
+                    {
+                      "name": "private",
+                      "description": "Get private information about an address"
+                    },
+                    {
+                      "name": "public",
+                      "description": "Get public information about an address"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "email",
+              "description": "Get email forwarding "
+            },
+            {
+              "name": "now",
+              "description": "Get a Now page"
+            },
+            {
+              "name": "paste",
+              "description": "Get a paste"
+            },
+            {
+              "name": "purl",
+              "description": "Get a PURL"
+            },
+            {
+              "name": "service",
+              "description": "Get service stats"
+            },
+            {
+              "name": "status",
+              "description": "Get status"
+            },
+            {
+              "name": "status-bio",
+              "description": "Get status bio"
+            },
+            {
+              "name": "theme",
+              "description": "Get theme information",
+              "subcommands": [
+                {
+                  "name": "preview",
+                  "description": "Get theme preview"
+                }
+              ]
+            },
+            {
+              "name": "web",
+              "description": "Get your webpage content"
+            },
+            {
+              "name": "weblog",
+              "description": "Get a weblog entry",
+              "subcommands": [
+                {
+                  "name": "config",
+                  "description": "Get your weblog config"
+                },
+                {
+                  "name": "latest",
+                  "description": "Get the latest weblog entry"
+                },
+                {
+                  "name": "template",
+                  "description": "Get your weblog template"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List things",
+          "subcommands": [
+            {
+              "name": "account",
+              "description": "List information about your account",
+              "subcommands": [
+                {
+                  "name": "addresses",
+                  "description": "List your addresses"
+                },
+                {
+                  "name": "sessions",
+                  "description": "List your sessions"
+                }
+              ]
+            },
+            {
+              "name": "directory",
+              "description": "List the address directory"
+            },
+            {
+              "name": "dns",
+              "description": "List your dns records"
+            },
+            {
+              "name": "now",
+              "description": "List Now pages"
+            },
+            {
+              "name": "paste",
+              "description": "List pastes"
+            },
+            {
+              "name": "purl",
+              "description": "List all PURLs"
+            },
+            {
+              "name": "status",
+              "description": "List statuses"
+            },
+            {
+              "name": "statuslog",
+              "description": "List the statuslog"
+            },
+            {
+              "name": "theme",
+              "description": "List profile themes"
+            },
+            {
+              "name": "weblog",
+              "description": "List all weblog entries"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update things",
+          "subcommands": [
+            {
+              "name": "account",
+              "description": "Update information about your account",
+              "subcommands": [
+                {
+                  "name": "name",
+                  "description": "Set the name on your account"
+                },
+                {
+                  "name": "settings",
+                  "description": "Set the settings on your account"
+                }
+              ]
+            },
+            {
+              "name": "dns",
+              "description": "Update a DNS record"
+            },
+            {
+              "name": "email",
+              "description": "Set email forwarding "
+            },
+            {
+              "name": "preference",
+              "description": "Set a preference"
+            },
+            {
+              "name": "now",
+              "description": "Update Now page content"
+            },
+            {
+              "name": "status",
+              "description": "Update a status"
+            },
+            {
+              "name": "status-bio",
+              "description": "Update your status bio"
+            },
+            {
+              "name": "web",
+              "description": "Set webpage content",
+              "subcommands": [
+                {
+                  "name": "pfp",
+                  "description": "Set your profile picture"
+                }
+              ]
+            },
+            {
+              "name": "weblog",
+              "description": "Set your weblog config",
+              "subcommands": [
+                {
+                  "name": "config",
+                  "description": "Set your weblog config"
+                },
+                {
+                  "name": "template",
+                  "description": "Set your weblog template"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "seq",
+  "description": "Print sequences of numbers. (Defaults to increments of 1)",
+  "flags": [
+    {
+      "name": "--fixed-width",
+      "description": "Equalize the widths of all numbers by padding with zeros as necessary",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--separator",
+      "description": "String separator between numbers. Default is newline",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--format",
+      "description": "Use a style format to print each number",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--terminator",
+      "description": "Use string to terminate sequence of numbers",
+      "shorthand": "-t",
+      "takesValue": true
+    }
+  ]
+}

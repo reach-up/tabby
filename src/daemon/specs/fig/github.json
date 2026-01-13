@@ -1,0 +1,38 @@
+{
+  "name": "github",
+  "description": "Open a git repository in GitHub Desktop",
+  "subcommands": [
+    {
+      "name": "clone",
+      "description": "Clone a repository",
+      "flags": [
+        {
+          "name": "--branch",
+          "description": "The branch to checkout after cloning",
+          "shorthand": "-b",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "open",
+      "description": "Open a git repository in GitHub Desktop"
+    },
+    {
+      "name": "help",
+      "description": "Show the help page for a command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show the help page for a command",
+      "takesValue": true,
+      "values": [
+        "clone",
+        "open",
+        "help"
+      ]
+    }
+  ]
+}

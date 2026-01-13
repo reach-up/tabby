@@ -1,0 +1,1031 @@
+{
+  "name": "starkli",
+  "description": "Starkli, a ⚡ blazing ⚡ fast ⚡ CLI tool for Starknet powered by 🦀 starknet-rs 🦀",
+  "subcommands": [
+    {
+      "name": "account",
+      "description": "Account management commands",
+      "subcommands": [
+        {
+          "name": "fetch",
+          "description": "Fetch account config from an already deployed account contract",
+          "flags": [
+            {
+              "name": "--rpc",
+              "description": "Starknet JSON-RPC endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--network",
+              "description": "Starknet network",
+              "takesValue": true,
+              "values": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            },
+            {
+              "name": "--force",
+              "description": "Overwrite the file if it already exists"
+            },
+            {
+              "name": "--output",
+              "description": "Path to save the account config file",
+              "takesValue": true
+            },
+            {
+              "name": "--log-traffic",
+              "description": "Log raw request/response traffic of providers"
+            },
+            {
+              "name": "--help",
+              "description": "Print help",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "deploy",
+          "description": "Deploy account contract with a DeployAccount transaction",
+          "flags": [
+            {
+              "name": "--rpc",
+              "description": "Starknet JSON-RPC endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--network",
+              "description": "Starknet network",
+              "takesValue": true,
+              "values": [
+                "mainnet",
+                "goerli-1",
+                "goerli-2",
+                "integration"
+              ]
+            },
+            {
+              "name": "--keystore",
+              "description": "Path to keystore JSON file",
+              "takesValue": true
+            },
+            {
+              "name": "--keystore-password",
+              "description": "Supply keystore password from command line option instead of prompt",
+              "takesValue": true
+            },
+            {
+              "name": "--private-key",
+              "description": "Private key in hex in plain text",
+              "takesValue": true
+            },
+            {
+              "name": "--max-fee",
+              "description": "Maximum transaction fee in Ether (18 decimals)",
+              "takesValue": true
+            },
+            {
+              "name": "--max-fee-raw",
+              "description": "Maximum transaction fee in Wei",
+              "takesValue": true
+            },
+            {
+              "name": "--estimate-only",
+              "description": "Only estimate transaction fee without sending transaction"
+            },
+            {
+              "name": "--log-traffic",
+              "description": "Log raw request/response traffic of providers"
+            },
+            {
+              "name": "--help",
+              "description": "Print help",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "oz",
+          "description": "Create and manage OpenZeppelin account contracts",
+          "subcommands": [
+            {
+              "name": "init",
+              "description": "Create a new account configuration without actually deploying"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Print help",
+              "shorthand": "-h"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "block",
+      "description": "Get Starknet block",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--full",
+          "description": "Fetch full transactions instead of hashes only"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "block-hash",
+      "description": "Get latest block hash",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "block-number",
+      "description": "Get latest block number",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "block-time",
+      "description": "Get Starknet block timestamp only",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--unix",
+          "description": "Show block time in Unix timestamp format"
+        },
+        {
+          "name": "--rfc2822",
+          "description": "Show block time in RFC 2822 format"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "call",
+      "description": "Call contract functions without sending transactions",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "chain-id",
+      "description": "Get Starknet network ID",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--no-decode",
+          "description": "Do not show the decoded text"
+        },
+        {
+          "name": "--dec",
+          "description": "Display the decimal instead of hexadecimal representation"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "class-at",
+      "description": "Get contract class deployed at a certain address",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "class-by-hash",
+      "description": "Get contract class by hash",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "class-hash",
+      "description": "Calculate class hash from any contract artifacts (Sierra, casm, legacy)",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "class-hash-at",
+      "description": "Get contract class hash deployed at a certain address",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "completions",
+      "description": "Generate shell completions script"
+    },
+    {
+      "name": "declare",
+      "description": "Declare a contract class",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--keystore",
+          "description": "Path to keystore JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--keystore-password",
+          "description": "Supply keystore password from command line option instead of prompt",
+          "takesValue": true
+        },
+        {
+          "name": "--private-key",
+          "description": "Private key in hex in plain text",
+          "takesValue": true
+        },
+        {
+          "name": "--compiler-version",
+          "description": "Statically-linked Sierra compiler version",
+          "takesValue": true,
+          "values": [
+            "2.0.1"
+          ]
+        },
+        {
+          "name": "--casm-hash",
+          "description": "Override Sierra compilation and use CASM hash directly",
+          "takesValue": true
+        },
+        {
+          "name": "--account",
+          "description": "Path to account config JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee",
+          "description": "Maximum transaction fee in Ether (18 decimals)",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee-raw",
+          "description": "Maximum transaction fee in Wei",
+          "takesValue": true
+        },
+        {
+          "name": "--estimate-only",
+          "description": "Only estimate transaction fee without sending transaction"
+        },
+        {
+          "name": "--watch",
+          "description": "Wait for the transaction to confirm"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "description": "Deploy contract via the Universal Deployer Contract",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--keystore",
+          "description": "Path to keystore JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--keystore-password",
+          "description": "Supply keystore password from command line option instead of prompt",
+          "takesValue": true
+        },
+        {
+          "name": "--private-key",
+          "description": "Private key in hex in plain text",
+          "takesValue": true
+        },
+        {
+          "name": "--not-unique",
+          "description": "Do not derive contract address from deployer address"
+        },
+        {
+          "name": "--account",
+          "description": "Path to account config JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee",
+          "description": "Maximum transaction fee in Ether (18 decimals)",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee-raw",
+          "description": "Maximum transaction fee in Wei",
+          "takesValue": true
+        },
+        {
+          "name": "--estimate-only",
+          "description": "Only estimate transaction fee without sending transaction"
+        },
+        {
+          "name": "--salt",
+          "description": "Use the given salt to compute contract deploy address",
+          "takesValue": true
+        },
+        {
+          "name": "--watch",
+          "description": "Wait for the transaction to confirm"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "invoke",
+      "description": "Send an invoke transaction from an account contract",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--keystore",
+          "description": "Path to keystore JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--keystore-password",
+          "description": "Supply keystore password from command line option instead of prompt",
+          "takesValue": true
+        },
+        {
+          "name": "--private-key",
+          "description": "Private key in hex in plain text",
+          "takesValue": true
+        },
+        {
+          "name": "--account",
+          "description": "Path to account config JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee",
+          "description": "Maximum transaction fee in Ether (18 decimals)",
+          "takesValue": true
+        },
+        {
+          "name": "--max-fee-raw",
+          "description": "Maximum transaction fee in Wei",
+          "takesValue": true
+        },
+        {
+          "name": "--estimate-only",
+          "description": "Only estimate transaction fee without sending transaction"
+        },
+        {
+          "name": "--watch",
+          "description": "Wait for the transaction to confirm"
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "mont",
+      "description": "Print the montgomery representation of a field element",
+      "flags": [
+        {
+          "name": "--hex",
+          "description": "Emit array elements in hexadecimal format"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "nonce",
+      "description": "Get nonce for a certain contract",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "parse-cairo-string",
+      "description": "Decode string from felt with the Cairo short string representation",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "selector",
+      "description": "Calculate selector from name",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "signer",
+      "description": "Signer management commands",
+      "subcommands": [
+        {
+          "name": "keystore",
+          "description": "Keystore management commands",
+          "subcommands": [
+            {
+              "name": "new",
+              "description": "Randomly generate a new keystore",
+              "flags": [
+                {
+                  "name": "--password",
+                  "description": "Supply password from command line option instead of prompt",
+                  "takesValue": true
+                },
+                {
+                  "name": "--force",
+                  "description": "Overwrite the file if it already exists"
+                },
+                {
+                  "name": "--help",
+                  "description": "Print help",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "from-key",
+              "description": "Create a keystore file from an existing private key",
+              "flags": [
+                {
+                  "name": "--force",
+                  "description": "Overwrite the file if it already exists"
+                },
+                {
+                  "name": "--private-key-stdin",
+                  "description": "Take the private key from stdin instead of prompt"
+                },
+                {
+                  "name": "--password",
+                  "description": "Supply password from command line option instead of prompt",
+                  "takesValue": true
+                },
+                {
+                  "name": "--help",
+                  "description": "Print help",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "inspect",
+              "description": "Check the public key of an existing keystore file",
+              "flags": [
+                {
+                  "name": "--password",
+                  "description": "Supply password from command line option instead of prompt",
+                  "takesValue": true
+                },
+                {
+                  "name": "--raw",
+                  "description": "Print the public key only"
+                },
+                {
+                  "name": "--help",
+                  "description": "Print help",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "inspect-private",
+              "description": "Check the private key of an existing keystore file",
+              "flags": [
+                {
+                  "name": "--password",
+                  "description": "Supply password from command line option instead of prompt",
+                  "takesValue": true
+                },
+                {
+                  "name": "--raw",
+                  "description": "Print the private key only"
+                },
+                {
+                  "name": "--help",
+                  "description": "Print help",
+                  "shorthand": "-h"
+                }
+              ]
+            }
+          ],
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Print help",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "gen-keypair",
+          "description": "Randomly generate a new key pair"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "state-update",
+      "description": "Get state update from a certain block",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "storage",
+      "description": "Get storage value for a slot at a contract",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "syncing",
+      "description": "Get node syncing status",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "to-cairo-string",
+      "description": "Encode string into felt with the Cairo short string representation",
+      "flags": [
+        {
+          "name": "--dec",
+          "description": "Display the encoded value in decimal representation"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "transaction",
+      "description": "Get Starknet transaction by hash",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "transaction-receipt",
+      "description": "Get transaction receipt by hash",
+      "flags": [
+        {
+          "name": "--rpc",
+          "description": "Starknet JSON-RPC endpoint",
+          "takesValue": true
+        },
+        {
+          "name": "--network",
+          "description": "Starknet network",
+          "takesValue": true,
+          "values": [
+            "mainnet",
+            "goerli-1",
+            "goerli-2",
+            "integration"
+          ]
+        },
+        {
+          "name": "--log-traffic",
+          "description": "Log raw request/response traffic of providers"
+        },
+        {
+          "name": "--help",
+          "description": "Print help",
+          "shorthand": "-h"
+        }
+      ]
+    }
+  ]
+}

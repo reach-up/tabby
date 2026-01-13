@@ -1,0 +1,567 @@
+{
+  "name": "forge",
+  "description": "A command line interface for managing Atlassian-hosted apps",
+  "subcommands": [
+    {
+      "name": "autocomplete",
+      "description": "Configures autocomplete for the Forge CLI",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "Create an app",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--template",
+          "description": "Specify the template to use",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--directory",
+          "description": "Specify the directory to create (uses the template name by default)",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "description": "Deploy your app to an environment",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--no-verify",
+          "description": "Disable pre-deployment checks",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--environment",
+          "description": "Specify the environment from options: development, staging, production (default: development)",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--non-interactive",
+          "description": "Run the command without input prompts"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "description": "Let us know what you think about Forge",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "Manage app installations",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List app installations",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--environment",
+          "description": "Specify the environment from options: development, staging, production (default: development)",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--site",
+          "description": "Site URL (example.atlassian.net)",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--product",
+          "description": "Product (Jira, Confluence, Compass)",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--upgrade",
+          "description": "Upgrade an existing installation"
+        },
+        {
+          "name": "--confirm-scopes",
+          "description": "Skip confirmation of scopes for the app before installing or upgrading the app"
+        },
+        {
+          "name": "--non-interactive",
+          "description": "Run the command without input prompts"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "description": "Check the source files for common errors",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--fix",
+          "description": "Attempt to automatically fix any issues encountered"
+        },
+        {
+          "name": "--environment",
+          "description": "Specify the environment from options: development, staging, production (default: development)",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Log in to your Atlassian account",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--email",
+          "description": "Specify the email to use",
+          "shorthand": "-u",
+          "takesValue": true
+        },
+        {
+          "name": "--token",
+          "description": "Specify the API token to use",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--non-interactive",
+          "description": "Run the command without input prompts"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "Log out of your Atlassian account",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "logs",
+      "description": "View app logs",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--environment",
+          "description": "Specify the environment from options: development, staging, production (default: development)",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--invocation",
+          "description": "View logs for a given invocation ID",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--limit",
+          "description": "Number of invocations to return",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--since",
+          "description": "View logs since the specified time. valid formats: YYYY-MM-DD, ISO 8061 timestamp or a relative time (e.g: 5m, 10h, 2d)",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--grouped",
+          "description": "Group logs by invocation ID",
+          "shorthand": "-g"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "description": "Manage external providers",
+      "subcommands": [
+        {
+          "name": "configure",
+          "description": "Configure provider credentials",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--oauth-client-secret",
+              "description": "Client secret",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--environment",
+              "description": "Specify the environment from options: development, staging, production (default: development)",
+              "shorthand": "-e",
+              "takesValue": true
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "register",
+      "description": "Register an app you didn't create so you can run commands for it",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "description": "Manage Forge CLI settings",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List Forge CLI settings",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "set",
+          "description": "Update Forge CLI setting (choices: usage-analytics)",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "tunnel",
+      "description": "Start a tunnel to connect your local code with the app running in the development environment",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--debug",
+          "description": "Enable debugger mode",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "uninstall",
+      "description": "Uninstall the app from an Atlassian site",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "variables",
+      "description": "Manage app environment variables",
+      "subcommands": [
+        {
+          "name": "set",
+          "description": "Set an environment variable",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--encrypt",
+              "description": "Encrypt variable"
+            },
+            {
+              "name": "--environment",
+              "description": "Specify the environment from options: development, staging, production (default: development)",
+              "shorthand": "-e",
+              "takesValue": true
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "unset",
+          "description": "Remove an environment variable",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--environment",
+              "description": "Specify the environment from options: development, staging, production (default: development)",
+              "shorthand": "-e",
+              "takesValue": true
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "List the environment variables",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Enable verbose mode"
+            },
+            {
+              "name": "--environment",
+              "description": "Specify the environment from options: development, staging, production (default: development)",
+              "shorthand": "-e",
+              "takesValue": true
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "webtrigger",
+      "description": "Get a web trigger URL",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--functionKey",
+          "description": "Web trigger key from the manifest.yml file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "whoami",
+      "description": "Display the account information of the logged in user",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Enable verbose mode"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--verbose",
+      "description": "Enable verbose mode"
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "knex",
+  "description": "SQL query builder for JavaScript",
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "Create a fresh knexfile"
+    },
+    {
+      "name": "migrate:make",
+      "description": "Create a named migration file"
+    },
+    {
+      "name": "migrate:latest",
+      "description": "Run all migrations that have not yet been run"
+    },
+    {
+      "name": "migrate:up",
+      "description": "Run the next or the specified migration that has not yet been run"
+    },
+    {
+      "name": "migrate:rollback",
+      "description": "Rollback the last batch of migrations performed"
+    },
+    {
+      "name": "migrate:down",
+      "description": "Undo the last or the specified migration that was already run"
+    },
+    {
+      "name": "migrate:currentVersion",
+      "description": "View the current version for the  migration"
+    },
+    {
+      "name": "migrate:list|migrate:status",
+      "description": "List all migrations files with status"
+    },
+    {
+      "name": "migrate:unlock",
+      "description": "Forcibly unlocks the migrations lock table"
+    },
+    {
+      "name": "seed:make",
+      "description": "Create a named seed file"
+    },
+    {
+      "name": "seed:run",
+      "description": "Run seed files"
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Run with debugging",
+      "takesValue": true
+    },
+    {
+      "name": "--knexfile",
+      "description": "Specify the knexfile path",
+      "takesValue": true
+    },
+    {
+      "name": "--knexpath",
+      "description": "Specify the path to knex instance",
+      "takesValue": true
+    },
+    {
+      "name": "--cwd",
+      "description": "Specify the working directory",
+      "takesValue": true
+    },
+    {
+      "name": "--client",
+      "description": "Set DB client without a knexfile",
+      "takesValue": true
+    },
+    {
+      "name": "--connection",
+      "description": "Set DB connection without a knexfile",
+      "takesValue": true
+    },
+    {
+      "name": "--migrations-directory",
+      "description": "Set migrations directory without a knexfile",
+      "takesValue": true
+    },
+    {
+      "name": "--migrations-table-name",
+      "description": "Set migrations table name without a knexfile",
+      "takesValue": true
+    },
+    {
+      "name": "--env",
+      "description": "Environment, default: process.env.NODE_ENV || development",
+      "takesValue": true
+    },
+    {
+      "name": "--esm",
+      "description": "Enable ESM interop",
+      "takesValue": true
+    },
+    {
+      "name": "--specific",
+      "description": "Specify one seed file to execute",
+      "takesValue": true
+    },
+    {
+      "name": "--timestamp-filename-prefix",
+      "description": "Enable a timestamp prefix on name of generated seed files",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "takesValue": true
+    }
+  ]
+}

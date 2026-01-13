@@ -1,0 +1,127 @@
+{
+  "name": "shell-config",
+  "description": "shell-config command",
+  "subcommands": [
+    {
+      "name": "install",
+      "description": "Install MacOS setup with Multi-Selection",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "description": "Setup a shell configuration with a robust set of tools and architecture",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Update the CLI to the latest version",
+      "flags": [
+        {
+          "name": "--target",
+          "description": "Select update version",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--mute",
+          "description": "Daemon check for update notification. When specified is true",
+          "shorthand": "-m"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "assets",
+      "description": "Configure your shell assets, such as `gitprofile` and `npmrc`",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "external",
+      "description": "Install and manage your external shell",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "Show list of all exists externals shells",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install external shell",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete external shell",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Output the version number",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

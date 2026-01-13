@@ -1,0 +1,15 @@
+{
+  "name": "nu",
+  "description": "Use the right package manage - upgrade",
+  "flags": [
+    {
+      "name": "-i",
+      "description": "Display the outdated packages before performing any upgrade"
+    },
+    {
+      "name": "--help",
+      "description": "Output usage information",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "name": "bws",
+  "description": "bws command",
+  "subcommands": [
+    {
+      "name": "config",
+      "description": "Specify server settings for the Secrets Manager CLI",
+      "flags": [
+        {
+          "name": "--profile",
+          "description": "Save specified to an alternate profile",
+          "takesValue": true
+        },
+        {
+          "name": "--config-file",
+          "description": "Save specified to an alternative config file",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Display help for login command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "completions",
+      "description": "Generate shell completions",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for logout command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "project",
+      "description": "Access, manipulate and create projects",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a new project"
+        },
+        {
+          "name": "delete",
+          "description": "Delete one or more existing projects"
+        },
+        {
+          "name": "edit",
+          "description": "Change the name of an existing project"
+        },
+        {
+          "name": "get",
+          "description": "Retrieve a specific project accessible to this service account"
+        },
+        {
+          "name": "list",
+          "description": "List projects accessible to this service account"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Access, manipulate and create projects",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "secret",
+      "description": "Access, manipulate and create secrets",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a new secret",
+          "flags": [
+            {
+              "name": "--note",
+              "description": "Optional notes about this secret"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete an existing secret"
+        },
+        {
+          "name": "edit",
+          "description": "Edit an existing secret",
+          "flags": [
+            {
+              "name": "key",
+              "description": "Edit the Secret Key"
+            },
+            {
+              "name": "value",
+              "description": "Edit the Secret Value"
+            },
+            {
+              "name": "project-id",
+              "description": "Edit the ID of project this secret belongs to"
+            },
+            {
+              "name": "note",
+              "description": "Edit the optional notes about this secret"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Retrieve an existing secret"
+        },
+        {
+          "name": "list",
+          "description": "List the secrets this service account can access"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Display help for unlock command",
+          "shorthand": "-h"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--output",
+      "description": "Output format [default: json]",
+      "shorthand": "-o",
+      "takesValue": true,
+      "values": [
+        "json",
+        "yaml",
+        "env",
+        "table",
+        "tsv",
+        "none"
+      ]
+    },
+    {
+      "name": "--color",
+      "description": "Use colors in the output [default: auto]",
+      "shorthand": "-c",
+      "takesValue": true,
+      "values": [
+        "no",
+        "yes",
+        "auto"
+      ]
+    },
+    {
+      "name": "--access-token",
+      "description": "Specify access token for the service account [env: BWS_ACCESS_TOKEN]",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--config-file",
+      "description": "Config file to use [default: ~/.bws.config]",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--profile",
+      "description": "Profile to use from the config file [env: BWS_PROFILE=]",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--server-url",
+      "description": "Override the server URL from the config file [env: BWS_SERVER_URL=]",
+      "shorthand": "-u",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Print help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print version",
+      "shorthand": "-V"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "dotenv",
+  "description": "Loads environment variables from .env",
+  "flags": [
+    {
+      "name": "-f",
+      "description": "List of env files to parse",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--template",
+      "description": "Create a template env file",
+      "shorthand": "-t",
+      "takesValue": true
+    }
+  ]
+}

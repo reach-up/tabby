@@ -1,0 +1,21 @@
+{
+  "name": "svokit",
+  "description": "Runs built svokit project",
+  "subcommands": [
+    {
+      "name": "setup",
+      "description": "Creates svokit config (experimental)"
+    },
+    {
+      "name": "run",
+      "description": "Runs build svokit project"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for svokit",
+      "shorthand": "-h"
+    }
+  ]
+}

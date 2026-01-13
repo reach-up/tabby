@@ -1,0 +1,37 @@
+{
+  "name": "yank",
+  "description": "Yank terminal output to clipboard",
+  "flags": [
+    {
+      "name": "-i",
+      "description": "Ignore case differences between pattern and the input"
+    },
+    {
+      "name": "-l",
+      "description": "Use the default delimiters except for space"
+    },
+    {
+      "name": "-x",
+      "description": "Use alternate screen"
+    },
+    {
+      "name": "-v",
+      "description": "Print the version"
+    },
+    {
+      "name": "-d",
+      "description": "All input characters not present in delim will be recognized as fields",
+      "takesValue": true
+    },
+    {
+      "name": "-g",
+      "description": "Use pattern to recognize fields",
+      "takesValue": true
+    },
+    {
+      "name": "--",
+      "description": "Use a command as the yank command",
+      "takesValue": true
+    }
+  ]
+}

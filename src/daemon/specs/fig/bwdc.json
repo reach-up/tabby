@@ -1,0 +1,130 @@
+{
+  "name": "bwdc",
+  "description": "Bitwarden Directory Connector",
+  "subcommands": [
+    {
+      "name": "login",
+      "description": "Log in to Directory Connector",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "logout",
+      "description": "Log out of Directory Connector",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Prints a JSON formatted array of groups and users that would be synced to your Bitwarden organization",
+      "flags": [
+        {
+          "name": "--last",
+          "description": "Test only the changes since the last successful sync"
+        },
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "description": "Run a live sync operation and push data to your Bitwarden organization",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "last-sync",
+      "description": "The last-sync command returns an ISO 8601 timestamp for the last sync operation that was performed for users or groups. You must specify either users or groups as an <object> to run the command aga...",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "The config command allows you to specify your directory settings",
+      "subcommands": [
+        {
+          "name": "server",
+          "description": "URL of your self-hosted installation (e.g. https://my.url.com) or https://vault.bitwarden.eu"
+        },
+        {
+          "name": "directory",
+          "description": "Type of directory to use"
+        },
+        {
+          "name": "ldap.password",
+          "description": "Password for connection to the LDAP server"
+        },
+        {
+          "name": "azure.key",
+          "description": "Azure AD secret key"
+        },
+        {
+          "name": "gsuite.key",
+          "description": "Google Workspace/GSuite private key"
+        },
+        {
+          "name": "okta.token",
+          "description": "Okta token"
+        },
+        {
+          "name": "onelogin.secret",
+          "description": "OneLogin client secret"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "data-file",
+      "description": "Path to data.json database file",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "clear-cache",
+      "description": "The clear-cache command allows you to clear cached data that the application stores while performing sync operations",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "--help"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "The update command allows you to check if your Directory Connector CLI is up-to-date"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for bwdc"
+    }
+  ]
+}

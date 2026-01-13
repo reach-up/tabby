@@ -1,0 +1,16 @@
+{
+  "name": "create-remix",
+  "description": "create-remix command",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Display version for command",
+      "shorthand": "-v"
+    }
+  ]
+}

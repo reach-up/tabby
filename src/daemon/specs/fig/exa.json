@@ -1,0 +1,216 @@
+{
+  "name": "exa",
+  "description": "A modern replacement for ls",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show list of command-line options",
+      "shorthand": "-?"
+    },
+    {
+      "name": "--version",
+      "description": "Show version of exa",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--oneline",
+      "description": "Display one entry per line",
+      "shorthand": "-1"
+    },
+    {
+      "name": "--long",
+      "description": "Display extended file metadata as a table",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--grid",
+      "description": "Display entries as a grid (default)",
+      "shorthand": "-G"
+    },
+    {
+      "name": "--across",
+      "description": "Sort the grid across, rather than downwards",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--recurse",
+      "description": "Recurse into directories",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--tree",
+      "description": "Recurse into directories as a tree",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--classify",
+      "description": "Display type indicator by file names",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--colour",
+      "description": "When to use terminal colours (always, auto, never)",
+      "takesValue": true,
+      "values": [
+        "always",
+        "auto",
+        "never"
+      ]
+    },
+    {
+      "name": "--colour-scale",
+      "description": "Highlight levels of file sizes distinctly"
+    },
+    {
+      "name": "--all",
+      "description": "Show hidden and 'dot' files",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--list-dirs",
+      "description": "List directories like regular files",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--level",
+      "description": "Limit the depth of recursion",
+      "shorthand": "-L",
+      "takesValue": true
+    },
+    {
+      "name": "--reverse",
+      "description": "Reverse the sort order",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--sort",
+      "description": "Which field to sort by",
+      "shorthand": "-s",
+      "takesValue": true,
+      "values": [
+        "name",
+        "Name",
+        "extension",
+        "Extension",
+        "size",
+        "type",
+        "modified",
+        "accessed",
+        "created",
+        "inode"
+      ]
+    },
+    {
+      "name": "--group-directories-first",
+      "description": "List directories before other files"
+    },
+    {
+      "name": "--only-dirs",
+      "description": "List only directories",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--ignore-glob",
+      "description": "Glob patterns (pipe-separated) of files to ignore",
+      "shorthand": "-I",
+      "takesValue": true
+    },
+    {
+      "name": "--git-ignore",
+      "description": "Ignore files mentioned in '.gitignore'"
+    },
+    {
+      "name": "--binary",
+      "description": "List file sizes with binary prefixes",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--bytes",
+      "description": "List file sizes in bytes, without any prefixes",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--group",
+      "description": "List each file's group",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--header",
+      "description": "Add a header row to each column",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--links",
+      "description": "List each file's number of hard links",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--inode",
+      "description": "List each file's inode number",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--modified",
+      "description": "Use the modified timestamp field",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--blocks",
+      "description": "Show number of file system blocks",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--time",
+      "description": "Which timestamp field to list (modified, accessed, created)",
+      "shorthand": "-t",
+      "takesValue": true,
+      "values": [
+        "modified",
+        "accessed",
+        "created"
+      ]
+    },
+    {
+      "name": "--accessed",
+      "description": "Use the accessed timestamp field",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--created",
+      "description": "Use the created timestamp field",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--time-style",
+      "description": "How to format timestamps (default, iso, long-iso, full-iso)",
+      "takesValue": true,
+      "values": [
+        "default",
+        "iso",
+        "long-iso",
+        "full-iso"
+      ]
+    },
+    {
+      "name": "--git",
+      "description": "List each file's Git status, if tracked or ignored"
+    },
+    {
+      "name": "--extended",
+      "description": "List each file's extended attributes and sizes",
+      "shorthand": "-@"
+    },
+    {
+      "name": "--icons",
+      "description": "Shows icons before each folder or file"
+    },
+    {
+      "name": "--no-icons",
+      "description": "Does not display icons"
+    },
+    {
+      "name": "--changed",
+      "description": "Displays when a file or folder got changed instead of modified in the header"
+    }
+  ]
+}

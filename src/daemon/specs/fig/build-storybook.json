@@ -1,0 +1,30 @@
+{
+  "name": "build-storybook",
+  "description": "Storybook build CLI tools",
+  "flags": [
+    {
+      "name": "--output-dir",
+      "description": "Directory where to store built files",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--watch",
+      "description": "Enables watch mode",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--loglevel",
+      "description": "Controls level of logging during build",
+      "takesValue": true,
+      "values": [
+        "silly",
+        "verbose",
+        "info",
+        "warn",
+        "error",
+        "silent"
+      ]
+    }
+  ]
+}

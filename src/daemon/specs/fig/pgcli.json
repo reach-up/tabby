@@ -1,0 +1,117 @@
+{
+  "name": "pgcli",
+  "description": "pgcli command",
+  "flags": [
+    {
+      "name": "--host",
+      "description": "Host address of the postgres database",
+      "shorthand": "-h",
+      "takesValue": true
+    },
+    {
+      "name": "--port",
+      "description": "Port number at which the postgres instance is listening",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--username",
+      "description": "Username to connect to the postgres database",
+      "shorthand": "-U",
+      "takesValue": true
+    },
+    {
+      "name": "--user",
+      "description": "Username to connect to the postgres database",
+      "shorthand": "-u",
+      "takesValue": true
+    },
+    {
+      "name": "--password",
+      "description": "Force password prompt",
+      "shorthand": "-W"
+    },
+    {
+      "name": "--no-password",
+      "description": "Never prompt for password",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--single-connection",
+      "description": "Do not use a separate connection for completions"
+    },
+    {
+      "name": "--version",
+      "description": "Version of pgcli",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--dbname",
+      "description": "Database name to connect to",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--pgclirc",
+      "description": "Location of pgclirc file",
+      "takesValue": true
+    },
+    {
+      "name": "--dsn",
+      "description": "Use DSN configured into the [alias_dsn] section of pgclirc file",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--list-dsn",
+      "description": "List of DSN configured into the [alias_dsn] section of pgclirc file"
+    },
+    {
+      "name": "--row-limit",
+      "description": "Set threshold for row limit prompt. Use 0 to disable prompt",
+      "takesValue": true
+    },
+    {
+      "name": "--less-chatty",
+      "description": "Skip intro on startup and goodbye on exit"
+    },
+    {
+      "name": "--prompt",
+      "description": "Prompt format (Default: \"\\u@\\h:\\d> \")",
+      "takesValue": true
+    },
+    {
+      "name": "--prompt-dsn",
+      "description": "Prompt format for connections using DSN aliases (Default: \"\\u@\\h:\\d> \")",
+      "takesValue": true
+    },
+    {
+      "name": "--list",
+      "description": "List available databases, then exit",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--auto-vertical-output",
+      "description": "Automatically switch to vertical output mode if the result is wider than the terminal width"
+    },
+    {
+      "name": "--warn",
+      "description": "Warn before running a destructive query",
+      "takesValue": true,
+      "values": [
+        "all",
+        "moderate",
+        "off"
+      ]
+    },
+    {
+      "name": "--ssh-tunnel",
+      "description": "Open an SSH tunnel to the given address and connect to the database from it",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Show this message and exit"
+    }
+  ]
+}

@@ -1,0 +1,1188 @@
+{
+  "name": "goctl",
+  "description": "A cli tool to generate go-zero code",
+  "subcommands": [
+    {
+      "name": "api",
+      "description": "Generate api related files",
+      "subcommands": [
+        {
+          "name": "dart",
+          "description": "Generate dart files for provided api in api file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--hostname",
+              "description": "Hostname of the server",
+              "takesValue": true
+            },
+            {
+              "name": "--legacy",
+              "description": "Legacy generator for flutter v1"
+            }
+          ]
+        },
+        {
+          "name": "doc",
+          "description": "Generate doc files",
+          "flags": [
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--o",
+              "description": "The output markdown directory",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "description": "Format api files",
+          "flags": [
+            {
+              "name": "--declare",
+              "description": "Use to skip check api types already declare"
+            },
+            {
+              "name": "--dir",
+              "description": "The format target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--iu",
+              "description": "Ignore update"
+            },
+            {
+              "name": "--stdin",
+              "description": "Use stdin to input api doc content, press \"ctrl + d\" to send EOF"
+            }
+          ]
+        },
+        {
+          "name": "go",
+          "description": "Generate go files for provided api in yaml file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/blob/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "java",
+          "description": "Generate java files for provided api in api file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "kt",
+          "description": "Generate kotlin code for provided api file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--pkg",
+              "description": "Define package name for kotlin file",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "new",
+          "description": "Fast create api service",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/blob/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "plugin",
+          "description": "Custom file generator",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--plugin",
+              "description": "The plugin file",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ts",
+          "description": "Generate ts files for provided api in api file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "The api file",
+              "takesValue": true
+            },
+            {
+              "name": "--caller",
+              "description": "The web api caller",
+              "takesValue": true
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "takesValue": true
+            },
+            {
+              "name": "--unwrap",
+              "description": "Unwrap the webapi caller for import"
+            },
+            {
+              "name": "--webapi",
+              "description": "The web api file path",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "validate",
+          "description": "Validate api file",
+          "flags": [
+            {
+              "name": "--api",
+              "description": "Validate target api file",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--branch",
+          "description": "The branch of the remote repo, it does work with --remote",
+          "takesValue": true
+        },
+        {
+          "name": "--home",
+          "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+          "takesValue": true
+        },
+        {
+          "name": "--o",
+          "description": "Output a sample api file",
+          "takesValue": true
+        },
+        {
+          "name": "--remote",
+          "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "bug",
+      "description": "Report a bug"
+    },
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "docker",
+      "description": "Generate Dockerfile",
+      "flags": [
+        {
+          "name": "--base",
+          "description": "The base image to build the docker image, default scratch",
+          "takesValue": true
+        },
+        {
+          "name": "--branch",
+          "description": "The branch of the remote repo, it does work with --remote",
+          "takesValue": true
+        },
+        {
+          "name": "--go",
+          "description": "The directory that contains main function",
+          "takesValue": true
+        },
+        {
+          "name": "--home",
+          "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+          "takesValue": true
+        },
+        {
+          "name": "--port",
+          "description": "The port to expose, default none",
+          "takesValue": true
+        },
+        {
+          "name": "--remote",
+          "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+          "takesValue": true
+        },
+        {
+          "name": "--tz",
+          "description": "The timezone of the container",
+          "takesValue": true
+        },
+        {
+          "name": "--version",
+          "description": "The goctl builder golang image version",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "env",
+      "description": "Check or edit goctl environment",
+      "subcommands": [
+        {
+          "name": "check",
+          "description": "Detect goctl env and dependency tools",
+          "flags": [
+            {
+              "name": "--install",
+              "description": "Install dependencies if not found",
+              "shorthand": "-i"
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Goctl env installation"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--write",
+          "description": "Edit goctl environment",
+          "shorthand": "-w",
+          "takesValue": true
+        },
+        {
+          "name": "--force",
+          "description": "Silent installation of non-existent dependencies",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--verbose",
+          "description": "Enable log output",
+          "shorthand": "-v"
+        }
+      ]
+    },
+    {
+      "name": "kube",
+      "description": "Generate kubernetes files",
+      "subcommands": [
+        {
+          "name": "deploy",
+          "description": "Generate deployment yaml file",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--image",
+              "description": "The docker image of deployment (required)",
+              "takesValue": true
+            },
+            {
+              "name": "--limitCpu",
+              "description": "The limit cpu to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--limitMem",
+              "description": "The limit memory to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--maxReplicas",
+              "description": "The max replicas to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--minReplicas",
+              "description": "The min replicas to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "The name of deployment (required)",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "The namespace of deployment (required)",
+              "takesValue": true
+            },
+            {
+              "name": "--nodePort",
+              "description": "The nodePort of the deployment to expose",
+              "takesValue": true
+            },
+            {
+              "name": "--o",
+              "description": "The output yaml file (required)",
+              "takesValue": true
+            },
+            {
+              "name": "--port",
+              "description": "The port of the deployment to listen on pod (required)",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--replicas",
+              "description": "The number of replicas to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--requestCpu",
+              "description": "The request cpu to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--requestMem",
+              "description": "The request memory to deploy",
+              "takesValue": true
+            },
+            {
+              "name": "--revisions",
+              "description": "The number of revision history to limit",
+              "takesValue": true
+            },
+            {
+              "name": "--secret",
+              "description": "The secret to image pull from registry",
+              "takesValue": true
+            },
+            {
+              "name": "--serviceAccount",
+              "description": "The ServiceAccount for the deployment",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "migrate",
+      "description": "Migrate from tal-tech to zeromicro",
+      "flags": [
+        {
+          "name": "--verbose",
+          "description": "Verbose enables extra logging",
+          "shorthand": "-v"
+        },
+        {
+          "name": "--version",
+          "description": "The target release version of github.com/zeromicro/go-zero to migrate",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "model",
+      "description": "Generate model code",
+      "subcommands": [
+        {
+          "name": "mongo",
+          "description": "Generate mongo model",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--cache",
+              "description": "Generate code with cache [optional]",
+              "shorthand": "-c"
+            },
+            {
+              "name": "--dir",
+              "description": "The target dir",
+              "shorthand": "-d",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            },
+            {
+              "name": "--type",
+              "description": "Specified model type name",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "mysql",
+          "description": "Generate mysql model",
+          "subcommands": [
+            {
+              "name": "datasource",
+              "description": "Generate model from datasource",
+              "flags": [
+                {
+                  "name": "--branch",
+                  "description": "The branch of the remote repo, it does work with --remote",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cache",
+                  "description": "Generate code with cache [optional]",
+                  "shorthand": "-c"
+                },
+                {
+                  "name": "--dir",
+                  "description": "The target dir",
+                  "shorthand": "-d",
+                  "takesValue": true
+                },
+                {
+                  "name": "--home",
+                  "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+                  "takesValue": true
+                },
+                {
+                  "name": "--idea",
+                  "description": "For idea plugin [optional]"
+                },
+                {
+                  "name": "--remote",
+                  "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--style",
+                  "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+                  "takesValue": true
+                },
+                {
+                  "name": "--table",
+                  "description": "The table or table globbing patterns in the database",
+                  "shorthand": "-t",
+                  "takesValue": true
+                },
+                {
+                  "name": "--url",
+                  "description": "The data source of database,like \"root:password@/database\"",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "ddl",
+              "description": "Generate mysql model from ddl",
+              "flags": [
+                {
+                  "name": "--branch",
+                  "description": "The branch of the remote repo, it does work with --remote",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cache",
+                  "description": "Generate code with cache [optional]",
+                  "shorthand": "-c"
+                },
+                {
+                  "name": "--database",
+                  "description": "The name of database [optional]",
+                  "takesValue": true
+                },
+                {
+                  "name": "--dir",
+                  "description": "The target dir",
+                  "shorthand": "-d",
+                  "takesValue": true
+                },
+                {
+                  "name": "--home",
+                  "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+                  "takesValue": true
+                },
+                {
+                  "name": "--idea",
+                  "description": "For idea plugin [optional]"
+                },
+                {
+                  "name": "--remote",
+                  "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--src",
+                  "description": "The path or path globbing patterns of the ddl",
+                  "shorthand": "-s",
+                  "takesValue": true
+                },
+                {
+                  "name": "--style",
+                  "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+                  "takesValue": true
+                }
+              ]
+            },
+            {
+              "name": "pg",
+              "description": "Generate postgresql model",
+              "flags": [
+                {
+                  "name": "--branch",
+                  "description": "The branch of the remote repo, it does work with --remote",
+                  "takesValue": true
+                },
+                {
+                  "name": "--cache",
+                  "description": "Generate code with cache [optional]",
+                  "shorthand": "-c"
+                },
+                {
+                  "name": "--dir",
+                  "description": "The target dir",
+                  "shorthand": "-d",
+                  "takesValue": true
+                },
+                {
+                  "name": "--home",
+                  "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+                  "takesValue": true
+                },
+                {
+                  "name": "--idea",
+                  "description": "For idea plugin [optional]"
+                },
+                {
+                  "name": "--remote",
+                  "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+                  "takesValue": true
+                },
+                {
+                  "name": "--schema",
+                  "description": "The table schema",
+                  "shorthand": "-s",
+                  "takesValue": true
+                },
+                {
+                  "name": "--style",
+                  "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+                  "takesValue": true
+                },
+                {
+                  "name": "--table",
+                  "description": "The table or table globbing patterns in the database",
+                  "shorthand": "-t",
+                  "takesValue": true
+                },
+                {
+                  "name": "--url",
+                  "description": "The data source of database,like \"root:password@/database\"",
+                  "takesValue": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quickstart",
+      "description": "Quickly start a project",
+      "flags": [
+        {
+          "name": "--service-type",
+          "description": "Specify the service type, supported values: [mono, micro]",
+          "shorthand": "-t",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "rpc",
+      "description": "Generate rpc code",
+      "subcommands": [
+        {
+          "name": "new",
+          "description": "Generate rpc demo service",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--go-grpc_opt",
+              "description": "--go-grpc_opt",
+              "takesValue": true
+            },
+            {
+              "name": "--go_opt",
+              "description": "--go_opt",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--idea",
+              "description": "Whether the command execution environment is from idea plugin"
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable log output",
+              "shorthand": "-v"
+            }
+          ]
+        },
+        {
+          "name": "protoc",
+          "description": "Generate grpc code",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--go-grpc_opt",
+              "description": "--go-grpc_opt",
+              "takesValue": true
+            },
+            {
+              "name": "--go-grpc_out",
+              "description": "--go-grpc_out",
+              "takesValue": true
+            },
+            {
+              "name": "--go_opt",
+              "description": "--go_opt",
+              "takesValue": true
+            },
+            {
+              "name": "--go_out",
+              "description": "--go_out",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--multiple",
+              "description": "Generated in multiple rpc service mode",
+              "shorthand": "-m"
+            },
+            {
+              "name": "--plugin",
+              "description": "--plugin",
+              "takesValue": true
+            },
+            {
+              "name": "--proto_path",
+              "description": "--proto_path",
+              "shorthand": "-I",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            },
+            {
+              "name": "--style",
+              "description": "The file naming format, see [https://github.com/zeromicro/go-zero/tree/master/tools/goctl/config/readme.md]",
+              "takesValue": true
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable log output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--zrpc_out",
+              "description": "The zrpc output directory",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "template",
+          "description": "Generate proto template",
+          "flags": [
+            {
+              "name": "--branch",
+              "description": "The branch of the remote repo, it does work with --remote",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+              "takesValue": true
+            },
+            {
+              "name": "--o",
+              "description": "Output a sample proto file",
+              "takesValue": true
+            },
+            {
+              "name": "--remote",
+              "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--branch",
+          "description": "The branch of the remote repo, it does work with --remote",
+          "takesValue": true
+        },
+        {
+          "name": "--home",
+          "description": "The goctl home path of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority",
+          "takesValue": true
+        },
+        {
+          "name": "--o",
+          "description": "Output a sample proto file",
+          "takesValue": true
+        },
+        {
+          "name": "--remote",
+          "description": "The remote git repo of the template, --home and --remote cannot be set at the same time, if they are, --remote has higher priority \tThe git repo directory must be consistent with the https://github...",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "template",
+      "description": "Template operation",
+      "subcommands": [
+        {
+          "name": "clean",
+          "description": "Clean the all cache templates",
+          "flags": [
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "init",
+          "description": "Initialize the all ",
+          "flags": [
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "revert",
+          "description": "Revert the target template to the latest",
+          "flags": [
+            {
+              "name": "--category",
+              "description": "The category of template, enum [api,rpc,model,docker,kube]",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template",
+              "takesValue": true
+            },
+            {
+              "name": "--name",
+              "description": "The target file name of template",
+              "shorthand": "-n",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "description": "Update template of the target category to the latest",
+          "flags": [
+            {
+              "name": "--category",
+              "description": "The category of template, enum [api,rpc,model,docker,kube]",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--home",
+              "description": "The goctl home path of the template",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "description": "Upgrade goctl to latest version"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "api",
+          "description": "Generate api related files",
+          "subcommands": [
+            {
+              "name": "dart",
+              "description": "Generate dart files for provided api in api file"
+            },
+            {
+              "name": "doc",
+              "description": "Generate doc files"
+            },
+            {
+              "name": "format",
+              "description": "Format api files"
+            },
+            {
+              "name": "go",
+              "description": "Generate go files for provided api in yaml file"
+            },
+            {
+              "name": "java",
+              "description": "Generate java files for provided api in api file"
+            },
+            {
+              "name": "kt",
+              "description": "Generate kotlin code for provided api file"
+            },
+            {
+              "name": "new",
+              "description": "Fast create api service"
+            },
+            {
+              "name": "plugin",
+              "description": "Custom file generator"
+            },
+            {
+              "name": "ts",
+              "description": "Generate ts files for provided api in api file"
+            },
+            {
+              "name": "validate",
+              "description": "Validate api file"
+            }
+          ]
+        },
+        {
+          "name": "bug",
+          "description": "Report a bug"
+        },
+        {
+          "name": "completion",
+          "description": "Generate the autocompletion script for the specified shell",
+          "subcommands": [
+            {
+              "name": "bash",
+              "description": "Generate the autocompletion script for bash"
+            },
+            {
+              "name": "fish",
+              "description": "Generate the autocompletion script for fish"
+            },
+            {
+              "name": "powershell",
+              "description": "Generate the autocompletion script for powershell"
+            },
+            {
+              "name": "zsh",
+              "description": "Generate the autocompletion script for zsh"
+            }
+          ]
+        },
+        {
+          "name": "docker",
+          "description": "Generate Dockerfile"
+        },
+        {
+          "name": "env",
+          "description": "Check or edit goctl environment",
+          "subcommands": [
+            {
+              "name": "check",
+              "description": "Detect goctl env and dependency tools"
+            },
+            {
+              "name": "install",
+              "description": "Goctl env installation"
+            }
+          ]
+        },
+        {
+          "name": "kube",
+          "description": "Generate kubernetes files",
+          "subcommands": [
+            {
+              "name": "deploy",
+              "description": "Generate deployment yaml file"
+            }
+          ]
+        },
+        {
+          "name": "migrate",
+          "description": "Migrate from tal-tech to zeromicro"
+        },
+        {
+          "name": "model",
+          "description": "Generate model code",
+          "subcommands": [
+            {
+              "name": "mongo",
+              "description": "Generate mongo model"
+            },
+            {
+              "name": "mysql",
+              "description": "Generate mysql model",
+              "subcommands": [
+                {
+                  "name": "datasource",
+                  "description": "Generate model from datasource"
+                },
+                {
+                  "name": "ddl",
+                  "description": "Generate mysql model from ddl"
+                },
+                {
+                  "name": "pg",
+                  "description": "Generate postgresql model"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "quickstart",
+          "description": "Quickly start a project"
+        },
+        {
+          "name": "rpc",
+          "description": "Generate rpc code",
+          "subcommands": [
+            {
+              "name": "new",
+              "description": "Generate rpc demo service"
+            },
+            {
+              "name": "protoc",
+              "description": "Generate grpc code"
+            },
+            {
+              "name": "template",
+              "description": "Generate proto template"
+            }
+          ]
+        },
+        {
+          "name": "template",
+          "description": "Template operation",
+          "subcommands": [
+            {
+              "name": "clean",
+              "description": "Clean the all cache templates"
+            },
+            {
+              "name": "init",
+              "description": "Initialize the all "
+            },
+            {
+              "name": "revert",
+              "description": "Revert the target template to the latest"
+            },
+            {
+              "name": "update",
+              "description": "Update template of the target category to the latest"
+            }
+          ]
+        },
+        {
+          "name": "upgrade",
+          "description": "Upgrade goctl to latest version"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

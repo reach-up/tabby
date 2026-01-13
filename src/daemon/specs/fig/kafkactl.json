@@ -1,0 +1,958 @@
+{
+  "name": "kafkactl",
+  "description": "Command-line interface for Apache Kafka",
+  "subcommands": [
+    {
+      "name": "edit",
+      "description": "Alter topics, partitions",
+      "subcommands": [
+        {
+          "name": "partition",
+          "description": "Alter a partition",
+          "flags": [
+            {
+              "name": "--replicas",
+              "description": "Set replicas for a partition",
+              "shorthand": "-r",
+              "takesValue": true
+            },
+            {
+              "name": "--validate-only",
+              "description": "Validate only",
+              "shorthand": "-v"
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "description": "Alter a topic",
+          "flags": [
+            {
+              "name": "--config",
+              "description": "Configs in format `key=value`",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--partitions",
+              "description": "Number of partitions",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--replication-factor",
+              "description": "Replication factor",
+              "shorthand": "-r",
+              "takesValue": true
+            },
+            {
+              "name": "--validate-only",
+              "description": "Validate only",
+              "shorthand": "-v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attach",
+      "description": "Run kafkactl pod in kubernetes and attach to it"
+    },
+    {
+      "name": "clone",
+      "description": "Clone topics, consumerGroups",
+      "subcommands": [
+        {
+          "name": "cg",
+          "description": "Clone existing consumerGroup with all offsets"
+        },
+        {
+          "name": "topic",
+          "description": "Clone existing topic (number of partitions, replication factor, config entries) to new one"
+        }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Generate shell auto-completion file"
+    },
+    {
+      "name": "config",
+      "description": "Show and edit configurations",
+      "subcommands": [
+        {
+          "name": "currentContext",
+          "description": "Show current context"
+        },
+        {
+          "name": "getContexts",
+          "description": "List configured contexts",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: compact",
+              "shorthand": "-o",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "useContext",
+          "description": "Switch active context"
+        },
+        {
+          "name": "view",
+          "description": "Show contents of config file"
+        }
+      ]
+    },
+    {
+      "name": "consume",
+      "description": "Consume messages from a topic",
+      "flags": [
+        {
+          "name": "--exit",
+          "description": "Stop consuming when latest offset is reached",
+          "shorthand": "-e"
+        },
+        {
+          "name": "--from-beginning",
+          "description": "Set offset for consumer to the oldest offset",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--group",
+          "description": "Consumer group to join",
+          "shorthand": "-g",
+          "takesValue": true
+        },
+        {
+          "name": "--key-encoding",
+          "description": "Key encoding (auto-detected by default). One of: none|hex|base64",
+          "takesValue": true
+        },
+        {
+          "name": "--key-proto-type",
+          "description": "Key protobuf message type",
+          "takesValue": true
+        },
+        {
+          "name": "--max-messages",
+          "description": "Stop consuming after n messages have been read",
+          "takesValue": true
+        },
+        {
+          "name": "--offset",
+          "description": "Offsets in format `partition=offset (for partitions not specified, other parameters apply)`",
+          "takesValue": true
+        },
+        {
+          "name": "--output",
+          "description": "Output format. One of: json|yaml",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--partitions",
+          "description": "Partitions to consume. The default is to consume from all partitions",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--print-headers",
+          "description": "Print message headers"
+        },
+        {
+          "name": "--print-keys",
+          "description": "Print message keys",
+          "shorthand": "-k"
+        },
+        {
+          "name": "--print-schema",
+          "description": "Print details about avro schema used for decoding",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--print-timestamps",
+          "description": "Print message timestamps",
+          "shorthand": "-t"
+        },
+        {
+          "name": "--proto-file",
+          "description": "Additional protobuf description file for searching message description",
+          "takesValue": true
+        },
+        {
+          "name": "--proto-import-path",
+          "description": "Additional path to search files listed in proto 'import' directive",
+          "takesValue": true
+        },
+        {
+          "name": "--protoset-file",
+          "description": "Additional compiled protobuf description file for searching message description",
+          "takesValue": true
+        },
+        {
+          "name": "--separator",
+          "description": "Separator to split key and value",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--tail",
+          "description": "Show only the last n messages on the topic",
+          "takesValue": true
+        },
+        {
+          "name": "--value-encoding",
+          "description": "Value encoding (auto-detected by default). One of: none|hex|base64",
+          "takesValue": true
+        },
+        {
+          "name": "--value-proto-type",
+          "description": "Value protobuf message type",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "Create topics, consumerGroups, acls",
+      "subcommands": [
+        {
+          "name": "acl",
+          "description": "Create an acl",
+          "flags": [
+            {
+              "name": "--allow",
+              "description": "Acl of permissionType 'allow' (choose this or 'deny')",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--cluster",
+              "description": "Create acl for the cluster",
+              "shorthand": "-c"
+            },
+            {
+              "name": "--deny",
+              "description": "Acl of permissionType 'deny' (choose this or 'allow')",
+              "shorthand": "-d"
+            },
+            {
+              "name": "--group",
+              "description": "Create acl for a consumer group",
+              "shorthand": "-g",
+              "takesValue": true
+            },
+            {
+              "name": "--host",
+              "description": "Hosts to allow",
+              "takesValue": true
+            },
+            {
+              "name": "--operation",
+              "description": "Operations of acl",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--pattern",
+              "description": "Pattern type. one of (match, prefixed, literal)",
+              "takesValue": true
+            },
+            {
+              "name": "--principal",
+              "description": "Principal to be authenticated",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--topic",
+              "description": "Create acl for a topic",
+              "shorthand": "-t",
+              "takesValue": true
+            },
+            {
+              "name": "--validate-only",
+              "description": "Validate only",
+              "shorthand": "-v"
+            }
+          ]
+        },
+        {
+          "name": "cg",
+          "description": "Create a consumerGroup",
+          "flags": [
+            {
+              "name": "--newest",
+              "description": "Set the offset to newest offset (for all partitions or the specified partition)"
+            },
+            {
+              "name": "--offset",
+              "description": "Set offset to this value. offset with value -1 is ignored",
+              "takesValue": true
+            },
+            {
+              "name": "--oldest",
+              "description": "Set the offset to oldest offset (for all partitions or the specified partition)"
+            },
+            {
+              "name": "--partition",
+              "description": "Partition to create group for. -1 stands for all partitions",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--topic",
+              "description": "One or more topics to create group for",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "description": "Create a topic",
+          "flags": [
+            {
+              "name": "--config",
+              "description": "Configs in format `key=value`",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--partitions",
+              "description": "Number of partitions",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--replication-factor",
+              "description": "Replication factor",
+              "shorthand": "-r",
+              "takesValue": true
+            },
+            {
+              "name": "--validate-only",
+              "description": "Validate only",
+              "shorthand": "-v"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Delete topics, consumerGroups, consumer-group-offset, acls",
+      "subcommands": [
+        {
+          "name": "acl",
+          "description": "Delete an acl",
+          "flags": [
+            {
+              "name": "--allow",
+              "description": "Acl of permissionType 'allow'",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--cluster",
+              "description": "Delete acl for the cluster",
+              "shorthand": "-c"
+            },
+            {
+              "name": "--deny",
+              "description": "Acl of permissionType 'deny'",
+              "shorthand": "-d"
+            },
+            {
+              "name": "--groups",
+              "description": "Delete acl for a consumer group",
+              "shorthand": "-g"
+            },
+            {
+              "name": "--operation",
+              "description": "Operation of acl",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--pattern",
+              "description": "Pattern type. one of (any, match, prefixed, literal)",
+              "takesValue": true
+            },
+            {
+              "name": "--topics",
+              "description": "Delete acl for a topic",
+              "shorthand": "-t"
+            },
+            {
+              "name": "--validate-only",
+              "description": "Validate only",
+              "shorthand": "-v"
+            }
+          ]
+        },
+        {
+          "name": "consumer-groups",
+          "description": "Delete a consumer-group"
+        },
+        {
+          "name": "cgo",
+          "description": "Delete a consumer-group-offset",
+          "flags": [
+            {
+              "name": "--partition",
+              "description": "Delete offset for this partition. -1 stands for all partitions",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--topic",
+              "description": "Delete offset for this topic",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "description": "Delete a topic"
+        }
+      ]
+    },
+    {
+      "name": "describe",
+      "description": "Describe topics, consumerGroups, brokers",
+      "subcommands": [
+        {
+          "name": "broker",
+          "description": "Describe a broker",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|wide",
+              "shorthand": "-o",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "cg",
+          "description": "Describe a consumerGroup",
+          "flags": [
+            {
+              "name": "--only-with-lag",
+              "description": "Show only partitions that have a lag",
+              "shorthand": "-l"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|wide",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--print-members",
+              "description": "Print group members",
+              "shorthand": "-m"
+            },
+            {
+              "name": "--print-topics",
+              "description": "Print topic details",
+              "shorthand": "-T"
+            },
+            {
+              "name": "--topic",
+              "description": "Show group details for given topic only",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "description": "Describe a topic",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|wide",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--print-configs",
+              "description": "Print configs",
+              "shorthand": "-c"
+            },
+            {
+              "name": "--skip-empty",
+              "description": "Show only partitions that have a messages",
+              "shorthand": "-s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "Get info about topics, consumerGroups, acls, brokers",
+      "subcommands": [
+        {
+          "name": "acl",
+          "description": "List available acls",
+          "flags": [
+            {
+              "name": "--allow",
+              "description": "Acl of permissionType 'allow'",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--cluster",
+              "description": "List acl for the cluster",
+              "shorthand": "-c"
+            },
+            {
+              "name": "--deny",
+              "description": "Acl of permissionType 'deny'",
+              "shorthand": "-d"
+            },
+            {
+              "name": "--groups",
+              "description": "List acl for consumer groups",
+              "shorthand": "-g"
+            },
+            {
+              "name": "--operation",
+              "description": "Operation of acl",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--pattern",
+              "description": "Pattern type. one of (any, match, prefixed, literal)",
+              "takesValue": true
+            },
+            {
+              "name": "--topics",
+              "description": "List acl for topics",
+              "shorthand": "-t"
+            }
+          ]
+        },
+        {
+          "name": "brokers",
+          "description": "List brokers",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|compact",
+              "shorthand": "-o",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "cg",
+          "description": "List available consumerGroups",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|wide|compact",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--topic",
+              "description": "Show groups for given topic only",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "topics",
+          "description": "List available topics",
+          "flags": [
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml|wide|compact",
+              "shorthand": "-o",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "produce",
+      "description": "Produce messages to a topic",
+      "flags": [
+        {
+          "name": "--file",
+          "description": "File to read input from",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--header",
+          "description": "Headers in format `key:value`",
+          "shorthand": "-H",
+          "takesValue": true
+        },
+        {
+          "name": "--key",
+          "description": "Key to use for all messages",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--key-encoding",
+          "description": "Key encoding (none by default). One of: none|hex|base64",
+          "takesValue": true
+        },
+        {
+          "name": "--key-proto-type",
+          "description": "Key protobuf message type",
+          "takesValue": true
+        },
+        {
+          "name": "--key-schema-version",
+          "description": "Avro schema version that should be used for key serialization (default is latest)",
+          "shorthand": "-K",
+          "takesValue": true
+        },
+        {
+          "name": "--lineSeparator",
+          "description": "Separator to split multiple messages from stdin or file",
+          "shorthand": "-L",
+          "takesValue": true
+        },
+        {
+          "name": "--max-message-bytes",
+          "description": "The maximum permitted size of a message (defaults to 1000000)",
+          "takesValue": true
+        },
+        {
+          "name": "--null-value",
+          "description": "Produce a null value (can be used instead of providing a value with --value)"
+        },
+        {
+          "name": "--partition",
+          "description": "Partition to produce to",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--partitioner",
+          "description": "The partitioning scheme to use. Can be `murmur2`, `hash`, `hash-ref` `manual`, or `random`. (default is murmur2)",
+          "shorthand": "-P",
+          "takesValue": true
+        },
+        {
+          "name": "--proto-file",
+          "description": "Additional protobuf description file for searching message description",
+          "takesValue": true
+        },
+        {
+          "name": "--proto-import-path",
+          "description": "Additional path to search files listed in proto 'import' directive",
+          "takesValue": true
+        },
+        {
+          "name": "--protoset-file",
+          "description": "Additional compiled protobuf description file for searching message description",
+          "takesValue": true
+        },
+        {
+          "name": "--rate",
+          "description": "Amount of messages per second to produce on the topic",
+          "shorthand": "-r",
+          "takesValue": true
+        },
+        {
+          "name": "--required-acks",
+          "description": "Required acks. One of `NoResponse`, `WaitForLocal`, `WaitForAll`. (default is WaitForLocal)",
+          "takesValue": true
+        },
+        {
+          "name": "--separator",
+          "description": "Separator to split key and value from stdin or file",
+          "shorthand": "-S",
+          "takesValue": true
+        },
+        {
+          "name": "--silent",
+          "description": "Do not write to standard output",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--value",
+          "description": "Value to produce",
+          "shorthand": "-v",
+          "takesValue": true
+        },
+        {
+          "name": "--value-encoding",
+          "description": "Value encoding (none by default). One of: none|hex|base64",
+          "takesValue": true
+        },
+        {
+          "name": "--value-proto-type",
+          "description": "Value protobuf message type",
+          "takesValue": true
+        },
+        {
+          "name": "--value-schema-version",
+          "description": "Avro schema version that should be used for value serialization (default is latest)",
+          "shorthand": "-i",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "reset",
+      "description": "Reset consumerGroupsOffset",
+      "subcommands": [
+        {
+          "name": "cgo",
+          "description": "Reset a consumer group offset",
+          "flags": [
+            {
+              "name": "--all-topics",
+              "description": "Do the operation for all topics in the consumer group"
+            },
+            {
+              "name": "--execute",
+              "description": "Execute the reset (as default only the results are displayed for validation)",
+              "shorthand": "-e"
+            },
+            {
+              "name": "--newest",
+              "description": "Set the offset to newest offset (for all partitions or the specified partition)"
+            },
+            {
+              "name": "--offset",
+              "description": "Set offset to this value. offset with value -1 is ignored",
+              "takesValue": true
+            },
+            {
+              "name": "--oldest",
+              "description": "Set the offset to oldest offset (for all partitions or the specified partition)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: json|yaml",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--partition",
+              "description": "Partition to apply the offset. -1 stands for all partitions",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--topic",
+              "description": "One ore more topics to change offset for",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Print the version of kafkactl"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "edit",
+          "description": "Alter topics, partitions",
+          "subcommands": [
+            {
+              "name": "partition",
+              "description": "Alter a partition"
+            },
+            {
+              "name": "topic",
+              "description": "Alter a topic"
+            }
+          ]
+        },
+        {
+          "name": "attach",
+          "description": "Run kafkactl pod in kubernetes and attach to it"
+        },
+        {
+          "name": "clone",
+          "description": "Clone topics, consumerGroups",
+          "subcommands": [
+            {
+              "name": "cg",
+              "description": "Clone existing consumerGroup with all offsets"
+            },
+            {
+              "name": "topic",
+              "description": "Clone existing topic (number of partitions, replication factor, config entries) to new one"
+            }
+          ]
+        },
+        {
+          "name": "completion",
+          "description": "Generate shell auto-completion file"
+        },
+        {
+          "name": "config",
+          "description": "Show and edit configurations",
+          "subcommands": [
+            {
+              "name": "currentContext",
+              "description": "Show current context"
+            },
+            {
+              "name": "getContexts",
+              "description": "List configured contexts"
+            },
+            {
+              "name": "useContext",
+              "description": "Switch active context"
+            },
+            {
+              "name": "view",
+              "description": "Show contents of config file"
+            }
+          ]
+        },
+        {
+          "name": "consume",
+          "description": "Consume messages from a topic"
+        },
+        {
+          "name": "create",
+          "description": "Create topics, consumerGroups, acls",
+          "subcommands": [
+            {
+              "name": "acl",
+              "description": "Create an acl"
+            },
+            {
+              "name": "cg",
+              "description": "Create a consumerGroup"
+            },
+            {
+              "name": "topic",
+              "description": "Create a topic"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Delete topics, consumerGroups, consumer-group-offset, acls",
+          "subcommands": [
+            {
+              "name": "acl",
+              "description": "Delete an acl"
+            },
+            {
+              "name": "consumer-groups",
+              "description": "Delete a consumer-group"
+            },
+            {
+              "name": "cgo",
+              "description": "Delete a consumer-group-offset"
+            },
+            {
+              "name": "topic",
+              "description": "Delete a topic"
+            }
+          ]
+        },
+        {
+          "name": "describe",
+          "description": "Describe topics, consumerGroups, brokers",
+          "subcommands": [
+            {
+              "name": "broker",
+              "description": "Describe a broker"
+            },
+            {
+              "name": "cg",
+              "description": "Describe a consumerGroup"
+            },
+            {
+              "name": "topic",
+              "description": "Describe a topic"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "description": "Get info about topics, consumerGroups, acls, brokers",
+          "subcommands": [
+            {
+              "name": "acl",
+              "description": "List available acls"
+            },
+            {
+              "name": "brokers",
+              "description": "List brokers"
+            },
+            {
+              "name": "cg",
+              "description": "List available consumerGroups"
+            },
+            {
+              "name": "topics",
+              "description": "List available topics"
+            }
+          ]
+        },
+        {
+          "name": "produce",
+          "description": "Produce messages to a topic"
+        },
+        {
+          "name": "reset",
+          "description": "Reset consumerGroupsOffset",
+          "subcommands": [
+            {
+              "name": "cgo",
+              "description": "Reset a consumer group offset"
+            }
+          ]
+        },
+        {
+          "name": "version",
+          "description": "Print the version of kafkactl"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--config-file",
+      "description": "Config file. one of: [$HOME/.config/kafkactl $HOME/.kafkactl $SNAP_REAL_HOME/.config/kafkactl $SNAP_DATA/kafkactl /etc/kafkactl]",
+      "shorthand": "-C",
+      "takesValue": true
+    },
+    {
+      "name": "--verbose",
+      "description": "Verbose output",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

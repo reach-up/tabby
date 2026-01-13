@@ -1,0 +1,140 @@
+{
+  "name": "fdisk",
+  "description": "Manipulate disk partition table",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for fdisk",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show version for lsblk",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--sector-size",
+      "description": "Specify the sector size of the disk",
+      "shorthand": "-b",
+      "takesValue": true,
+      "values": [
+        "512",
+        "1024",
+        "2048",
+        "4096"
+      ]
+    },
+    {
+      "name": "--protect-boot",
+      "description": "Don't erase the beginning of the first disk sector when creating a new disk label",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--compatibility",
+      "description": "Specify the compatibility mode, 'dos' or 'nondos'",
+      "shorthand": "-c",
+      "takesValue": true,
+      "values": [
+        "dos",
+        "nondos"
+      ]
+    },
+    {
+      "name": "--color",
+      "description": "Colorize the output",
+      "shorthand": "-L",
+      "takesValue": true,
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    {
+      "name": "--list",
+      "description": "List the partition tables for the specified devices and then exit",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--list-details",
+      "description": "Like --list, but provides more details",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--lock",
+      "description": "Use exclusive BSD lock for device or file it operates",
+      "takesValue": true,
+      "values": [
+        "yes",
+        "no",
+        "nonblock"
+      ]
+    },
+    {
+      "name": "--noauto-pt",
+      "description": "Don't automatically create a default partition table on empty device",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--output",
+      "description": "Desc",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--getsz",
+      "description": "Print the size in 512-byte sectors of each given block device. This option is DEPRECATED in favour of ",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--type",
+      "description": "Enable support only for disklabels of the specified type, and disable support for all other types",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--units",
+      "description": "When listing partition tables, show sizes in 'sectors' or in 'cylinders'",
+      "shorthand": "-u",
+      "takesValue": true,
+      "values": [
+        "sectors",
+        "cylinders"
+      ]
+    },
+    {
+      "name": "--cylinders",
+      "description": "Specify the number of cylinders of the disk",
+      "shorthand": "-C",
+      "takesValue": true
+    },
+    {
+      "name": "--heads",
+      "description": "Specify the number of heads of the disk. (Not the physical number, of course, but the number used for partition tables.)",
+      "shorthand": "-H",
+      "takesValue": true
+    },
+    {
+      "name": "--sectors",
+      "description": "Specify the number of sectors per track of the disk. (Not the physical number, of course, but the number used for partition tables.)",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--wipe",
+      "description": "Wipe filesystem, RAID and partition-table signatures from the device, in order to avoid possible collisions",
+      "shorthand": "-w",
+      "takesValue": true,
+      "values": [
+        "auto",
+        "never",
+        "always"
+      ]
+    },
+    {
+      "name": "--wipe-partitions",
+      "description": "Wipe filesystem, RAID and partition-table signatures from a newly created partitions, in order to avoid possible collisions",
+      "shorthand": "-W",
+      "takesValue": true
+    }
+  ]
+}

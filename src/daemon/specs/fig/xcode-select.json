@@ -1,0 +1,36 @@
+{
+  "name": "xcode-select",
+  "description": "Active developer directory for Xcode tools",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Help message",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--print-path",
+      "description": "Display path to active developer directory",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--switch",
+      "description": "Set path to active developer directory",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--install",
+      "description": "Install Xcode command line tools"
+    },
+    {
+      "name": "--version",
+      "description": "Display version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--reset",
+      "description": "Reset to the default CLT path",
+      "shorthand": "-r"
+    }
+  ]
+}

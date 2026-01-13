@@ -1,0 +1,306 @@
+{
+  "name": "minectl",
+  "description": "Create Minecraft Server on different cloud provider",
+  "subcommands": [
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "Create an Minecraft Server",
+      "flags": [
+        {
+          "name": "--filename",
+          "description": "Location of the manifest file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--wait",
+          "description": "Wait for Minecraft Server is started",
+          "shorthand": "-w"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Delete an Minecraft Server",
+      "flags": [
+        {
+          "name": "--filename",
+          "description": "Location of the manifest file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Contains the server id",
+          "takesValue": true
+        },
+        {
+          "name": "--yes",
+          "description": "Automatically delete the server",
+          "shorthand": "-y"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List all Minecraft Server",
+      "flags": [
+        {
+          "name": "--provider",
+          "description": "The cloud provider - civo|scaleway|do|hetzner|akamai|ovh|equinix|gce|vultr|azure|oci|ionos|aws|vexxhost|multipass|exoscale",
+          "shorthand": "-p",
+          "takesValue": true,
+          "values": [
+            "civo",
+            "scaleway",
+            "do",
+            "hetzner",
+            "linode",
+            "ovh",
+            "equinix",
+            "gce",
+            "vultr",
+            "azure"
+          ]
+        },
+        {
+          "name": "--region",
+          "description": "The region (gce: zone) for your cloud provider - civo|gce",
+          "shorthand": "-r",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "plugins",
+      "description": "Manage your plugins for a specific server",
+      "flags": [
+        {
+          "name": "--destination",
+          "description": "Plugin destination folder",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--filename",
+          "description": "Location of the manifest file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Contains the server id",
+          "takesValue": true
+        },
+        {
+          "name": "--plugin",
+          "description": "Location of the plugin",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--ssh-key",
+          "description": "Specify a specific path for the SSH key",
+          "shorthand": "-k",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "rcon",
+      "description": "RCON client to your Minecraft server",
+      "flags": [
+        {
+          "name": "--filename",
+          "description": "Location of the manifest file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Contains the server id",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "description": "Update an Minecraft Server",
+      "flags": [
+        {
+          "name": "--filename",
+          "description": "Location of the manifest file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Contains the server id",
+          "takesValue": true
+        },
+        {
+          "name": "--ssh-key",
+          "description": "Specify a specific path for the SSH key",
+          "shorthand": "-k",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Display the clients version information"
+    },
+    {
+      "name": "wizard",
+      "description": "Calls the minectl wizard to create interactively a minectl 🗺 config",
+      "flags": [
+        {
+          "name": "--output",
+          "description": "Output folder for the configuration file for minectl 🗺 (default: ~/.minectl)",
+          "shorthand": "-o",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "completion",
+          "description": "Generate the autocompletion script for the specified shell",
+          "subcommands": [
+            {
+              "name": "bash",
+              "description": "Generate the autocompletion script for bash"
+            },
+            {
+              "name": "fish",
+              "description": "Generate the autocompletion script for fish"
+            },
+            {
+              "name": "powershell",
+              "description": "Generate the autocompletion script for powershell"
+            },
+            {
+              "name": "zsh",
+              "description": "Generate the autocompletion script for zsh"
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "description": "Create an Minecraft Server"
+        },
+        {
+          "name": "delete",
+          "description": "Delete an Minecraft Server"
+        },
+        {
+          "name": "list",
+          "description": "List all Minecraft Server"
+        },
+        {
+          "name": "plugins",
+          "description": "Manage your plugins for a specific server"
+        },
+        {
+          "name": "rcon",
+          "description": "RCON client to your Minecraft server"
+        },
+        {
+          "name": "update",
+          "description": "Update an Minecraft Server"
+        },
+        {
+          "name": "version",
+          "description": "Display the clients version information"
+        },
+        {
+          "name": "wizard",
+          "description": "Calls the minectl wizard to create interactively a minectl 🗺 config"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--headless",
+      "description": "Set this value to if mincetl is called by a CI system. Enables logging and disables human-readable output rendering (default: false)"
+    },
+    {
+      "name": "--log-encoding",
+      "description": "Set the log encoding: console|json (default: console)",
+      "takesValue": true,
+      "values": [
+        "console",
+        "json"
+      ]
+    },
+    {
+      "name": "--verbose",
+      "description": "Enable verbose logging: debug|info|warn|error|dpanic|panic|fatal",
+      "takesValue": true,
+      "values": [
+        "debug",
+        "info",
+        "warn",
+        "error",
+        "dpanic",
+        "panic",
+        "fatal"
+      ]
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

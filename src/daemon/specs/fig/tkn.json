@@ -1,0 +1,3123 @@
+{
+  "name": "tkn",
+  "description": "CLI for tekton pipelines",
+  "subcommands": [
+    {
+      "name": "tkb",
+      "description": "Manage Tekton Bundles",
+      "subcommands": [
+        {
+          "name": "list",
+          "description": "List and print a Tekton bundle's contents",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--cache-dir",
+              "description": "A directory to cache Tekton bundles in",
+              "takesValue": true
+            },
+            {
+              "name": "--no-cache",
+              "description": "If set to true, pulls a Tekton bundle from the remote even its exact digest is available in the cache"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-bearer",
+              "description": "A Bearer token to authenticate against the repository",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-password",
+              "description": "A password to pass to the registry for basic auth. Must be used with --remote-username",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-skip-tls",
+              "description": "If set to true, skips TLS check when connecting to the registry"
+            },
+            {
+              "name": "--remote-username",
+              "description": "A username to pass to the registry for basic auth. Must be used with --remote-password",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "push",
+          "description": "Create or replace a Tekton bundle",
+          "flags": [
+            {
+              "name": "--filenames",
+              "description": "List of fully-qualified file paths containing YAML or JSON defined Tekton objects to include in this bundle",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-bearer",
+              "description": "A Bearer token to authenticate against the repository",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-password",
+              "description": "A password to pass to the registry for basic auth. Must be used with --remote-username",
+              "takesValue": true
+            },
+            {
+              "name": "--remote-skip-tls",
+              "description": "If set to true, skips TLS check when connecting to the registry"
+            },
+            {
+              "name": "--remote-username",
+              "description": "A username to pass to the registry for basic auth. Must be used with --remote-password",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "chains",
+      "description": "Manage Chains",
+      "subcommands": [
+        {
+          "name": "payload",
+          "description": "Print Tekton Chains' payload for a specific taskrun",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--skip-verify",
+              "description": "Skip verifying the payload'signature",
+              "shorthand": "-S"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "signature",
+          "description": "Print Tekton Chains' signature for a specific taskrun"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--chains-namespace",
+          "description": "Namespace in which chains is installed",
+          "takesValue": true
+        },
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "ct",
+      "description": "Manage ClusterTasks",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a ClusterTask from Task",
+          "flags": [
+            {
+              "name": "--from",
+              "description": "Create a ClusterTask from Task in a particular namespace",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "rm",
+          "description": "Delete ClusterTasks in a cluster",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all ClusterTasks (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            },
+            {
+              "name": "--trs",
+              "description": "Whether to delete and related resources (TaskRuns) (default: false)"
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describe a ClusterTask",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists ClusterTasks",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show ClusterTask logs",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Show all logs including init steps injected by tekton",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--follow",
+              "description": "Stream live logs",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--last",
+              "description": "Show logs for last TaskRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--timestamps",
+              "description": "Show logs with timestamp",
+              "shorthand": "-t"
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "description": "Start ClusterTasks",
+          "flags": [
+            {
+              "name": "--dry-run",
+              "description": "Preview TaskRun without running it"
+            },
+            {
+              "name": "--inputresource",
+              "description": "Pass the input resource name and ref as name=ref",
+              "shorthand": "-i",
+              "takesValue": true
+            },
+            {
+              "name": "--labels",
+              "description": "Pass labels as label=value",
+              "shorthand": "-l",
+              "takesValue": true
+            },
+            {
+              "name": "--last",
+              "description": "Re-run the ClusterTask using last TaskRun values",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--output",
+              "description": "Format of TaskRun (yaml or json)",
+              "takesValue": true
+            },
+            {
+              "name": "--outputresource",
+              "description": "Pass the output resource name and ref as name=ref",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--param",
+              "description": "Pass the param as key=value for string type, or key=value1,value2,... for array type",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--pod-template",
+              "description": "Local or remote file containing a PodTemplate definition",
+              "takesValue": true
+            },
+            {
+              "name": "--prefix-name",
+              "description": "Specify a prefix for the TaskRun name (must be lowercase alphanumeric characters)",
+              "takesValue": true
+            },
+            {
+              "name": "--serviceaccount",
+              "description": "Pass the serviceaccount name",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--showlog",
+              "description": "Show logs right after starting the ClusterTask"
+            },
+            {
+              "name": "--skip-optional-workspace",
+              "description": "Skips the prompt for optional workspaces"
+            },
+            {
+              "name": "--timeout",
+              "description": "Timeout for TaskRun",
+              "takesValue": true
+            },
+            {
+              "name": "--use-param-defaults",
+              "description": "Use default parameter values without prompting for input"
+            },
+            {
+              "name": "--use-taskrun",
+              "description": "Specify a TaskRun name to use its values to re-run the TaskRun",
+              "takesValue": true
+            },
+            {
+              "name": "--workspace",
+              "description": "Pass one or more workspaces to map to the corresponding physical volumes",
+              "shorthand": "-w",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "ctb",
+      "description": "Manage ClusterTriggerBindings",
+      "subcommands": [
+        {
+          "name": "rm",
+          "description": "Delete ClusterTriggerBindings",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all ClusterTriggerBindings (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describes a ClusterTriggerBinding",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists ClusterTriggerBindings in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Prints shell completion scripts"
+    },
+    {
+      "name": "el",
+      "description": "Manage EventListeners",
+      "subcommands": [
+        {
+          "name": "rm",
+          "description": "Delete EventListeners in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all EventListeners in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describe EventListener in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists EventListeners in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List EventListeners from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show EventListener logs",
+          "flags": [
+            {
+              "name": "--tail",
+              "description": "Number of most recent log lines to show. Specify -1 for all logs from each pod",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "hub",
+      "description": "Interact with tekton hub",
+      "subcommands": [
+        {
+          "name": "check-upgrade",
+          "description": "Check for upgrades of resources if present",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Check updates for Task installed via Hub CLI"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--context",
+              "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--kubeconfig",
+              "description": "Kubectl config file (default: $HOME/.kube/config)",
+              "shorthand": "-k",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "Namespace to use (default: from $KUBECONFIG)",
+              "shorthand": "-n",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "downgrade",
+          "description": "Downgrade an installed resource",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Downgrade an installed Task by its name to a lower version"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--context",
+              "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--kubeconfig",
+              "description": "Kubectl config file (default: $HOME/.kube/config)",
+              "shorthand": "-k",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "Namespace to use (default: from $KUBECONFIG)",
+              "shorthand": "-n",
+              "takesValue": true
+            },
+            {
+              "name": "--to",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "description": "Get resource manifest by its name, kind, catalog, and version",
+          "subcommands": [
+            {
+              "name": "pipeline",
+              "description": "Get Pipeline by name, catalog and version"
+            },
+            {
+              "name": "task",
+              "description": "Get Task by name, catalog and version",
+              "flags": [
+                {
+                  "name": "--as-clustertask",
+                  "description": "Get the Task as ClusterTask"
+                }
+              ]
+            }
+          ],
+          "flags": [
+            {
+              "name": "--from",
+              "description": "Name of Catalog to which resource belongs to",
+              "takesValue": true
+            },
+            {
+              "name": "--version",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "info",
+          "description": "Display info of resource by its name, kind, catalog, and version",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Display info of Task by its name, catalog and version"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--from",
+              "description": "Name of Catalog to which resource belongs",
+              "takesValue": true
+            },
+            {
+              "name": "--version",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "install",
+          "description": "Install a resource from a catalog by its kind, name and version",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Install Task from a catalog by its name and version"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--context",
+              "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--from",
+              "description": "Name of Catalog to which resource belongs",
+              "takesValue": true
+            },
+            {
+              "name": "--kubeconfig",
+              "description": "Kubectl config file (default: $HOME/.kube/config)",
+              "shorthand": "-k",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "Namespace to use (default: from $KUBECONFIG)",
+              "shorthand": "-n",
+              "takesValue": true
+            },
+            {
+              "name": "--version",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "reinstall",
+          "description": "Reinstall a resource by its kind and name",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Reinstall a Task by its name"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--context",
+              "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--from",
+              "description": "Name of Catalog to which resource belongs",
+              "takesValue": true
+            },
+            {
+              "name": "--kubeconfig",
+              "description": "Kubectl config file (default: $HOME/.kube/config)",
+              "shorthand": "-k",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "Namespace to use (default: from $KUBECONFIG)",
+              "shorthand": "-n",
+              "takesValue": true
+            },
+            {
+              "name": "--version",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "description": "Search resource by a combination of name, kind, categories, platforms, and tags",
+          "flags": [
+            {
+              "name": "--categories",
+              "description": "Accepts a comma separated list of categories",
+              "takesValue": true
+            },
+            {
+              "name": "--kinds",
+              "description": "Accepts a comma separated list of kinds",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Max number of resources to fetch",
+              "shorthand": "-l",
+              "takesValue": true
+            },
+            {
+              "name": "--match",
+              "description": "Accept type of search. 'exact' or 'contains'",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Accepts output format: [table, json, wide]",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--platforms",
+              "description": "Accepts a comma separated list of platforms",
+              "takesValue": true
+            },
+            {
+              "name": "--tags",
+              "description": "Accepts a comma separated list of tags",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "upgrade",
+          "description": "Upgrade an installed resource",
+          "subcommands": [
+            {
+              "name": "task",
+              "description": "Upgrade a Task by its name"
+            }
+          ],
+          "flags": [
+            {
+              "name": "--context",
+              "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+              "shorthand": "-c",
+              "takesValue": true
+            },
+            {
+              "name": "--kubeconfig",
+              "description": "Kubectl config file (default: $HOME/.kube/config)",
+              "shorthand": "-k",
+              "takesValue": true
+            },
+            {
+              "name": "--namespace",
+              "description": "Namespace to use (default: from $KUBECONFIG)",
+              "shorthand": "-n",
+              "takesValue": true
+            },
+            {
+              "name": "--to",
+              "description": "Version of Resource",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--api-server",
+          "description": "Hub API Server URL (default 'https://api.hub.tekton.dev' for 'tekton' type; default 'https://artifacthub.io' for 'artifact' type). URL can also be defined in a file '$HOME/.tekton/hub-config' with ...",
+          "takesValue": true
+        },
+        {
+          "name": "--type",
+          "description": "The type of Hub from where to pull the resource. Either 'artifact' or 'tekton' (default 'tekton')",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "p",
+      "description": "Manage pipelines",
+      "subcommands": [
+        {
+          "name": "rm",
+          "description": "Delete Pipelines in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all Pipelines in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--prs",
+              "description": "Whether to delete and related resources (PipelineRuns) (default: false)"
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describes a Pipeline in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "export",
+          "description": "Export Pipeline",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists Pipelines in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List Pipelines from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show Pipeline logs",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Show all logs including init steps injected by tekton",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--follow",
+              "description": "Stream live logs",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--last",
+              "description": "Show logs for last PipelineRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of PipelineRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--timestamps",
+              "description": "Show logs with timestamp",
+              "shorthand": "-t"
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "description": "Sign Tekton Pipeline",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--file-name",
+              "description": "Fle name of the signed pipeline, using the original file name will overwrite the file",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--key-file",
+              "description": "Key file",
+              "shorthand": "-K",
+              "takesValue": true
+            },
+            {
+              "name": "--kms-key",
+              "description": "KMS key url",
+              "shorthand": "-m",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "description": "Start Pipelines",
+          "flags": [
+            {
+              "name": "--dry-run",
+              "description": "Preview PipelineRun without running it"
+            },
+            {
+              "name": "--filename",
+              "description": "Local or remote file name containing a Pipeline definition to start a PipelineRun",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--finally-timeout",
+              "description": "Timeout for Finally TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--labels",
+              "description": "Pass labels as label=value",
+              "shorthand": "-l",
+              "takesValue": true
+            },
+            {
+              "name": "--last",
+              "description": "Re-run the Pipeline using last PipelineRun values",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--output",
+              "description": "Format of PipelineRun (yaml, json or name)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--param",
+              "description": "Pass the param as key=value for string type, or key=value1,value2,... for array type",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--pipeline-timeout",
+              "description": "Timeout for PipelineRun",
+              "takesValue": true
+            },
+            {
+              "name": "--pod-template",
+              "description": "Local or remote file containing a PodTemplate definition",
+              "takesValue": true
+            },
+            {
+              "name": "--prefix-name",
+              "description": "Specify a prefix for the PipelineRun name (must be lowercase alphanumeric characters)",
+              "takesValue": true
+            },
+            {
+              "name": "--resource",
+              "description": "Pass the resource name and ref as name=ref",
+              "shorthand": "-r",
+              "takesValue": true
+            },
+            {
+              "name": "--serviceaccount",
+              "description": "Pass the serviceaccount name",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--showlog",
+              "description": "Show logs right after starting the Pipeline"
+            },
+            {
+              "name": "--skip-optional-workspace",
+              "description": "Skips the prompt for optional workspaces"
+            },
+            {
+              "name": "--task-serviceaccount",
+              "description": "Pass the service account corresponding to the task",
+              "takesValue": true
+            },
+            {
+              "name": "--tasks-timeout",
+              "description": "Timeout for Pipeline TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--timeout",
+              "description": "Timeout for PipelineRun",
+              "takesValue": true
+            },
+            {
+              "name": "--use-param-defaults",
+              "description": "Use default parameter values without prompting for input"
+            },
+            {
+              "name": "--use-pipelinerun",
+              "description": "Use this pipelinerun values to re-run the pipeline",
+              "takesValue": true
+            },
+            {
+              "name": "--workspace",
+              "description": "Pass one or more workspaces to map to the corresponding physical volumes",
+              "shorthand": "-w",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "description": "Verify Tekton Pipeline",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--key-file",
+              "description": "Key file",
+              "shorthand": "-K",
+              "takesValue": true
+            },
+            {
+              "name": "--kms-key",
+              "description": "KMS key url",
+              "shorthand": "-m",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "description": "Manage PipelineRuns",
+      "subcommands": [
+        {
+          "name": "cancel",
+          "description": "Cancel a PipelineRun in a namespace",
+          "flags": [
+            {
+              "name": "--grace",
+              "description": "Gracefully cancel a PipelineRun To use this, you need to change the feature-flags configmap enable-api-fields to alpha instead of stable. Set to 'CancelledRunFinally' if you want to cancel the curr...",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "rm",
+          "description": "Delete PipelineRuns in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all PipelineRuns in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--ignore-running",
+              "description": "Ignore running PipelineRun (default: true)",
+              "shorthand": "-i"
+            },
+            {
+              "name": "--keep",
+              "description": "Keep n most recent number of PipelineRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--keep-since",
+              "description": "When deleting all PipelineRuns keep the ones that has been completed since n minutes",
+              "takesValue": true
+            },
+            {
+              "name": "--label",
+              "description": "A selector (label query) to filter on when running with --all, supports '=', '==', and '!='",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--pipeline",
+              "description": "The name of a Pipeline whose PipelineRuns should be deleted (does not delete the Pipeline)",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describe a PipelineRun in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--fzf",
+              "description": "Use fzf to select a PipelineRun to describe",
+              "shorthand": "-F"
+            },
+            {
+              "name": "--last",
+              "description": "Show description for last PipelineRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of PipelineRuns when selecting a PipelineRun to describe",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "export",
+          "description": "Export PipelineRun",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists PipelineRuns in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List PipelineRuns from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--label",
+              "description": "A selector (label query) to filter on, supports '=', '==', and '!='",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Limit PipelineRuns listed (default: return all PipelineRuns)",
+              "takesValue": true
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--reverse",
+              "description": "List PipelineRuns in reverse order"
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show the logs of a PipelineRun",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Show all logs including init steps injected by tekton",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--follow",
+              "description": "Stream live logs",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--fzf",
+              "description": "Use fzf to select a PipelineRun",
+              "shorthand": "-F"
+            },
+            {
+              "name": "--last",
+              "description": "Show logs for last PipelineRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of PipelineRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--prefix",
+              "description": "Prefix each log line with the log source (task name and step name)"
+            },
+            {
+              "name": "--task",
+              "description": "Show logs for mentioned Tasks only",
+              "shorthand": "-t",
+              "takesValue": true
+            },
+            {
+              "name": "--timestamps",
+              "description": "Show logs with timestamp"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "res",
+      "description": "Manage pipeline resources",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a pipeline resource in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "rm",
+          "description": "Delete pipeline resources in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all PipelineResources in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describes a pipeline resource in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists pipeline resources in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List pipeline resources from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            },
+            {
+              "name": "--type",
+              "description": "Pipeline resource type",
+              "shorthand": "-t",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "t",
+      "description": "Manage Tasks",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Create a Task from ClusterTask",
+          "flags": [
+            {
+              "name": "--from",
+              "description": "Create a ClusterTask from Task in a particular namespace",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "rm",
+          "description": "Delete Tasks in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all Tasks in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            },
+            {
+              "name": "--trs",
+              "description": "Whether to delete and related resources (TaskRuns) (default: false)"
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describe a Task in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists Tasks in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List Tasks from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show Task logs",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Show all logs including init steps injected by tekton",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--follow",
+              "description": "Stream live logs",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--last",
+              "description": "Show logs for last TaskRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--timestamps",
+              "description": "Show logs with timestamp",
+              "shorthand": "-t"
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "description": "Sign Tekton Task",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--file-name",
+              "description": "File name of the signed task, using the original file name will overwrite the file",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--key-file",
+              "description": "Key file",
+              "shorthand": "-K",
+              "takesValue": true
+            },
+            {
+              "name": "--kms-key",
+              "description": "KMS key url",
+              "shorthand": "-m",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "start",
+          "description": "Start Tasks",
+          "flags": [
+            {
+              "name": "--dry-run",
+              "description": "Preview TaskRun without running it"
+            },
+            {
+              "name": "--filename",
+              "description": "Local or remote file name containing a Task definition to start a TaskRun",
+              "shorthand": "-f",
+              "takesValue": true
+            },
+            {
+              "name": "--inputresource",
+              "description": "Pass the input resource name and ref as name=ref",
+              "shorthand": "-i",
+              "takesValue": true
+            },
+            {
+              "name": "--labels",
+              "description": "Pass labels as label=value",
+              "shorthand": "-l",
+              "takesValue": true
+            },
+            {
+              "name": "--last",
+              "description": "Re-run the Task using last TaskRun values",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--output",
+              "description": "Format of TaskRun (yaml or json)",
+              "takesValue": true
+            },
+            {
+              "name": "--outputresource",
+              "description": "Pass the output resource name and ref as name=ref",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--param",
+              "description": "Pass the param as key=value for string type, or key=value1,value2,... for array type",
+              "shorthand": "-p",
+              "takesValue": true
+            },
+            {
+              "name": "--pod-template",
+              "description": "Local or remote file containing a PodTemplate definition",
+              "takesValue": true
+            },
+            {
+              "name": "--prefix-name",
+              "description": "Specify a prefix for the TaskRun name (must be lowercase alphanumeric characters)",
+              "takesValue": true
+            },
+            {
+              "name": "--serviceaccount",
+              "description": "Pass the serviceaccount name",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--showlog",
+              "description": "Show logs right after starting the Task"
+            },
+            {
+              "name": "--skip-optional-workspace",
+              "description": "Skips the prompt for optional workspaces"
+            },
+            {
+              "name": "--timeout",
+              "description": "Timeout for TaskRun",
+              "takesValue": true
+            },
+            {
+              "name": "--use-param-defaults",
+              "description": "Use default parameter values without prompting for input"
+            },
+            {
+              "name": "--use-taskrun",
+              "description": "Specify a TaskRun name to use its values to re-run the TaskRun",
+              "takesValue": true
+            },
+            {
+              "name": "--workspace",
+              "description": "Pass one or more workspaces to map to the corresponding physical volumes",
+              "shorthand": "-w",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "verify",
+          "description": "Verify Tekton Task",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--key-file",
+              "description": "Key file",
+              "shorthand": "-K",
+              "takesValue": true
+            },
+            {
+              "name": "--kms-key",
+              "description": "KMS key url",
+              "shorthand": "-m",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "tr",
+      "description": "Manage TaskRuns",
+      "subcommands": [
+        {
+          "name": "cancel",
+          "description": "Cancel a TaskRun in a namespace"
+        },
+        {
+          "name": "rm",
+          "description": "Delete TaskRuns in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all TaskRuns in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--clustertask",
+              "description": "The name of a ClusterTask whose TaskRuns should be deleted (does not delete the ClusterTask)",
+              "takesValue": true
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--ignore-running",
+              "description": "Ignore running TaskRun (default: true)",
+              "shorthand": "-i"
+            },
+            {
+              "name": "--ignore-running-pipelinerun",
+              "description": "Ignore deleting taskruns of a running PipelineRun (default: true)"
+            },
+            {
+              "name": "--keep",
+              "description": "Keep n most recent number of TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--keep-since",
+              "description": "When deleting all TaskRuns keep the ones that has been completed since n minutes",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--task",
+              "description": "The name of a Task whose TaskRuns should be deleted (does not delete the task)",
+              "shorthand": "-t",
+              "takesValue": true
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describe a TaskRun in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--fzf",
+              "description": "Use fzf to select a taskrun to describe",
+              "shorthand": "-F"
+            },
+            {
+              "name": "--last",
+              "description": "Show description for last TaskRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of TaskRuns when selecting a TaskRun to describe",
+              "takesValue": true
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "export",
+          "description": "Export TaskRun",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists TaskRuns in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List TaskRuns from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--label",
+              "description": "A selector (label query) to filter on, supports '=', '==', and '!='",
+              "takesValue": true
+            },
+            {
+              "name": "--limit",
+              "description": "Limit TaskRuns listed (default: return all TaskRuns)",
+              "takesValue": true
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--reverse",
+              "description": "List TaskRuns in reverse order"
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "description": "Show TaskRuns logs",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Show all logs including init steps injected by tekton",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--follow",
+              "description": "Stream live logs",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--fzf",
+              "description": "Use fzf to select a TaskRun",
+              "shorthand": "-F"
+            },
+            {
+              "name": "--last",
+              "description": "Show logs for last TaskRun",
+              "shorthand": "-L"
+            },
+            {
+              "name": "--limit",
+              "description": "Lists number of TaskRuns",
+              "takesValue": true
+            },
+            {
+              "name": "--prefix",
+              "description": "Prefix each log line with the log source (step name)"
+            },
+            {
+              "name": "--step",
+              "description": "Show logs for mentioned steps only",
+              "shorthand": "-s",
+              "takesValue": true
+            },
+            {
+              "name": "--timestamps",
+              "description": "Show logs with timestamp",
+              "shorthand": "-t"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "tb",
+      "description": "Manage TriggerBindings",
+      "subcommands": [
+        {
+          "name": "rm",
+          "description": "Delete TriggerBindings in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all TriggerBindings in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describes a TriggerBinding in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists TriggerBindings in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List TriggerBindings from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "tt",
+      "description": "Manage TriggerTemplates",
+      "subcommands": [
+        {
+          "name": "rm",
+          "description": "Delete TriggerTemplates in a namespace",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "Delete all TriggerTemplates in a namespace (default: false)"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--force",
+              "description": "Whether to force deletion (default: false)",
+              "shorthand": "-f"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Describes a TriggerTemplate in a namespace",
+          "flags": [
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        },
+        {
+          "name": "ls",
+          "description": "Lists TriggerTemplates in a namespace",
+          "flags": [
+            {
+              "name": "--all-namespaces",
+              "description": "List TriggerTemplates from all namespaces",
+              "shorthand": "-A"
+            },
+            {
+              "name": "--allow-missing-template-keys",
+              "description": "If true, ignore any errors in templates when a field or map key is missing in the template. Only applies to golang and jsonpath output formats"
+            },
+            {
+              "name": "--no-headers",
+              "description": "Do not print column headers with output (default print column headers with output)"
+            },
+            {
+              "name": "--output",
+              "description": "Output format. One of: (json, yaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file)",
+              "shorthand": "-o",
+              "takesValue": true
+            },
+            {
+              "name": "--show-managed-fields",
+              "description": "If true, keep the managedFields when printing objects in JSON or YAML format"
+            },
+            {
+              "name": "--template",
+              "description": "Template string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview]",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Prints version information",
+      "flags": [
+        {
+          "name": "--check",
+          "description": "Check if a newer version is available"
+        },
+        {
+          "name": "--component",
+          "description": "Provide a particular component name for its version (client|chains|pipeline|triggers|dashboard)",
+          "takesValue": true
+        },
+        {
+          "name": "--context",
+          "description": "Name of the kubeconfig context to use (default: kubectl config current-context)",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--kubeconfig",
+          "description": "Kubectl config file (default: $HOME/.kube/config)",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--namespace",
+          "description": "Namespace to use (default: from $KUBECONFIG)",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--no-color",
+          "description": "Disable coloring (default: false)",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--nocolour",
+          "description": "Disable colouring (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "tkb",
+          "description": "Manage Tekton Bundles",
+          "subcommands": [
+            {
+              "name": "list",
+              "description": "List and print a Tekton bundle's contents"
+            },
+            {
+              "name": "push",
+              "description": "Create or replace a Tekton bundle"
+            }
+          ]
+        },
+        {
+          "name": "chains",
+          "description": "Manage Chains",
+          "subcommands": [
+            {
+              "name": "payload",
+              "description": "Print Tekton Chains' payload for a specific taskrun"
+            },
+            {
+              "name": "signature",
+              "description": "Print Tekton Chains' signature for a specific taskrun"
+            }
+          ]
+        },
+        {
+          "name": "ct",
+          "description": "Manage ClusterTasks",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a ClusterTask from Task"
+            },
+            {
+              "name": "rm",
+              "description": "Delete ClusterTasks in a cluster"
+            },
+            {
+              "name": "desc",
+              "description": "Describe a ClusterTask"
+            },
+            {
+              "name": "ls",
+              "description": "Lists ClusterTasks"
+            },
+            {
+              "name": "logs",
+              "description": "Show ClusterTask logs"
+            },
+            {
+              "name": "start",
+              "description": "Start ClusterTasks"
+            }
+          ]
+        },
+        {
+          "name": "ctb",
+          "description": "Manage ClusterTriggerBindings",
+          "subcommands": [
+            {
+              "name": "rm",
+              "description": "Delete ClusterTriggerBindings"
+            },
+            {
+              "name": "desc",
+              "description": "Describes a ClusterTriggerBinding"
+            },
+            {
+              "name": "ls",
+              "description": "Lists ClusterTriggerBindings in a namespace"
+            }
+          ]
+        },
+        {
+          "name": "completion",
+          "description": "Prints shell completion scripts"
+        },
+        {
+          "name": "el",
+          "description": "Manage EventListeners",
+          "subcommands": [
+            {
+              "name": "rm",
+              "description": "Delete EventListeners in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describe EventListener in a namespace"
+            },
+            {
+              "name": "ls",
+              "description": "Lists EventListeners in a namespace"
+            },
+            {
+              "name": "logs",
+              "description": "Show EventListener logs"
+            }
+          ]
+        },
+        {
+          "name": "hub",
+          "description": "Interact with tekton hub",
+          "subcommands": [
+            {
+              "name": "check-upgrade",
+              "description": "Check for upgrades of resources if present",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Check updates for Task installed via Hub CLI"
+                }
+              ]
+            },
+            {
+              "name": "downgrade",
+              "description": "Downgrade an installed resource",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Downgrade an installed Task by its name to a lower version"
+                }
+              ]
+            },
+            {
+              "name": "get",
+              "description": "Get resource manifest by its name, kind, catalog, and version",
+              "subcommands": [
+                {
+                  "name": "pipeline",
+                  "description": "Get Pipeline by name, catalog and version"
+                },
+                {
+                  "name": "task",
+                  "description": "Get Task by name, catalog and version"
+                }
+              ]
+            },
+            {
+              "name": "info",
+              "description": "Display info of resource by its name, kind, catalog, and version",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Display info of Task by its name, catalog and version"
+                }
+              ]
+            },
+            {
+              "name": "install",
+              "description": "Install a resource from a catalog by its kind, name and version",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Install Task from a catalog by its name and version"
+                }
+              ]
+            },
+            {
+              "name": "reinstall",
+              "description": "Reinstall a resource by its kind and name",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Reinstall a Task by its name"
+                }
+              ]
+            },
+            {
+              "name": "search",
+              "description": "Search resource by a combination of name, kind, categories, platforms, and tags"
+            },
+            {
+              "name": "upgrade",
+              "description": "Upgrade an installed resource",
+              "subcommands": [
+                {
+                  "name": "task",
+                  "description": "Upgrade a Task by its name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "p",
+          "description": "Manage pipelines",
+          "subcommands": [
+            {
+              "name": "rm",
+              "description": "Delete Pipelines in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describes a Pipeline in a namespace"
+            },
+            {
+              "name": "export",
+              "description": "Export Pipeline"
+            },
+            {
+              "name": "ls",
+              "description": "Lists Pipelines in a namespace"
+            },
+            {
+              "name": "logs",
+              "description": "Show Pipeline logs"
+            },
+            {
+              "name": "sign",
+              "description": "Sign Tekton Pipeline"
+            },
+            {
+              "name": "start",
+              "description": "Start Pipelines"
+            },
+            {
+              "name": "verify",
+              "description": "Verify Tekton Pipeline"
+            }
+          ]
+        },
+        {
+          "name": "pr",
+          "description": "Manage PipelineRuns",
+          "subcommands": [
+            {
+              "name": "cancel",
+              "description": "Cancel a PipelineRun in a namespace"
+            },
+            {
+              "name": "rm",
+              "description": "Delete PipelineRuns in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describe a PipelineRun in a namespace"
+            },
+            {
+              "name": "export",
+              "description": "Export PipelineRun"
+            },
+            {
+              "name": "ls",
+              "description": "Lists PipelineRuns in a namespace"
+            },
+            {
+              "name": "logs",
+              "description": "Show the logs of a PipelineRun"
+            }
+          ]
+        },
+        {
+          "name": "res",
+          "description": "Manage pipeline resources",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a pipeline resource in a namespace"
+            },
+            {
+              "name": "rm",
+              "description": "Delete pipeline resources in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describes a pipeline resource in a namespace"
+            },
+            {
+              "name": "ls",
+              "description": "Lists pipeline resources in a namespace"
+            }
+          ]
+        },
+        {
+          "name": "t",
+          "description": "Manage Tasks",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Create a Task from ClusterTask"
+            },
+            {
+              "name": "rm",
+              "description": "Delete Tasks in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describe a Task in a namespace"
+            },
+            {
+              "name": "ls",
+              "description": "Lists Tasks in a namespace"
+            },
+            {
+              "name": "logs",
+              "description": "Show Task logs"
+            },
+            {
+              "name": "sign",
+              "description": "Sign Tekton Task"
+            },
+            {
+              "name": "start",
+              "description": "Start Tasks"
+            },
+            {
+              "name": "verify",
+              "description": "Verify Tekton Task"
+            }
+          ]
+        },
+        {
+          "name": "tr",
+          "description": "Manage TaskRuns",
+          "subcommands": [
+            {
+              "name": "cancel",
+              "description": "Cancel a TaskRun in a namespace"
+            },
+            {
+              "name": "rm",
+              "description": "Delete TaskRuns in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describe a TaskRun in a namespace"
+            },
+            {
+              "name": "export",
+              "description": "Export TaskRun"
+            },
+            {
+              "name": "ls",
+              "description": "Lists TaskRuns in a namespace"
+            },
+            {
+              "name": "logs",
+              "description": "Show TaskRuns logs"
+            }
+          ]
+        },
+        {
+          "name": "tb",
+          "description": "Manage TriggerBindings",
+          "subcommands": [
+            {
+              "name": "rm",
+              "description": "Delete TriggerBindings in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describes a TriggerBinding in a namespace"
+            },
+            {
+              "name": "ls",
+              "description": "Lists TriggerBindings in a namespace"
+            }
+          ]
+        },
+        {
+          "name": "tt",
+          "description": "Manage TriggerTemplates",
+          "subcommands": [
+            {
+              "name": "rm",
+              "description": "Delete TriggerTemplates in a namespace"
+            },
+            {
+              "name": "desc",
+              "description": "Describes a TriggerTemplate in a namespace"
+            },
+            {
+              "name": "ls",
+              "description": "Lists TriggerTemplates in a namespace"
+            }
+          ]
+        },
+        {
+          "name": "version",
+          "description": "Prints version information"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

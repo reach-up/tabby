@@ -1,0 +1,36 @@
+{
+  "name": "truncate",
+  "description": "Shrink or extend the size of a file to the specified size",
+  "flags": [
+    {
+      "name": "--no-create",
+      "description": "Do not create any files",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--io-blocks",
+      "description": "Treat SIZE as number of IO blocks instead of bytes",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--reference",
+      "description": "Base size on RFILE",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--size",
+      "description": "Set or adjust the file size by SIZE bytes",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Show help for truncate"
+    },
+    {
+      "name": "--version",
+      "description": "Output version information and exit"
+    }
+  ]
+}

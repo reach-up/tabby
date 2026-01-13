@@ -1,0 +1,307 @@
+{
+  "name": "pg_dump",
+  "description": "Dumps a database as a text file or to other formats",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for pg_dump",
+      "shorthand": "-?"
+    },
+    {
+      "name": "--file",
+      "description": "Output file or directory name",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--format",
+      "description": "Output file format",
+      "shorthand": "-F",
+      "takesValue": true,
+      "values": [
+        "c",
+        "d",
+        "t",
+        "p"
+      ]
+    },
+    {
+      "name": "--jobs",
+      "description": "Number of parallel job to dump",
+      "shorthand": "-j",
+      "takesValue": true
+    },
+    {
+      "name": "--verbose",
+      "description": "Verbose mode",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--version",
+      "description": "Output version information",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--compress",
+      "description": "Compression level for compressed formats",
+      "shorthand": "-Z",
+      "takesValue": true,
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "name": "--lock-wait-timeout",
+      "description": "Fail after waiting <timeout> for a table lock",
+      "takesValue": true
+    },
+    {
+      "name": "--no-sync",
+      "description": "Do not wait for changes to be written safely to disk"
+    },
+    {
+      "name": "--data-only",
+      "description": "Dump only the data, not the schema",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--blobs",
+      "description": "Include large objects in dump",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--no-blobs",
+      "description": "Exclude large objects in dump",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--clean",
+      "description": "Clean (drop) database objects before recreating",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--create",
+      "description": "Include commands to create database in dump",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--extension",
+      "description": "Dump the specified only",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--encoding",
+      "description": "Dump the data in encoding <encoding>",
+      "shorthand": "-E",
+      "takesValue": true
+    },
+    {
+      "name": "--schema",
+      "description": "Dump the specified only",
+      "shorthand": "-n",
+      "takesValue": true
+    },
+    {
+      "name": "--exclude-schema",
+      "description": "Do NOT dump the specified ",
+      "shorthand": "-N",
+      "takesValue": true
+    },
+    {
+      "name": "--no-owner",
+      "description": "Skip restoration of object ownership in plain-text format",
+      "shorthand": "-O"
+    },
+    {
+      "name": "--schema-only",
+      "description": "Dump only the schema, no data",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--superuser",
+      "description": "Superuser user name to use in plain-text format",
+      "shorthand": "-S",
+      "takesValue": true
+    },
+    {
+      "name": "--table",
+      "description": "Dump the specified only",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--exclude-table",
+      "description": "Do NOT dump the specified ",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--no-privileges",
+      "description": "Do not dump privileges (grant/revoke)",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--binary-upgrade",
+      "description": "For use by upgrade utilities only"
+    },
+    {
+      "name": "--column-inserts",
+      "description": "Dump data as INSERT commands with column names"
+    },
+    {
+      "name": "--disable-dollar-quoting",
+      "description": "Disable dollar quoting, use SQL standard quoting"
+    },
+    {
+      "name": "--disable-triggers",
+      "description": "Disable triggers during data-only restore"
+    },
+    {
+      "name": "--enable-row-security",
+      "description": "Enable row security (dump only content user has access to)"
+    },
+    {
+      "name": "--exclude-table-data",
+      "description": "Do NOT dump data for the specified ",
+      "takesValue": true
+    },
+    {
+      "name": "--extra-float-digits",
+      "description": "Override default setting for extra_float_digits",
+      "takesValue": true
+    },
+    {
+      "name": "--if-exists",
+      "description": "Use IF EXISTS when dropping objects"
+    },
+    {
+      "name": "--include-foreign-data",
+      "description": "Include data of foreign tables on foreign servers matching PATTERN",
+      "takesValue": true
+    },
+    {
+      "name": "--inserts",
+      "description": "Dump data as INSERT commands, rather than COPY"
+    },
+    {
+      "name": "--load-via-partition-root",
+      "description": "Load partitions via the root table"
+    },
+    {
+      "name": "--no-comments",
+      "description": "Do not dump comments"
+    },
+    {
+      "name": "--no-publications",
+      "description": "Do not dump publications"
+    },
+    {
+      "name": "--no-security-labels",
+      "description": "Do not dump security label assignments"
+    },
+    {
+      "name": "--no-subscriptions",
+      "description": "Do not dump subscriptions"
+    },
+    {
+      "name": "--no-synchronized-snapshots",
+      "description": "Do not use synchronized snapshots in parallel jobs"
+    },
+    {
+      "name": "--no-tablespaces",
+      "description": "Do not dump tablespace assignments"
+    },
+    {
+      "name": "--no-toast-compression",
+      "description": "Do not dump TOAST compression methods"
+    },
+    {
+      "name": "--no-unlogged-table-data",
+      "description": "Do not dump unlogged table data"
+    },
+    {
+      "name": "--on-conflict-do-nothing",
+      "description": "Add ON CONFLICT DO NOTHING to INSERT commands"
+    },
+    {
+      "name": "--quote-all-identifiers",
+      "description": "Quote all identifiers, even if not key words"
+    },
+    {
+      "name": "--rows-per-insert",
+      "description": "Number of rows per INSERT; implies --inserts",
+      "takesValue": true
+    },
+    {
+      "name": "--section",
+      "description": "Dump named section (pre-data, data, or post-data)",
+      "takesValue": true
+    },
+    {
+      "name": "--serializable-deferrable",
+      "description": "Wait until the dump can run without anomalies"
+    },
+    {
+      "name": "--snapshot",
+      "description": "Use given snapshot for the dump",
+      "takesValue": true
+    },
+    {
+      "name": "--strict-names",
+      "description": "Require table and/or schema include patterns to match at least one entity each"
+    },
+    {
+      "name": "--use-set-session-authorization",
+      "description": "Use SET SESSION AUTHORIZATION commands instead of ALTER OWNER commands to set ownership"
+    },
+    {
+      "name": "--dbname",
+      "description": "Database to dump",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--host",
+      "description": "Database server host or socket directory",
+      "shorthand": "-h",
+      "takesValue": true
+    },
+    {
+      "name": "--port",
+      "description": "Database server port number",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--username",
+      "description": "Connect as specified database user",
+      "shorthand": "-U",
+      "takesValue": true
+    },
+    {
+      "name": "--no-password",
+      "description": "Never prompt for password",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--password",
+      "description": "Force password prompt (should happen automatically)",
+      "shorthand": "-W"
+    },
+    {
+      "name": "--role",
+      "description": "Do SET ROLE before dump",
+      "takesValue": true
+    }
+  ]
+}

@@ -1,0 +1,1192 @@
+{
+  "name": "ddev",
+  "description": "DDEV-Local local development environment",
+  "subcommands": [
+    {
+      "name": "auth",
+      "description": "A collection of authentication commands",
+      "subcommands": [
+        {
+          "name": "ssh",
+          "description": "Add ssh key authentication to the ddev-ssh-auth container",
+          "flags": [
+            {
+              "name": "--ssh-key-path",
+              "description": "Full path to ssh key directory",
+              "shorthand": "-d",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clean",
+      "description": "Removes items ddev has created",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Clean all ddev projects",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--dry-run",
+          "description": "Run the clean command without deleting"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "description": "Executes a composer command within the web container",
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Executes 'composer create-project' within the web container with the arguments and flags provided",
+          "flags": [
+            {
+              "name": "--yes",
+              "description": "Yes - skip confirmation prompt",
+              "shorthand": "-y"
+            }
+          ]
+        },
+        {
+          "name": "create-project",
+          "description": "create-project"
+        }
+      ]
+    },
+    {
+      "name": "config",
+      "description": "Create or modify a ddev project configuration in the current directory",
+      "subcommands": [
+        {
+          "name": "global",
+          "description": "Change global configuration",
+          "flags": [
+            {
+              "name": "--auto-restart-containers",
+              "description": "If true, automatically restart containers after a reboot or docker restart"
+            },
+            {
+              "name": "--disable-http2",
+              "description": "Optionally disable http2 in ddev-router, 'ddev global --disable-http2' or `ddev global --disable-http2=false'"
+            },
+            {
+              "name": "--fail-on-hook-fail",
+              "description": "If true, 'ddev start' will fail when a hook fails"
+            },
+            {
+              "name": "--instrumentation-opt-in",
+              "description": "Instrumentation-opt-in=true"
+            },
+            {
+              "name": "--internet-detection-timeout-ms",
+              "description": "Increase timeout when checking internet timeout, in milliseconds",
+              "takesValue": true
+            },
+            {
+              "name": "--letsencrypt-email",
+              "description": "Email associated with Let's Encrypt, `ddev global --letsencrypt-email=me@example.com'",
+              "takesValue": true
+            },
+            {
+              "name": "--mutagen-enabled",
+              "description": "If true, web container will use mutagen caching/asynchronous updates"
+            },
+            {
+              "name": "--nfs-mount-enabled",
+              "description": "Enable NFS mounting on all projects globally"
+            },
+            {
+              "name": "--no-bind-mounts",
+              "description": "If true, don't use bind-mounts - useful for environments like remote docker where bind-mounts are impossible"
+            },
+            {
+              "name": "--omit-containers",
+              "description": "For example, --omit-containers=dba,ddev-ssh-agent",
+              "takesValue": true
+            },
+            {
+              "name": "--required-docker-compose-version",
+              "description": "Override default docker-compose version",
+              "takesValue": true
+            },
+            {
+              "name": "--router-bind-all-interfaces",
+              "description": "Router-bind-all-interfaces=true"
+            },
+            {
+              "name": "--simple-formatting",
+              "description": "If true, use simple formatting and no color for tables"
+            },
+            {
+              "name": "--table-style",
+              "description": "Table style for list and describe, see ~/.ddev/global_config.yaml for values",
+              "takesValue": true
+            },
+            {
+              "name": "--use-docker-compose-from-path",
+              "description": "If true, use docker-compose from path instead of private ~/.ddev/bin/docker-compose"
+            },
+            {
+              "name": "--use-hardened-images",
+              "description": "If true, use more secure 'hardened' images for an actual internet deployment"
+            },
+            {
+              "name": "--use-letsencrypt",
+              "description": "Enables experimental Let's Encrypt integration, 'ddev global --use-letsencrypt' or `ddev global --use-letsencrypt=false'"
+            },
+            {
+              "name": "--web-environment",
+              "description": "Set the environment variables in the web container: --web-environment=\"TYPO3_CONTEXT=Development,SOMEENV=someval\"",
+              "takesValue": true
+            },
+            {
+              "name": "--web-environment-add",
+              "description": "Append environment variables to the web container: --web-environment=\"TYPO3_CONTEXT=Development,SOMEENV=someval\"",
+              "takesValue": true
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--additional-fqdns",
+          "description": "A comma-delimited list of FQDNs for the project",
+          "takesValue": true
+        },
+        {
+          "name": "--additional-hostnames",
+          "description": "A comma-delimited list of hostnames for the project",
+          "takesValue": true
+        },
+        {
+          "name": "--apptype",
+          "description": "Provide the project type (one of backdrop, drupal10, drupal6, drupal7, drupal8, drupal9, laravel, magento, magento2, php, shopware6, typo3, wordpress). This is autodetected and this flag is necessa...",
+          "takesValue": true
+        },
+        {
+          "name": "--auto",
+          "description": "Automatically run config without prompting"
+        },
+        {
+          "name": "--bind-all-interfaces",
+          "description": "Bind host ports on all interfaces, not just on localhost network interface"
+        },
+        {
+          "name": "--composer-root",
+          "description": "Overrides the default composer root directory for the web service",
+          "takesValue": true
+        },
+        {
+          "name": "--composer-root-default",
+          "description": "Unsets a web service composer root directory override"
+        },
+        {
+          "name": "--composer-version",
+          "description": "Specify override for composer version in web container. This may be \"\", \"1\", \"2\", \"2.2\", \"stable\", \"preview\", \"snapshot\" or a specific version",
+          "takesValue": true
+        },
+        {
+          "name": "--create-docroot",
+          "description": "Prompts ddev to create the docroot if it doesn't exist"
+        },
+        {
+          "name": "--database",
+          "description": "Specify the database type:version to use. Defaults to mariadb:10.4",
+          "takesValue": true
+        },
+        {
+          "name": "--db-image",
+          "description": "Sets the db container image",
+          "takesValue": true
+        },
+        {
+          "name": "--db-image-default",
+          "description": "Sets the default db container image for this ddev version"
+        },
+        {
+          "name": "--db-working-dir",
+          "description": "Overrides the default working directory for the db service",
+          "takesValue": true
+        },
+        {
+          "name": "--db-working-dir-default",
+          "description": "Unsets a db service working directory override"
+        },
+        {
+          "name": "--dba-image",
+          "description": "Sets the dba container image",
+          "takesValue": true
+        },
+        {
+          "name": "--dba-image-default",
+          "description": "Sets the default dba container image for this ddev version"
+        },
+        {
+          "name": "--dba-working-dir",
+          "description": "Overrides the default working directory for the dba service",
+          "takesValue": true
+        },
+        {
+          "name": "--dba-working-dir-default",
+          "description": "Unsets a dba service working directory override"
+        },
+        {
+          "name": "--dbimage-extra-packages",
+          "description": "A comma-delimited list of Debian packages that should be added to db container when the project is started",
+          "takesValue": true
+        },
+        {
+          "name": "--default-container-timeout",
+          "description": "Default time in seconds that ddev waits for all containers to become ready on start",
+          "takesValue": true
+        },
+        {
+          "name": "--disable-settings-management",
+          "description": "Prevent ddev from creating or updating CMS settings files"
+        },
+        {
+          "name": "--docroot",
+          "description": "Provide the relative docroot of the project, like 'docroot' or 'htdocs' or 'web', defaults to empty, the current directory",
+          "takesValue": true
+        },
+        {
+          "name": "--fail-on-hook-fail",
+          "description": "Decide whether 'ddev start' should be interrupted by a failing hook"
+        },
+        {
+          "name": "--host-db-port",
+          "description": "The db container's localhost-bound port",
+          "takesValue": true
+        },
+        {
+          "name": "--host-dba-port",
+          "description": "The dba (PHPMyAdmin) container's localhost-bound port, if exposed via bind-all-interfaces",
+          "takesValue": true
+        },
+        {
+          "name": "--host-https-port",
+          "description": "The web container's localhost-bound https port",
+          "takesValue": true
+        },
+        {
+          "name": "--host-webserver-port",
+          "description": "The web container's localhost-bound port",
+          "takesValue": true
+        },
+        {
+          "name": "--http-port",
+          "description": "The router HTTP port for this project",
+          "takesValue": true
+        },
+        {
+          "name": "--https-port",
+          "description": "The router HTTPS port for this project",
+          "takesValue": true
+        },
+        {
+          "name": "--image-defaults",
+          "description": "Sets the default web, db, and dba container images"
+        },
+        {
+          "name": "--mailhog-https-port",
+          "description": "Router port to be used for mailhog access (https)",
+          "takesValue": true
+        },
+        {
+          "name": "--mailhog-port",
+          "description": "Router port to be used for mailhog access",
+          "takesValue": true
+        },
+        {
+          "name": "--mutagen-enabled",
+          "description": "Enable mutagen asynchronous update of project in web container"
+        },
+        {
+          "name": "--nfs-mount-enabled",
+          "description": "Enable NFS mounting of project in container"
+        },
+        {
+          "name": "--ngrok-args",
+          "description": "Provide extra args to ngrok in ddev share",
+          "takesValue": true
+        },
+        {
+          "name": "--no-project-mount",
+          "description": "Whether or not to skip mounting project code into the web container"
+        },
+        {
+          "name": "--nodejs-version",
+          "description": "Specify the nodejs version to use if you don't want the default NodeJS 16",
+          "takesValue": true
+        },
+        {
+          "name": "--omit-containers",
+          "description": "A comma-delimited list of container types that should not be started when the project is started",
+          "takesValue": true
+        },
+        {
+          "name": "--php-version",
+          "description": "The version of PHP that will be enabled in the web container",
+          "takesValue": true
+        },
+        {
+          "name": "--phpmyadmin-https-port",
+          "description": "Router port to be used for PHPMyAdmin (dba) container access (https)",
+          "takesValue": true
+        },
+        {
+          "name": "--phpmyadmin-port",
+          "description": "Router port to be used for PHPMyAdmin (dba) container access",
+          "takesValue": true
+        },
+        {
+          "name": "--project-name",
+          "description": "Provide the project name of project to configure (normally the same as the last part of directory name)",
+          "takesValue": true
+        },
+        {
+          "name": "--project-tld",
+          "description": "Set the top-level domain to be used for projects, defaults to ddev.site",
+          "takesValue": true
+        },
+        {
+          "name": "--project-type",
+          "description": "Provide the project type (one of backdrop, drupal10, drupal6, drupal7, drupal8, drupal9, laravel, magento, magento2, php, shopware6, typo3, wordpress). This is autodetected and this flag is necessa...",
+          "takesValue": true
+        },
+        {
+          "name": "--projectname",
+          "description": "Provide the project name of project to configure (normally the same as the last part of directory name)",
+          "takesValue": true
+        },
+        {
+          "name": "--projecttype",
+          "description": "Provide the project type (one of backdrop, drupal10, drupal6, drupal7, drupal8, drupal9, laravel, magento, magento2, php, shopware6, typo3, wordpress). This is autodetected and this flag is necessa...",
+          "takesValue": true
+        },
+        {
+          "name": "--show-config-location",
+          "description": "Output the location of the config.yaml file if it exists, or error that it doesn't exist"
+        },
+        {
+          "name": "--sitename",
+          "description": "Provide the project name of project to configure (normally the same as the last part of directory name) This is the same as project-name and is included only for backwards compatibility",
+          "takesValue": true
+        },
+        {
+          "name": "--timezone",
+          "description": "Specify timezone for containers and php, like Europe/London or America/Denver or GMT or UTC",
+          "takesValue": true
+        },
+        {
+          "name": "--upload-dir",
+          "description": "Sets the project's upload directory, the destination directory of the import-files command",
+          "takesValue": true
+        },
+        {
+          "name": "--use-dns-when-possible",
+          "description": "Use DNS for hostname resolution instead of /etc/hosts when possible"
+        },
+        {
+          "name": "--web-environment",
+          "description": "Set the environment variables in the web container: --web-environment=\"TYPO3_CONTEXT=Development,SOMEENV=someval\"",
+          "takesValue": true
+        },
+        {
+          "name": "--web-environment-add",
+          "description": "Append environment variables to the web container: --web-environment=\"TYPO3_CONTEXT=Development,SOMEENV=someval\"",
+          "takesValue": true
+        },
+        {
+          "name": "--web-image",
+          "description": "Sets the web container image",
+          "takesValue": true
+        },
+        {
+          "name": "--web-image-default",
+          "description": "Sets the default web container image for this ddev version"
+        },
+        {
+          "name": "--web-working-dir",
+          "description": "Overrides the default working directory for the web service",
+          "takesValue": true
+        },
+        {
+          "name": "--web-working-dir-default",
+          "description": "Unsets a web service working directory override"
+        },
+        {
+          "name": "--webimage-extra-packages",
+          "description": "A comma-delimited list of Debian packages that should be added to web container when the project is started",
+          "takesValue": true
+        },
+        {
+          "name": "--webserver-type",
+          "description": "Sets the project's desired webserver type: nginx-fpm or apache-fpm",
+          "takesValue": true
+        },
+        {
+          "name": "--working-dir-defaults",
+          "description": "Unsets all service working directory overrides"
+        },
+        {
+          "name": "--xdebug-enabled",
+          "description": "Whether or not XDebug is enabled in the web container"
+        }
+      ]
+    },
+    {
+      "name": "d",
+      "description": "A collection of debugging commands",
+      "subcommands": [
+        {
+          "name": "capabilities",
+          "description": "Show capabilities of this version of ddev"
+        },
+        {
+          "name": "check-db-match",
+          "description": "Verify that the database in the ddev-db server matches the configured type/version"
+        },
+        {
+          "name": "compose-config",
+          "description": "Prints the docker-compose configuration of the current project"
+        },
+        {
+          "name": "configyaml",
+          "description": "Prints the project config.*.yaml usage"
+        },
+        {
+          "name": "dockercheck",
+          "description": "Diagnose DDEV docker/colima setup"
+        },
+        {
+          "name": "download-images",
+          "description": "Download all images required by ddev"
+        },
+        {
+          "name": "fix-commands",
+          "description": "Fix up custom/shell commands without running ddev start"
+        },
+        {
+          "name": "get-volume-db-version",
+          "description": "Get the database type/version found in the ddev-dbserver's database volume, which may not be the same as the configured database type/version"
+        },
+        {
+          "name": "migrate-database",
+          "description": "Migrate a mysql or mariadb database to a different dbtype:dbversion; works only with mysql and mariadb, not with postgres"
+        },
+        {
+          "name": "mutagen",
+          "description": "Allows access to any mutagen command"
+        },
+        {
+          "name": "nfsmount",
+          "description": "Checks to see if nfs mounting works for current project"
+        },
+        {
+          "name": "refresh",
+          "description": "Refreshes docker cache for project"
+        },
+        {
+          "name": "router-nginx-config",
+          "description": "Prints the nginx config of the router"
+        },
+        {
+          "name": "test",
+          "description": "Run diagnostics on ddev using the embedded test_ddev.sh script"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "description": "Remove all project information (including database) for an existing project",
+      "subcommands": [
+        {
+          "name": "images",
+          "description": "Deletes drud/ddev-* docker images not in use by current ddev version",
+          "flags": [
+            {
+              "name": "--all",
+              "description": "If set, deletes all Docker images created by ddev",
+              "shorthand": "-a"
+            },
+            {
+              "name": "--yes",
+              "description": "Yes - skip confirmation prompt",
+              "shorthand": "-y"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Delete all projects",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--clean-containers",
+          "description": "Clean up all ddev docker containers which are not required by this version of ddev"
+        },
+        {
+          "name": "--omit-snapshot",
+          "description": "Omit/skip database snapshot",
+          "shorthand": "-O"
+        },
+        {
+          "name": "--yes",
+          "description": "Yes - skip confirmation prompt",
+          "shorthand": "-y"
+        }
+      ]
+    },
+    {
+      "name": "desc",
+      "description": "Get a detailed description of a running ddev project"
+    },
+    {
+      "name": ".",
+      "description": "Execute a shell command in the container for a service. Uses the web service by default",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Defines the execution directory within the container",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--raw",
+          "description": "Use raw exec (do not interpret with bash inside container)"
+        },
+        {
+          "name": "--service",
+          "description": "Defines the service to connect to. [e.g. web, db]",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "export-db",
+      "description": "Dump a database to a file or to stdout",
+      "flags": [
+        {
+          "name": "--bzip2",
+          "description": "Use bzip2 compression"
+        },
+        {
+          "name": "--file",
+          "description": "Provide the path to output the dump",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--gzip",
+          "description": "Use gzip compression",
+          "shorthand": "-z"
+        },
+        {
+          "name": "--target-db",
+          "description": "If provided, target-db is alternate database to export",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--xz",
+          "description": "Use xz compression"
+        }
+      ]
+    },
+    {
+      "name": "get",
+      "description": "Get/Download a 3rd party add-on (service, provider, etc.)",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "List unofficial add-ons for 'ddev get' in addition to the official ones"
+        },
+        {
+          "name": "--list",
+          "description": "List available add-ons for 'ddev get'"
+        }
+      ]
+    },
+    {
+      "name": "hostname",
+      "description": "Manage your hostfile entries",
+      "flags": [
+        {
+          "name": "--fire-bazooka",
+          "description": "Alias of --remove-inactive"
+        },
+        {
+          "name": "--remove",
+          "description": "Remove the provided host name - ip correlation",
+          "shorthand": "-r"
+        },
+        {
+          "name": "--remove-inactive",
+          "description": "Remove host names of inactive projects",
+          "shorthand": "-R"
+        }
+      ]
+    },
+    {
+      "name": "import-db",
+      "description": "Import a sql file into the project",
+      "flags": [
+        {
+          "name": "--extract-path",
+          "description": "If provided asset is an archive, provide the path to extract within the archive",
+          "takesValue": true
+        },
+        {
+          "name": "--no-drop",
+          "description": "Set if you do NOT want to drop the db before importing"
+        },
+        {
+          "name": "--progress",
+          "description": "Display a progress bar during import",
+          "shorthand": "-p"
+        },
+        {
+          "name": "--src",
+          "description": "Provide the path to a sql dump in .sql or tar/tar.gz/tgz/zip format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--target-db",
+          "description": "If provided, target-db is alternate database to import into",
+          "shorthand": "-d",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "import-files",
+      "description": "Pull the uploaded files directory of an existing project to the default public upload directory of your project",
+      "flags": [
+        {
+          "name": "--extract-path",
+          "description": "If provided asset is an archive, optionally provide the path to extract within the archive",
+          "takesValue": true
+        },
+        {
+          "name": "--src",
+          "description": "Provide the path to the source directory or tar/tar.gz/tgz/zip archive of files to import",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "l",
+      "description": "List projects",
+      "flags": [
+        {
+          "name": "--active-only",
+          "description": "If set, only currently active projects will be displayed",
+          "shorthand": "-A"
+        },
+        {
+          "name": "--continuous",
+          "description": "If set, project information will be emitted until the command is stopped"
+        },
+        {
+          "name": "--continuous-sleep-interval",
+          "description": "Time in seconds between ddev list --continuous output lists",
+          "shorthand": "-I",
+          "takesValue": true
+        },
+        {
+          "name": "--wrap-table",
+          "description": "Display table with wrapped text if required",
+          "shorthand": "-W"
+        }
+      ]
+    },
+    {
+      "name": "logs",
+      "description": "Get the logs from your running services",
+      "flags": [
+        {
+          "name": "--follow",
+          "description": "Follow the logs in real time",
+          "shorthand": "-f"
+        },
+        {
+          "name": "--service",
+          "description": "Defines the service to retrieve logs from. [e.g. web, db]",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--tail",
+          "description": "How many lines to show",
+          "takesValue": true
+        },
+        {
+          "name": "--time",
+          "description": "Add timestamps to logs",
+          "shorthand": "-t"
+        }
+      ]
+    },
+    {
+      "name": "mutagen",
+      "description": "Commands for mutagen status and sync, etc",
+      "subcommands": [
+        {
+          "name": "monitor",
+          "description": "Monitor mutagen status"
+        },
+        {
+          "name": "reset",
+          "description": "Reset mutagen for project"
+        },
+        {
+          "name": "st",
+          "description": "Shows mutagen sync status",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Extended/verbose output for mutagen status",
+              "shorthand": "-l"
+            }
+          ]
+        },
+        {
+          "name": "sync",
+          "description": "Explicit sync for mutagen",
+          "flags": [
+            {
+              "name": "--verbose",
+              "description": "Extended/verbose output for mutagen status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sc",
+      "description": "Uses 'docker stop' to pause/stop the containers belonging to a project",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Pause all running projects",
+          "shorthand": "-a"
+        }
+      ]
+    },
+    {
+      "name": "powerdown",
+      "description": "Completely stop all projects and containers"
+    },
+    {
+      "name": "pull",
+      "description": "Pull files and database using a configured provider plugin"
+    },
+    {
+      "name": "push",
+      "description": "Push files and database using a configured provider plugin"
+    },
+    {
+      "name": "restart",
+      "description": "Restart a project or several projects",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Restart all projects",
+          "shorthand": "-a"
+        }
+      ]
+    },
+    {
+      "name": "service",
+      "description": "Add or remove, enable or disable extra services",
+      "subcommands": [
+        {
+          "name": "disable",
+          "description": "Disable a 3rd party service"
+        },
+        {
+          "name": "enable",
+          "description": "Enable a 3rd party service"
+        }
+      ]
+    },
+    {
+      "name": "share",
+      "description": "Share project on the internet via ngrok",
+      "flags": [
+        {
+          "name": "--subdomain",
+          "description": "Ngrok --subdomain argument, as in \"ngrok --subdomain my-subdomain:, requires paid ngrok.com account\"",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "snapshot",
+      "description": "Create a database snapshot for one or more projects",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Snapshot all projects. Will start the project if it is stopped or paused",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--cleanup",
+          "description": "Cleanup snapshots",
+          "shorthand": "-C"
+        },
+        {
+          "name": "--list",
+          "description": "List snapshots",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--name",
+          "description": "Provide a name for the snapshot",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--yes",
+          "description": "Yes - skip confirmation prompt",
+          "shorthand": "-y"
+        }
+      ]
+    },
+    {
+      "name": "ssh",
+      "description": "Starts a shell session in the container for a service. Uses web service by default",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Defines the destination directory within the container",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--service",
+          "description": "Defines the service to connect to. [e.g. web, db]",
+          "shorthand": "-s",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "description": "Start a ddev project",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Start all projects",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--select",
+          "description": "Interactively select a project to start",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--skip-confirmation",
+          "description": "Skip any confirmation steps",
+          "shorthand": "-y"
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "Stop and remove the containers of a project. Does not lose or harm anything unless you add --remove-data",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Stop and remove all running or container-stopped projects and remove from global projects list",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--omit-snapshot",
+          "description": "Omit/skip database snapshot",
+          "shorthand": "-O"
+        },
+        {
+          "name": "--remove-data",
+          "description": "Remove stored project data (MySQL, logs, etc.)",
+          "shorthand": "-R"
+        },
+        {
+          "name": "--select",
+          "description": "Interactively select a project to stop",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--snapshot",
+          "description": "Create database snapshot",
+          "shorthand": "-S"
+        },
+        {
+          "name": "--stop-ssh-agent",
+          "description": "Stop the ddev-ssh-agent container"
+        },
+        {
+          "name": "--unlist",
+          "description": "Remove the project from global project list, it won't show in ddev list until started again",
+          "shorthand": "-U"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Print ddev version and component versions"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "auth",
+          "description": "A collection of authentication commands",
+          "subcommands": [
+            {
+              "name": "ssh",
+              "description": "Add ssh key authentication to the ddev-ssh-auth container"
+            }
+          ]
+        },
+        {
+          "name": "clean",
+          "description": "Removes items ddev has created"
+        },
+        {
+          "name": "composer",
+          "description": "Executes a composer command within the web container",
+          "subcommands": [
+            {
+              "name": "create",
+              "description": "Executes 'composer create-project' within the web container with the arguments and flags provided"
+            },
+            {
+              "name": "create-project",
+              "description": "create-project"
+            }
+          ]
+        },
+        {
+          "name": "config",
+          "description": "Create or modify a ddev project configuration in the current directory",
+          "subcommands": [
+            {
+              "name": "global",
+              "description": "Change global configuration"
+            }
+          ]
+        },
+        {
+          "name": "d",
+          "description": "A collection of debugging commands",
+          "subcommands": [
+            {
+              "name": "capabilities",
+              "description": "Show capabilities of this version of ddev"
+            },
+            {
+              "name": "check-db-match",
+              "description": "Verify that the database in the ddev-db server matches the configured type/version"
+            },
+            {
+              "name": "compose-config",
+              "description": "Prints the docker-compose configuration of the current project"
+            },
+            {
+              "name": "configyaml",
+              "description": "Prints the project config.*.yaml usage"
+            },
+            {
+              "name": "dockercheck",
+              "description": "Diagnose DDEV docker/colima setup"
+            },
+            {
+              "name": "download-images",
+              "description": "Download all images required by ddev"
+            },
+            {
+              "name": "fix-commands",
+              "description": "Fix up custom/shell commands without running ddev start"
+            },
+            {
+              "name": "get-volume-db-version",
+              "description": "Get the database type/version found in the ddev-dbserver's database volume, which may not be the same as the configured database type/version"
+            },
+            {
+              "name": "migrate-database",
+              "description": "Migrate a mysql or mariadb database to a different dbtype:dbversion; works only with mysql and mariadb, not with postgres"
+            },
+            {
+              "name": "mutagen",
+              "description": "Allows access to any mutagen command"
+            },
+            {
+              "name": "nfsmount",
+              "description": "Checks to see if nfs mounting works for current project"
+            },
+            {
+              "name": "refresh",
+              "description": "Refreshes docker cache for project"
+            },
+            {
+              "name": "router-nginx-config",
+              "description": "Prints the nginx config of the router"
+            },
+            {
+              "name": "test",
+              "description": "Run diagnostics on ddev using the embedded test_ddev.sh script"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "description": "Remove all project information (including database) for an existing project",
+          "subcommands": [
+            {
+              "name": "images",
+              "description": "Deletes drud/ddev-* docker images not in use by current ddev version"
+            }
+          ]
+        },
+        {
+          "name": "desc",
+          "description": "Get a detailed description of a running ddev project"
+        },
+        {
+          "name": ".",
+          "description": "Execute a shell command in the container for a service. Uses the web service by default"
+        },
+        {
+          "name": "export-db",
+          "description": "Dump a database to a file or to stdout"
+        },
+        {
+          "name": "get",
+          "description": "Get/Download a 3rd party add-on (service, provider, etc.)"
+        },
+        {
+          "name": "hostname",
+          "description": "Manage your hostfile entries"
+        },
+        {
+          "name": "import-db",
+          "description": "Import a sql file into the project"
+        },
+        {
+          "name": "import-files",
+          "description": "Pull the uploaded files directory of an existing project to the default public upload directory of your project"
+        },
+        {
+          "name": "l",
+          "description": "List projects"
+        },
+        {
+          "name": "logs",
+          "description": "Get the logs from your running services"
+        },
+        {
+          "name": "mutagen",
+          "description": "Commands for mutagen status and sync, etc",
+          "subcommands": [
+            {
+              "name": "monitor",
+              "description": "Monitor mutagen status"
+            },
+            {
+              "name": "reset",
+              "description": "Reset mutagen for project"
+            },
+            {
+              "name": "st",
+              "description": "Shows mutagen sync status"
+            },
+            {
+              "name": "sync",
+              "description": "Explicit sync for mutagen"
+            }
+          ]
+        },
+        {
+          "name": "sc",
+          "description": "Uses 'docker stop' to pause/stop the containers belonging to a project"
+        },
+        {
+          "name": "powerdown",
+          "description": "Completely stop all projects and containers"
+        },
+        {
+          "name": "pull",
+          "description": "Pull files and database using a configured provider plugin"
+        },
+        {
+          "name": "push",
+          "description": "Push files and database using a configured provider plugin"
+        },
+        {
+          "name": "restart",
+          "description": "Restart a project or several projects"
+        },
+        {
+          "name": "service",
+          "description": "Add or remove, enable or disable extra services",
+          "subcommands": [
+            {
+              "name": "disable",
+              "description": "Disable a 3rd party service"
+            },
+            {
+              "name": "enable",
+              "description": "Enable a 3rd party service"
+            }
+          ]
+        },
+        {
+          "name": "share",
+          "description": "Share project on the internet via ngrok"
+        },
+        {
+          "name": "snapshot",
+          "description": "Create a database snapshot for one or more projects"
+        },
+        {
+          "name": "ssh",
+          "description": "Starts a shell session in the container for a service. Uses web service by default"
+        },
+        {
+          "name": "add",
+          "description": "Start a ddev project"
+        },
+        {
+          "name": "remove",
+          "description": "Stop and remove the containers of a project. Does not lose or harm anything unless you add --remove-data"
+        },
+        {
+          "name": "version",
+          "description": "Print ddev version and component versions"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--json-output",
+      "description": "If true, user-oriented output will be in JSON format",
+      "shorthand": "-j"
+    },
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "zipcloak",
+  "description": "Encrypt entries in a zipfile",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show a short help for zipcloak",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--decrypt",
+      "description": "Decrypt encrypted entries (copy if given wrong password)",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--license",
+      "description": "Show software license",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--version",
+      "description": "Show version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--quiet",
+      "description": "Quiet operation. Suppresses some informational messages",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--output-file",
+      "description": "Write output to new archive zipfile, leaving original archive as is",
+      "shorthand": "-O",
+      "takesValue": true
+    },
+    {
+      "name": "--temp-path",
+      "description": "Use the directory given by path for the temporary zip file",
+      "shorthand": "-b",
+      "takesValue": true
+    }
+  ]
+}

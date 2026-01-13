@@ -1,0 +1,235 @@
+{
+  "name": "autocannon",
+  "description": "Fast HTTP/1.1 benchmarking tool written in Node.js",
+  "flags": [
+    {
+      "name": "--connections",
+      "description": "The number of concurrent connections to use",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--pipelining",
+      "description": "The number of pipelined requests to use",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--duration",
+      "description": "The number of seconds to run the autocannon",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--amount",
+      "description": "The number of requests to make before exiting the benchmark",
+      "shorthand": "-a",
+      "takesValue": true
+    },
+    {
+      "name": "-L",
+      "description": "The number of milliseconds to elapse between taking samples. This controls the sample interval, & therefore the total number of samples, which affects statistical analyses",
+      "takesValue": true
+    },
+    {
+      "name": "--socketPath",
+      "description": "A path to a Unix Domain Socket or a Windows Named Pipe. A URL is still required to send the correct Host header and path",
+      "shorthand": "-S",
+      "takesValue": true
+    },
+    {
+      "name": "--workers",
+      "description": "Number of worker threads to use to fire requests",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--warmup",
+      "description": "Use a warm up interval before starting sampling. This enables startup processes to finish and traffic to normalize before sampling begins",
+      "shorthand": "-W",
+      "takesValue": true
+    },
+    {
+      "name": "--on-port",
+      "description": "Start the command listed after -- on the command line. When it starts listening on a port, start sending requests to that port. A URL is still required to send requests to the correct path. The hos...",
+      "takesValue": true
+    },
+    {
+      "name": "--method",
+      "description": "The HTTP method to use",
+      "shorthand": "-m",
+      "takesValue": true,
+      "values": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "PATCH",
+        "HEAD",
+        "OPTIONS",
+        "TRACE"
+      ]
+    },
+    {
+      "name": "--timeout",
+      "description": "The number of seconds before timing out and resetting a connection",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--title",
+      "description": "The title to place in the results for identification",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--body",
+      "description": "The body of the request",
+      "shorthand": "-b",
+      "takesValue": true
+    },
+    {
+      "name": "--form",
+      "description": "--form",
+      "shorthand": "-F",
+      "takesValue": true
+    },
+    {
+      "name": "--input",
+      "description": "The body of the request",
+      "shorthand": "-i",
+      "takesValue": true
+    },
+    {
+      "name": "--headers",
+      "description": "The request headers",
+      "shorthand": "-H",
+      "takesValue": true
+    },
+    {
+      "name": "--har",
+      "description": "When provided, Autocannon will use requests from the HAR file",
+      "takesValue": true
+    },
+    {
+      "name": "--bailout",
+      "description": "The number of failures before initiating a bailout",
+      "shorthand": "-B",
+      "takesValue": true
+    },
+    {
+      "name": "--maxConnectionRequests",
+      "description": "The max number of requests to make per connection to the server",
+      "shorthand": "-M",
+      "takesValue": true
+    },
+    {
+      "name": "--maxOverallRequests",
+      "description": "The max number of requests to make overall to the server",
+      "shorthand": "-O",
+      "takesValue": true
+    },
+    {
+      "name": "--connectionRate",
+      "description": "The max number of requests to make per second from an individual connection",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--overallRate",
+      "description": "The max number of requests to make per second from all connections",
+      "shorthand": "-R",
+      "takesValue": true
+    },
+    {
+      "name": "--ignoreCoordinatedOmission",
+      "description": "Ignore the coordinated omission issue when requests should be sent at a fixed rate using 'connectionRate' or 'overallRate'",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--reconnectRate",
+      "description": "The number of requests to make before resetting a connections connection to the server",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--no-progress",
+      "description": "Don't render the progress bar. default: false",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--latency",
+      "description": "Print all the latency data. default: false",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--idReplacement",
+      "description": "Enable replacement of [<id>] with a randomly generated ID within the request body. default: false",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--jsonPath",
+      "description": "Print the output as newline delimited JSON. This will cause the progress bar and results not to be rendered",
+      "shorthand": "-j"
+    },
+    {
+      "name": "--forever",
+      "description": "Run the benchmark forever. Efficiently restarts the benchmark on completion",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--servername",
+      "description": "Server name for the SNI (Server Name Indication) TLS extension. Defaults to the hostname of the URL when it is not an IP address",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--excludeErrorStats",
+      "description": "Exclude error statistics (non-2xx HTTP responses) from the final latency and bytes per second averages. default: false",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--expectBody",
+      "description": "Ensure the body matches this value. If enabled, mismatches count towards bailout. Enabling this option will slow down the load testing",
+      "shorthand": "-E",
+      "takesValue": true
+    },
+    {
+      "name": "--renderStatusCodes",
+      "description": "Print status codes and their respective statistics"
+    },
+    {
+      "name": "--cert",
+      "description": "Path to cert chain in pem format",
+      "takesValue": true
+    },
+    {
+      "name": "--key",
+      "description": "Path to private key for specified cert in pem format",
+      "takesValue": true
+    },
+    {
+      "name": "--ca",
+      "description": "Path to trusted ca certificates for the test. This argument accepts both a single file as well as a list of files",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Print connection errors to stderr"
+    },
+    {
+      "name": "--version",
+      "description": "Print the version number",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--verbose",
+      "description": "Print the table with results (default: true)",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Print help",
+      "shorthand": "-h"
+    }
+  ]
+}

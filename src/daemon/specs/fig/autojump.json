@@ -1,0 +1,47 @@
+{
+  "name": "autojump",
+  "description": "A faster way to navigate your filesystem",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show the help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--add",
+      "description": "Add path",
+      "shorthand": "-a",
+      "takesValue": true
+    },
+    {
+      "name": "--increase",
+      "description": "Increase current directory weight",
+      "shorthand": "-i",
+      "takesValue": true
+    },
+    {
+      "name": "--decrease",
+      "description": "Decrease current directory weight",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--complete",
+      "description": "Used for tab completion"
+    },
+    {
+      "name": "--purge",
+      "description": "Remove non-existent paths from database"
+    },
+    {
+      "name": "--stat",
+      "description": "Show database entries and their key weights",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--version",
+      "description": "Show version information",
+      "shorthand": "-v"
+    }
+  ]
+}

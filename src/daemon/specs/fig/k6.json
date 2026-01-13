@@ -1,0 +1,390 @@
+{
+  "name": "k6",
+  "description": "Grafana k6 is an open-source load testing tool that makes performance testing easy",
+  "subcommands": [
+    {
+      "name": "archive",
+      "description": "Create an archive"
+    },
+    {
+      "name": "cloud",
+      "description": "Run a test on the cloud"
+    },
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash"
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish"
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell"
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh"
+        }
+      ]
+    },
+    {
+      "name": "convert",
+      "description": "Convert a HAR file to a k6 script"
+    },
+    {
+      "name": "help",
+      "description": "Help about any command"
+    },
+    {
+      "name": "inspect",
+      "description": "Inspect a script or archive"
+    },
+    {
+      "name": "login",
+      "description": "Inspect a script or archive",
+      "subcommands": [
+        {
+          "name": "cloud",
+          "description": "Authenticate with Load Impact"
+        },
+        {
+          "name": "influxdb",
+          "description": "Authenticate with InfluxDB"
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "description": "Pause a running test"
+    },
+    {
+      "name": "resume",
+      "description": "Resume a running test"
+    },
+    {
+      "name": "run",
+      "description": "Start a load test",
+      "flags": [
+        {
+          "name": "--address",
+          "description": "Address of the API server",
+          "takesValue": true
+        },
+        {
+          "name": "--batch",
+          "description": "Max parallel batch reqs (default 20)",
+          "takesValue": true
+        },
+        {
+          "name": "--batch-per-host",
+          "description": "Max parallel batch reqs per host (default 6)",
+          "takesValue": true
+        },
+        {
+          "name": "--vus",
+          "description": "Number of virtual users (default 1)",
+          "shorthand": "-u",
+          "takesValue": true
+        },
+        {
+          "name": "--duration",
+          "description": "Test duration limit",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--iterations",
+          "description": "Script total iteration limit (among all VUs)",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--stage",
+          "description": "Add a stage, as `[duration]:[target]`",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--execution-segment",
+          "description": "Add a stage, as `[duration]:[target]`",
+          "takesValue": true
+        },
+        {
+          "name": "--execution-segment-sequence",
+          "description": "The execution segment sequence",
+          "takesValue": true
+        },
+        {
+          "name": "--paused",
+          "description": "Start the test in a paused state",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--no-setup",
+          "description": "Don't run ",
+          "takesValue": true
+        },
+        {
+          "name": "--no-teardown",
+          "description": "Don't run ",
+          "takesValue": true
+        },
+        {
+          "name": "--max-redirects",
+          "description": "Follow at most n redirects (default 10)",
+          "takesValue": true
+        },
+        {
+          "name": "--rps",
+          "description": "Limit requests per second",
+          "takesValue": true
+        },
+        {
+          "name": "--user-agent",
+          "description": "User agent for http requests (default \"k6/0.39.0 (https://k6.io/)\")",
+          "takesValue": true
+        },
+        {
+          "name": "--http-debug",
+          "description": "Log all HTTP requests and responses. Excludes body by default. To include body use '--http-debug=full'",
+          "takesValue": true
+        },
+        {
+          "name": "--insecure-skip-tls-verify",
+          "description": "Skip verification of TLS certificates",
+          "takesValue": true
+        },
+        {
+          "name": "--no-connection-reuse",
+          "description": "Disable keep-alive connections",
+          "takesValue": true
+        },
+        {
+          "name": "--no-vu-connection-reuse",
+          "description": "Don't reuse connections between iterations",
+          "takesValue": true
+        },
+        {
+          "name": "--min-iteration-duration",
+          "description": "Minimum amount of time k6 will take executing a single iteration",
+          "takesValue": true
+        },
+        {
+          "name": "--throw",
+          "description": "Throw warnings (like failed http requests) as errors",
+          "takesValue": true
+        },
+        {
+          "name": "--blacklist-ip",
+          "description": "Blacklist an ip range from being called",
+          "takesValue": true
+        },
+        {
+          "name": "--block-hostnames",
+          "description": "Block a case-insensitive hostname pattern, with optional leading wildcard, from being called",
+          "takesValue": true
+        },
+        {
+          "name": "--summary-trend-stats",
+          "description": "Define stats for trend metrics (response times), one or more as 'avg,...' (default 'avg,min,med,max,')",
+          "takesValue": true
+        },
+        {
+          "name": "--summary-time-unit",
+          "description": "Define the time unit used to display the trend stats. Possible units are: 's', 'ms' and 'us'",
+          "takesValue": true
+        },
+        {
+          "name": "--system-tags",
+          "description": "Only include these system tags in metrics (default \"proto,subproto,status,method,url,name,group,check,error,error_code,tls_version,scenario,service,expected_response\")",
+          "takesValue": true
+        },
+        {
+          "name": "--tag",
+          "description": "Add a tag to be applied to all samples, as `[name]=[value]`",
+          "takesValue": true
+        },
+        {
+          "name": "--console-output",
+          "description": "Redirects the console logging to the provided output file",
+          "takesValue": true
+        },
+        {
+          "name": "--discard-response-bodies",
+          "description": "Read but don't process or save HTTP response bodies",
+          "takesValue": true
+        },
+        {
+          "name": "--local-ips",
+          "description": "Client IP Ranges and/or CIDRs from which each VU will be making requests, e.g. '192.168.220.1,192.168.0.10-192.168.0.25', 'fd:1::0/120', etc",
+          "takesValue": true
+        },
+        {
+          "name": "--dns",
+          "description": "DNS resolver configuration",
+          "takesValue": true
+        },
+        {
+          "name": "--include-system-env-vars",
+          "description": "Pass the real system environment variables to the runtime (default true)",
+          "takesValue": true
+        },
+        {
+          "name": "--compatibility-mode",
+          "description": "JavaScript compiler compatibility mode, \"extended\" or \"base\"",
+          "takesValue": true
+        },
+        {
+          "name": "--type",
+          "description": "Override test type, \"js\" or \"archive\"",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--env",
+          "description": "Add/override environment variable with VAR=value",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--no-thresholds",
+          "description": "Don't run thresholds",
+          "takesValue": true
+        },
+        {
+          "name": "--no-summary",
+          "description": "Don't show the summary at the end of the test",
+          "takesValue": true
+        },
+        {
+          "name": "--summary-export",
+          "description": "Output the end-of-test summary report to JSON file",
+          "takesValue": true
+        },
+        {
+          "name": "--out",
+          "description": "Uri for an external metrics database",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--linger",
+          "description": "Keep the API server alive past test end",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--no-usage-report",
+          "description": "Don't send anonymous stats to the developers",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "scale",
+      "description": "Scale a running test",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for scale",
+          "shorthand": "-h"
+        },
+        {
+          "name": "--max",
+          "description": "Max available virtual users",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--vus",
+          "description": "Number of virtual users (default 1)",
+          "shorthand": "-u",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "stats",
+      "description": "Show test metrics",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for stats",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "Show test status",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for status",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Show the application version and exit",
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for version",
+          "shorthand": "-h"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--verbose",
+      "description": "Enable verbose logging",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--quiet",
+      "description": "Disable progress updates",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--help",
+      "description": "Help for k6",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--address",
+      "description": "Address for the REST API server (default \"localhost:6565\")",
+      "shorthand": "-a",
+      "takesValue": true
+    },
+    {
+      "name": "--config",
+      "description": "JSON config file",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--log-format",
+      "description": "Log output format",
+      "takesValue": true
+    },
+    {
+      "name": "--log-output",
+      "description": "Change the output for k6 logs",
+      "takesValue": true
+    },
+    {
+      "name": "--no-color",
+      "description": "Disable colored output",
+      "takesValue": true
+    }
+  ]
+}

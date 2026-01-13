@@ -1,0 +1,138 @@
+{
+  "name": "fd",
+  "description": "A simple, fast and user-friendly alternative to 'find'",
+  "flags": [
+    {
+      "name": "--hidden",
+      "description": "Search hidden files and directories",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--no-ignore",
+      "description": "Do not respect .(git|fd)ignore files",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--case-sensitive",
+      "description": "Case-sensitive search (default: smart case)",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Case-insensitive search (default: smart case)",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--glob",
+      "description": "Glob-based search (default: regular expression)",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--absolute-path",
+      "description": "Show absolute instead of relative paths",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--list-details",
+      "description": "Use a long listing format with file metadata",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--follow",
+      "description": "Follow symbolic links",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--full-path",
+      "description": "Search full path (default: file-/dirname only)",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--print0",
+      "description": "Separate results by the null character",
+      "shorthand": "-0"
+    },
+    {
+      "name": "--help",
+      "description": "Prints help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Prints version information",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--max-depth",
+      "description": "Set maximum search depth",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--type",
+      "description": "Filter by type",
+      "shorthand": "-t",
+      "takesValue": true,
+      "values": [
+        "f",
+        "d",
+        "l",
+        "x",
+        "e",
+        "s",
+        "p"
+      ]
+    },
+    {
+      "name": "--extension",
+      "description": "Filter by file extension",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--exec",
+      "description": "Execute a command for each search result",
+      "shorthand": "-x",
+      "takesValue": true
+    },
+    {
+      "name": "--exec-batch",
+      "description": "Execute a command with all search results at once",
+      "shorthand": "-X",
+      "takesValue": true
+    },
+    {
+      "name": "--exclude",
+      "description": "Exclude entries that match the given glob pattern",
+      "shorthand": "-E",
+      "takesValue": true
+    },
+    {
+      "name": "--color",
+      "description": "When to use colors",
+      "shorthand": "-c",
+      "takesValue": true,
+      "values": [
+        "never",
+        "auto",
+        "always"
+      ]
+    },
+    {
+      "name": "--size",
+      "description": "Limit results based on the size of files",
+      "shorthand": "-S",
+      "takesValue": true
+    },
+    {
+      "name": "--changed-within",
+      "description": "Filter by file modification time (newer than)",
+      "takesValue": true
+    },
+    {
+      "name": "--changed-before",
+      "description": "Filter by file modification time (older than)",
+      "takesValue": true
+    }
+  ]
+}

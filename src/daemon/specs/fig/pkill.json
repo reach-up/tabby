@@ -1,0 +1,151 @@
+{
+  "name": "pkill",
+  "description": "Send  the  specified  signal  (by default SIGTERM) to each specified process",
+  "flags": [
+    {
+      "name": "--signal",
+      "description": "Signal to send (either number or name)",
+      "takesValue": true,
+      "values": [
+        "SIGABRT",
+        "SIGALRM",
+        "SIGBUS",
+        "SIGCHLD",
+        "SIGCLD",
+        "SIGCONT",
+        "SIGEMT",
+        "SIGFPE",
+        "SIGHUP",
+        "SIGILL"
+      ]
+    },
+    {
+      "name": "--queue",
+      "description": "Integer value to be sent with the signal",
+      "shorthand": "-q",
+      "takesValue": true
+    },
+    {
+      "name": "--echo",
+      "description": "Display what is killed",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--full",
+      "description": "Use full process name to match",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--pgroup",
+      "description": "Match listed process group IDs",
+      "shorthand": "-g",
+      "takesValue": true
+    },
+    {
+      "name": "--group",
+      "description": "Match real group IDs",
+      "shorthand": "-G",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Match case insensitively",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--newest",
+      "description": "Select most recently started",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--oldest",
+      "description": "Select least recently started",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--older",
+      "description": "Select where older than seconds",
+      "shorthand": "-O",
+      "takesValue": true
+    },
+    {
+      "name": "--parent",
+      "description": "Match only child processes of the given parent",
+      "shorthand": "-P",
+      "takesValue": true
+    },
+    {
+      "name": "--session",
+      "description": "Match session IDs",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--terminal",
+      "description": "Match by controlling terminal",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--euid",
+      "description": "Match by effective IDs",
+      "shorthand": "-u",
+      "takesValue": true
+    },
+    {
+      "name": "--uid",
+      "description": "Match by real IDs",
+      "shorthand": "-U",
+      "takesValue": true
+    },
+    {
+      "name": "--exact",
+      "description": "Match exactly with the command name",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--pidfile",
+      "description": "Read PIDs from file",
+      "shorthand": "-F",
+      "takesValue": true
+    },
+    {
+      "name": "-L",
+      "description": "Fail if PID file is not locked"
+    },
+    {
+      "name": "--runstates",
+      "description": "Match runstates",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--ns",
+      "description": "Match the processes that belong to a specified PID",
+      "takesValue": true
+    },
+    {
+      "name": "--nslist",
+      "description": "List which namespaces will be considered for the --ns option",
+      "takesValue": true,
+      "values": [
+        "ipc",
+        "mnt",
+        "net",
+        "pid",
+        "user",
+        "uts"
+      ]
+    },
+    {
+      "name": "--help",
+      "description": "Output help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Output version information and exit",
+      "shorthand": "-V"
+    }
+  ]
+}

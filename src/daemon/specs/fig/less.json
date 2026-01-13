@@ -1,0 +1,327 @@
+{
+  "name": "less",
+  "description": "Opposite of more",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "This option displays a summary of the commands accepted by less (the same as the h command).  (Depending on how your shell interprets the question mark, it may be necessary to quote the question ma...",
+      "shorthand": "-?"
+    },
+    {
+      "name": "--search-skip-screen",
+      "description": "By default, forward searches start at the top of the displayed\nscreen and backwards searches start at the bottom of the\ndisplayed screen (except for repeated searches invoked by the n\nor N commands...",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--SEARCH-SKIP-SCREEN",
+      "description": "Causes all forward searches (not just non-repeated searches) to\nstart just after the target line, and all backward searches to\nstart just before the target line.  Thus, forward searches will\nskip p...",
+      "shorthand": "-A"
+    },
+    {
+      "name": "--buffers",
+      "description": "Specifies the amount of buffer space less will use for each\nfile, in units of kilobytes (1024 bytes).  By default 64 KB of\nbuffer space is used for each file (unless the file is a pipe;\nsee the -B ...",
+      "shorthand": "-b",
+      "takesValue": true
+    },
+    {
+      "name": "--auto-buffers",
+      "description": "By default, when data is read from a pipe, buffers are allocated\nautomatically as needed.  If a large amount of data is read from\nthe pipe, this can cause a large amount of memory to be\nallocated. ...",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--clear-screen",
+      "description": "Causes full screen repaints to be painted from the top line\ndown.  By default, full screen repaints are done by scrolling\nfrom the bottom of the screen",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--CLEAR-SCREEN",
+      "description": "Same as -c, for compatibility with older versions of less",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--dumb",
+      "description": "The -d option suppresses the error message normally displayed if\nthe terminal is dumb; that is, lacks some important capability,\nsuch as the ability to clear the screen or scroll backward.  The\n-d ...",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--color",
+      "description": "Changes the color of different parts of the displayed text.  x\nis a single character which selects the type of text whose color\nis being set:\nB      Binary characters.\nC      Control characters.\nE ...",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--quit-at-eof",
+      "description": "Causes less to automatically exit the second time it reaches\nend-of-file.  By default, the only way to exit less is via the\n\"q\" command",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--QUIT-AT-EOF",
+      "description": "Causes less to automatically exit the first time it reaches end-\nof-file",
+      "shorthand": "-E"
+    },
+    {
+      "name": "--force",
+      "description": "Forces non-regular files to be opened.  (A non-regular file is a\ndirectory or a device special file.)  Also suppresses the\nwarning message when a binary file is opened.  By default, less\nwill refus...",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--quit-if-one-screen",
+      "description": "Causes less to automatically exit if the entire file can be\ndisplayed on the first screen",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--hilite-search",
+      "description": "Normally, less will highlight ALL strings which match the last\nsearch command.  The -g option changes this behavior to\nhighlight only the particular string which was found by the last\nsearch comman...",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--HILITE-SEARCH",
+      "description": "The -G option suppresses all highlighting of strings found by\nsearch commands",
+      "shorthand": "-G"
+    },
+    {
+      "name": "--max-back-scroll",
+      "description": "Specifies a maximum number of lines to scroll backward.  If it\nis necessary to scroll backward more than n lines, the screen is\nrepainted in a forward direction instead.  (If the terminal does\nnot ...",
+      "shorthand": "-h",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Causes searches to ignore case; that is, uppercase and lowercase\nare considered identical.  This option is ignored if any\nuppercase letters appear in the search pattern; in other words,\nif a patter...",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--IGNORE-CASE",
+      "description": "Like -i, but searches ignore case even if the pattern contains\nuppercase letters",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--jump-target",
+      "description": "Specifies a line on the screen where the \"target\" line is to be\npositioned.  The target line is the line specified by any\ncommand to search for a pattern, jump to a line number, jump to\na file perc...",
+      "shorthand": "-j",
+      "takesValue": true
+    },
+    {
+      "name": "--status-column",
+      "description": "Displays a status column at the left edge of the screen.  The\nstatus column shows the lines that matched the current search,\nand any lines that are marked (via the m or M command)",
+      "shorthand": "-J"
+    },
+    {
+      "name": "--lesskey-file",
+      "description": "Causes less to open and interpret the named file as a file.  Multiple -k options may be specified.  If the LESSKEY or\nLESSKEY_SYSTEM environment variable is set, or if a lesskey file\nis found in a ...",
+      "shorthand": "-k",
+      "takesValue": true
+    },
+    {
+      "name": "--quit-on-intr",
+      "description": "Causes less to exit immediately (with status 2) when an\ninterrupt character (usually ^C) is typed.  Normally, an\ninterrupt character causes less to stop whatever it is doing and\nreturn to its comma...",
+      "shorthand": "-K"
+    },
+    {
+      "name": "--no-lessopen",
+      "description": "Ignore the LESSOPEN environment variable (see the INPUT\nPREPROCESSOR section below).  This option can be set from within\nless, but it will apply only to files opened subsequently, not\nto the file w...",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--long-prompt",
+      "description": "Causes less to prompt verbosely (like more), with the percent\ninto the file.  By default, less prompts with a colon",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--LONG-PROMPT",
+      "description": "Causes less to prompt even more verbosely than more",
+      "shorthand": "-M"
+    },
+    {
+      "name": "--line-numbers",
+      "description": "Suppresses line numbers.  The default (to use line numbers) may\ncause less to run more slowly in some cases, especially with a\nvery large input file.  Suppressing line numbers with the -n\noption wi...",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--LINE-NUMBERS",
+      "description": "Causes a line number to be displayed at the beginning of each\nline in the display",
+      "shorthand": "-N"
+    },
+    {
+      "name": "--log-file",
+      "description": "Causes less to copy its input to the named file as it is being\nviewed.  This applies only when the input file is a pipe, not an\nordinary file.  If the file already exists, less will ask for\nconfirm...",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--LOG-FILE",
+      "description": "The -O option is like -o, but it will overwrite an existing file\nwithout asking for confirmation.\nIf no log file has been specified, the -o and -O options can be\nused from within less to specify a ...",
+      "shorthand": "-O",
+      "takesValue": true
+    },
+    {
+      "name": "--pattern",
+      "description": "The -p option on the command line is equivalent to specifying\n+/pattern; that is, it tells less to start at the first\noccurrence of pattern in the file",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--prompt",
+      "description": "Provides a way to tailor the three prompt styles to your own\npreference.  This option would normally be put in the LESS\nenvironment variable, rather than being typed in with each less\ncommand.  Suc...",
+      "shorthand": "-P",
+      "takesValue": true
+    },
+    {
+      "name": "--quiet",
+      "description": "Causes moderately \"quiet\" operation: the terminal bell is not\nrung if an attempt is made to scroll past the end of the file or\nbefore the beginning of the file.  If the terminal has a \"visual\nbell\"...",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--QUIET",
+      "description": "Causes totally \"quiet\" operation: the terminal bell is never\nrung.  If the terminal has a \"visual bell\", it is used in all\ncases where the terminal bell would have been rung",
+      "shorthand": "-Q"
+    },
+    {
+      "name": "--raw-control-chars",
+      "description": "Causes \"raw\" control characters to be displayed.  The default is\nto display control characters using the caret notation; for\nexample, a control-A (octal 001) is displayed as \"^A\".  Warning:\nwhen th...",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--RAW-CONTROL-CHARS",
+      "description": "Like -r, but only ANSI \"color\" escape sequences and OSC 8\nhyperlink sequences are output in \"raw\" form.  Unlike -r, the\nscreen appearance is maintained correctly, provided that there\nare no escape ...",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--squeeze-blank-lines",
+      "description": "Causes consecutive blank lines to be squeezed into a single\nblank line.  This is useful when viewing nroff output",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--chop-long-lines",
+      "description": "Causes lines longer than the screen width to be chopped\n(truncated) rather than wrapped.  That is, the portion of a long\nline that does not fit in the screen width is not displayed\nuntil you press ...",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--tag",
+      "description": "The -t option, followed immediately by a TAG, will edit the file\ncontaining that tag.  For this to work, tag information must be\navailable; for example, there may be a file in the current\ndirectory...",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--tag-file",
+      "description": "Specifies a tags file to be used instead of \"tags\"",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--underline-special",
+      "description": "Causes backspaces and carriage returns to be treated as\nprintable characters; that is, they are sent to the terminal\nwhen they appear in the input",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--UNDERLINE-SPECIAL",
+      "description": "Causes backspaces, tabs, carriage returns and \"formatting\ncharacters\" (as defined by Unicode) to be treated as control\ncharacters; that is, they are handled as specified by the -r\noption.\nBy defaul...",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--version",
+      "description": "Displays the version number of less",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--hilite-unread",
+      "description": "Temporarily highlights the first \"new\" line after a forward\nmovement of a full page.  The first \"new\" line is the line\nimmediately following the line previously at the bottom of the\nscreen.  Also h...",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--HILITE-UNREAD",
+      "description": "Like -w, but temporarily highlights the first new line after any\nforward movement command larger than one line",
+      "shorthand": "-W"
+    },
+    {
+      "name": "--tabs=",
+      "description": "Sets tab stops.  If only one n is specified, tab stops are set\nat multiples of n.  If multiple values separated by commas are\nspecified, tab stops are set at those positions, and then\ncontinue with...",
+      "shorthand": "-x",
+      "takesValue": true
+    },
+    {
+      "name": "--no-init",
+      "description": "Disables sending the termcap initialization and deinitialization\nstrings to the terminal.  This is sometimes desirable if the\ndeinitialization string does something unnecessary, like\nclearing the s...",
+      "shorthand": "-X"
+    },
+    {
+      "name": "--max-forw-scroll",
+      "description": "Specifies a maximum number of lines to scroll forward.  If it is\nnecessary to scroll forward more than n lines, the screen is\nrepainted instead.  The -c or -C option may be used to repaint\nfrom the...",
+      "shorthand": "-y",
+      "takesValue": true
+    },
+    {
+      "name": "--window",
+      "description": "Changes the default scrolling window size to n lines.  The\ndefault is one screenful.  The z and w commands can also be used\nto change the window size.  The \"z\" may be omitted for\ncompatibility with...",
+      "shorthand": "-z",
+      "takesValue": true
+    },
+    {
+      "name": "--quotes",
+      "description": "Changes the filename quoting character.  This may be necessary\nif you are trying to name a file which contains both spaces and\nquote characters.  Followed by a single character, this changes\nthe qu..."
+    },
+    {
+      "name": "--tilde",
+      "description": "Normally lines after end of file are displayed as a single tilde\n(~).  This option causes lines after end of file to be displayed\nas blank lines",
+      "shorthand": "-~"
+    },
+    {
+      "name": "--shift",
+      "description": "Specifies the default number of positions to scroll horizontally\nin the RIGHTARROW and LEFTARROW commands.  If the number\nspecified is zero, it sets the default number of positions to\none half of t...",
+      "shorthand": "-#"
+    },
+    {
+      "name": "--follow-name",
+      "description": "Normally, if the input file is renamed while an F command is\nexecuting, less will continue to display the contents of the\noriginal file despite its name change.  If --follow-name is\nspecified, duri..."
+    },
+    {
+      "name": "--incsearch",
+      "description": "Subsequent search commands will be \"incremental\"; that is, less\nwill advance to the next line containing the search pattern as\neach character of the pattern is typed in"
+    },
+    {
+      "name": "--line-num-width",
+      "description": "Sets the minimum width of the line number field when the -N\noption is in effect.  The default is 7 characters"
+    },
+    {
+      "name": "--mouse",
+      "description": "Enables mouse input: scrolling the mouse wheel down moves\nforward in the file, scrolling the mouse wheel up moves\nbackwards in the file, and clicking the mouse sets the \"#\" mark\nto the line where t..."
+    },
+    {
+      "name": "--MOUSE",
+      "description": "Like --mouse, except the direction scrolled on mouse wheel\nmovement is reversed"
+    },
+    {
+      "name": "--no-keypad",
+      "description": "Disables sending the keypad initialization and deinitialization\nstrings to the terminal.  This is sometimes useful if the keypad\nstrings make the numeric keypad behave in an undesirable manner"
+    },
+    {
+      "name": "--no-histdups",
+      "description": "This option changes the behavior so that if a search string or\nfile name is typed in, and the same string is already in the\nhistory list, the existing copy is removed from the history list\nbefore t..."
+    },
+    {
+      "name": "--rscroll",
+      "description": "This option changes the character used to mark truncated lines.\nIt may begin with a two-character attribute indicator like\nLESSBINFMT does.  If there is no attribute indicator, standout\nis used.  I..."
+    },
+    {
+      "name": "--save-marks",
+      "description": "Save marks in the history file, so marks are retained across\ndifferent invocations of less"
+    },
+    {
+      "name": "--status-col-width",
+      "description": "Sets the width of the status column when the -J option is in\neffect.  The default is 2 characters"
+    },
+    {
+      "name": "--use-backslash",
+      "description": "This option changes the interpretations of options which follow\nthis one.  After the --use-backslash option, any backslash in an\noption string is removed and the following character is taken\nlitera..."
+    },
+    {
+      "name": "--use-color",
+      "description": "Enables the colored text in various places.  The -D option can\nbe used to change the colors.  Colored text works only if the\nterminal supports ANSI color escape sequences (as defined in\nECMA-48 SGR..."
+    },
+    {
+      "name": "--wheel-lines",
+      "description": "Set the number of lines to scroll when the mouse wheel is rolled",
+      "takesValue": true
+    }
+  ]
+}

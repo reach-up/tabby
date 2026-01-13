@@ -1,0 +1,209 @@
+{
+  "name": "ansible",
+  "description": "Define and run a single Ansible task 'playbook' against a set of hosts",
+  "flags": [
+    {
+      "name": "--ask-vault-pass",
+      "description": "Ask for vault password"
+    },
+    {
+      "name": "--list-hosts",
+      "description": "Outputs a list of matching hosts; does not execute"
+    },
+    {
+      "name": "--playbook-dir",
+      "description": "Since this tool does not use playbooks, use this as a substitute playbook directory.This sets the relative path for many features including roles/ group_vars/etc",
+      "takesValue": true
+    },
+    {
+      "name": "--syntax-check",
+      "description": "Perform a syntax check on the playbook, but do not execute it"
+    },
+    {
+      "name": "--vault-id",
+      "description": "Specify the vault identity to use",
+      "takesValue": true
+    },
+    {
+      "name": "--vault-password-file",
+      "description": "Specify a vault password file",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number, config file location, configured module search path, module location and executable location"
+    },
+    {
+      "name": "--background",
+      "description": "Run asynchronously, failing after specified seconds",
+      "shorthand": "-B",
+      "takesValue": true
+    },
+    {
+      "name": "--check",
+      "description": "Don't make any changes; instead, try to predict some of the changes that may occur",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--diff",
+      "description": "When changing (small) files and templates, show the differences in those files",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--module-path",
+      "description": "Prepend colon-separated to module library",
+      "shorthand": "-M",
+      "takesValue": true
+    },
+    {
+      "name": "--poll",
+      "description": "Set the poll interval if using -B",
+      "shorthand": "-P",
+      "takesValue": true
+    },
+    {
+      "name": "--args",
+      "description": "Specify module arguments",
+      "shorthand": "-a",
+      "takesValue": true
+    },
+    {
+      "name": "--extra-vars",
+      "description": "Set additional variables as key=value or YAML/JSON, if filename prepend with @",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--forks",
+      "description": "Specify number of parallel processes to use",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Show help for ansible",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--inventory",
+      "description": "Specify inventory host path or comma separated host list",
+      "shorthand": "-i",
+      "takesValue": true
+    },
+    {
+      "name": "--limit",
+      "description": "Limit selected hosts to an additional pattern",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--module-name",
+      "description": "Specify the module name to execute",
+      "shorthand": "-m",
+      "takesValue": true
+    },
+    {
+      "name": "--one-line",
+      "description": "Condense output",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--tree",
+      "description": "Log output to specific directory",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--verbose",
+      "description": "Enable verbose mode",
+      "shorthand": "-v"
+    },
+    {
+      "name": "-vvv",
+      "description": "Enable very verbose mode"
+    },
+    {
+      "name": "-vvvv",
+      "description": "Enable connection debug mode"
+    },
+    {
+      "name": "--become-method",
+      "description": "Privilege escalation method to use",
+      "takesValue": true,
+      "values": [
+        "sudo",
+        "su",
+        "pbrun",
+        "pfexec",
+        "doas",
+        "dzdo",
+        "ksu",
+        "runas",
+        "machinectl"
+      ]
+    },
+    {
+      "name": "--become-user",
+      "description": "Privilege escalation user to use",
+      "takesValue": true
+    },
+    {
+      "name": "--ask-become-pass",
+      "description": "Prompt for privilege escalation password",
+      "shorthand": "-K"
+    },
+    {
+      "name": "--become",
+      "description": "Run operations with become",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--private-key",
+      "description": "Use this fole to authenticate the connection",
+      "takesValue": true
+    },
+    {
+      "name": "--scp-extra-args",
+      "description": "Extra arguments to pass to (only) scp",
+      "takesValue": true
+    },
+    {
+      "name": "--sftp-extra-args",
+      "description": "Extra arguments to pass to (only) sftp",
+      "takesValue": true
+    },
+    {
+      "name": "-ssh-extra-args",
+      "description": "Extra arguments to pass to (only) ssh",
+      "takesValue": true
+    },
+    {
+      "name": "--ssh-common-args",
+      "description": "Extra arguments to pass to sftp/scp/ssh",
+      "takesValue": true
+    },
+    {
+      "name": "--timeout",
+      "description": "Override the connection timeout in seconds",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--connection",
+      "description": "Connection type to use",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--ask-pass",
+      "description": "Ask for connection password",
+      "shorthand": "-k"
+    },
+    {
+      "name": "--user",
+      "description": "Connect as this user",
+      "shorthand": "-u",
+      "takesValue": true
+    }
+  ]
+}

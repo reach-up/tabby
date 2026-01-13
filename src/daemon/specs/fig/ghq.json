@@ -1,0 +1,117 @@
+{
+  "name": "ghq",
+  "description": "'ghq' provides a way to organize remote repository clones, like go get does. When you clone a remote repository by ghq get, ghq makes a directory under a specific root directory (by default ~/ghq) ...",
+  "subcommands": [
+    {
+      "name": "get",
+      "description": "Clone/sync with a remote repository",
+      "flags": [
+        {
+          "name": "--update",
+          "description": "Update local repository if cloned already (default: false)",
+          "shorthand": "-u"
+        },
+        {
+          "name": "-p",
+          "description": "Clone with SSH (default: false)"
+        },
+        {
+          "name": "--shallow",
+          "description": "Do a shallow clone (default: false)"
+        },
+        {
+          "name": "--look",
+          "description": "Look after get (default: false)",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--vcs",
+          "description": "Specify vcs backend for cloning",
+          "takesValue": true
+        },
+        {
+          "name": "--silent",
+          "description": "Clone or update silently (default: false)",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--no-recursive",
+          "description": "Prevent recursive fetching (default: false)"
+        },
+        {
+          "name": "--branch",
+          "description": "Specify branch name. This flag implies --single-branch on Git",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--parallel",
+          "description": "Import parallelly (default: false)",
+          "shorthand": "-P"
+        },
+        {
+          "name": "--bare",
+          "description": "Do a bare clone (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List local repositories",
+      "flags": [
+        {
+          "name": "--exact",
+          "description": "Perform an exact match (default: false)",
+          "shorthand": "-e"
+        },
+        {
+          "name": "--vcs",
+          "description": "Specify vcs backend for matching",
+          "takesValue": true
+        },
+        {
+          "name": "--full-path",
+          "description": "Print full paths (default: false)",
+          "shorthand": "-p"
+        },
+        {
+          "name": "--unique",
+          "description": "Print unique subpaths (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "root",
+      "description": "Show repositories' root",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Show all roots (default: false)"
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "description": "Create a new repository",
+      "flags": [
+        {
+          "name": "--vcs",
+          "description": "Specify vcs backend explicitly",
+          "takesValue": true
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print the version",
+      "shorthand": "-v"
+    }
+  ]
+}

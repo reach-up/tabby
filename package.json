@@ -1,0 +1,50 @@
+{
+  "name": "tabby-sh",
+  "version": "0.1.0",
+  "description": "Beautiful shell autocomplete with 300+ command specs - a Fig replacement",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "tabby": "dist/cli/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/reach-up/tabby.git"
+  },
+  "scripts": {
+    "build": "bun build src/cli/index.ts --outdir dist/cli --target node && bun build src/daemon/index.ts --outdir dist/daemon --target node",
+    "dev": "bun run src/cli/index.ts",
+    "daemon": "bun run src/daemon/index.ts",
+    "install-shell": "bun run src/cli/index.ts install"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "ink": "^5.0.1",
+    "ink-text-input": "^6.0.0",
+    "react": "^18.2.0",
+    "ws": "^8.16.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.21.0",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "autocomplete",
+    "shell",
+    "cli",
+    "llm",
+    "ai",
+    "fish",
+    "zsh",
+    "bash",
+    "fig"
+  ],
+  "author": "",
+  "license": "MIT"
+}

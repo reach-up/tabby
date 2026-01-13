@@ -1,0 +1,297 @@
+{
+  "name": "space",
+  "description": "Deta Space CLI for mananging Deta Space projects",
+  "subcommands": [
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "description": "Link code to project",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Src of project to link",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Project id of project to link",
+          "shorthand": "-i",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "Login to space"
+    },
+    {
+      "name": "new",
+      "description": "Create new project",
+      "flags": [
+        {
+          "name": "--blank",
+          "description": "Create blank project",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--dir",
+          "description": "Src of project to release",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--name",
+          "description": "Project name",
+          "shorthand": "-n",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "open",
+      "description": "Open current project in browser",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Src of project to open",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Project id of project to open",
+          "shorthand": "-i",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "push",
+      "description": "Push code for project",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Src of project to push",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Project id of project to push",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--open",
+          "description": "Open builder instance/project in browser after push",
+          "shorthand": "-o"
+        },
+        {
+          "name": "--skip-logs",
+          "description": "Skip following logs after push"
+        },
+        {
+          "name": "--tag",
+          "description": "Tag to identify this push",
+          "shorthand": "-t",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "release",
+      "description": "Create release for a project",
+      "flags": [
+        {
+          "name": "--confirm",
+          "description": "Release latest revision",
+          "shorthand": "-c"
+        },
+        {
+          "name": "--dir",
+          "description": "Src of project to release",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--id",
+          "description": "Project id of an existing project",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--listed",
+          "description": "Listed on discovery",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--notes",
+          "description": "Release notes",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--rid",
+          "description": "Revision id for release",
+          "shorthand": "-r",
+          "takesValue": true
+        },
+        {
+          "name": "--version",
+          "description": "Version for the release",
+          "shorthand": "-v",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "validate",
+      "description": "Validate spacefile in dir",
+      "flags": [
+        {
+          "name": "--dir",
+          "description": "Src of project to validate",
+          "shorthand": "-d",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Space CLI version",
+      "subcommands": [
+        {
+          "name": "upgrade",
+          "description": "Upgrade Space CLI version",
+          "flags": [
+            {
+              "name": "--version",
+              "description": "Version number",
+              "shorthand": "-v",
+              "takesValue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "completion",
+          "description": "Generate the autocompletion script for the specified shell",
+          "subcommands": [
+            {
+              "name": "bash",
+              "description": "Generate the autocompletion script for bash"
+            },
+            {
+              "name": "fish",
+              "description": "Generate the autocompletion script for fish"
+            },
+            {
+              "name": "powershell",
+              "description": "Generate the autocompletion script for powershell"
+            },
+            {
+              "name": "zsh",
+              "description": "Generate the autocompletion script for zsh"
+            }
+          ]
+        },
+        {
+          "name": "link",
+          "description": "Link code to project"
+        },
+        {
+          "name": "login",
+          "description": "Login to space"
+        },
+        {
+          "name": "new",
+          "description": "Create new project"
+        },
+        {
+          "name": "open",
+          "description": "Open current project in browser"
+        },
+        {
+          "name": "push",
+          "description": "Push code for project"
+        },
+        {
+          "name": "release",
+          "description": "Create release for a project"
+        },
+        {
+          "name": "validate",
+          "description": "Validate spacefile in dir"
+        },
+        {
+          "name": "version",
+          "description": "Space CLI version",
+          "subcommands": [
+            {
+              "name": "upgrade",
+              "description": "Upgrade Space CLI version"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Display help",
+      "shorthand": "-h"
+    }
+  ]
+}

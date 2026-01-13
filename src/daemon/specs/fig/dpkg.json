@@ -1,0 +1,324 @@
+{
+  "name": "dpkg",
+  "description": "Debian package management system",
+  "subcommands": [
+    {
+      "name": "query",
+      "description": "Query the dpkg database",
+      "flags": [
+        {
+          "name": "--list",
+          "description": "List packages matching a pattern",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--status",
+          "description": "Display the status of available packages",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--listfiles",
+          "description": "List files in a package",
+          "shorthand": "-L",
+          "takesValue": true
+        },
+        {
+          "name": "--search",
+          "description": "Search for a package owning a file",
+          "shorthand": "-S",
+          "takesValue": true
+        },
+        {
+          "name": "--print-avail",
+          "description": "Display details about a package in the dpkg database",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--show",
+          "description": "Show a package in the dpkg database",
+          "shorthand": "-W",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "install",
+      "description": "Install or upgrade packages",
+      "flags": [
+        {
+          "name": "--recursive",
+          "description": "Recursively handle packages",
+          "shorthand": "-R"
+        },
+        {
+          "name": "--auto-deconfigure",
+          "description": "Uninstall packages that depend on the target package",
+          "shorthand": "-B"
+        },
+        {
+          "name": "--skip-same-version",
+          "description": "Don't upgrade if the same version is already installed"
+        },
+        {
+          "name": "--force-depends",
+          "description": "Ignore dependency problems"
+        },
+        {
+          "name": "--force-confnew",
+          "description": "Always install the new version of configuration files"
+        },
+        {
+          "name": "--force-confold",
+          "description": "Always install the old version of configuration files"
+        },
+        {
+          "name": "--force-confdef",
+          "description": "Always install the default version of configuration files"
+        },
+        {
+          "name": "--force-confmiss",
+          "description": "Always install missing configuration files"
+        },
+        {
+          "name": "--no-triggers",
+          "description": "Skip processing triggers"
+        },
+        {
+          "name": "--no-act",
+          "description": "Simulate the action, but don't execute"
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "description": "Remove packages",
+      "flags": [
+        {
+          "name": "--recursive",
+          "description": "Recursively remove packages",
+          "shorthand": "-R"
+        },
+        {
+          "name": "--auto-deconfigure",
+          "description": "Uninstall packages that depend on the target package",
+          "shorthand": "-B"
+        },
+        {
+          "name": "--no-act",
+          "description": "Simulate the action, but don't execute"
+        }
+      ]
+    },
+    {
+      "name": "purge",
+      "description": "Remove packages and their configuration files",
+      "flags": [
+        {
+          "name": "--recursive",
+          "description": "Recursively remove packages",
+          "shorthand": "-R"
+        },
+        {
+          "name": "--no-act",
+          "description": "Simulate the action, but don't execute"
+        }
+      ]
+    },
+    {
+      "name": "configure",
+      "description": "Configure a package after installation",
+      "flags": [
+        {
+          "name": "--pending",
+          "description": "Configure all unconfigured packages"
+        },
+        {
+          "name": "--no-triggers",
+          "description": "Skip processing triggers"
+        },
+        {
+          "name": "--no-act",
+          "description": "Simulate the action, but don't execute"
+        }
+      ]
+    },
+    {
+      "name": "reconfigure",
+      "description": "Reconfigure a package",
+      "flags": [
+        {
+          "name": "--no-triggers",
+          "description": "Skip processing triggers"
+        },
+        {
+          "name": "--no-act",
+          "description": "Simulate the action, but don't execute"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List packages in the dpkg database",
+      "flags": [
+        {
+          "name": "--list",
+          "description": "List packages matching a pattern",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--status",
+          "description": "Display the status of available packages",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--listfiles",
+          "description": "List files in a package",
+          "shorthand": "-L",
+          "takesValue": true
+        },
+        {
+          "name": "--search",
+          "description": "Search for a package owning a file",
+          "shorthand": "-S",
+          "takesValue": true
+        },
+        {
+          "name": "--print-avail",
+          "description": "Display details about a package in the dpkg database",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--show",
+          "description": "Show a package in the dpkg database",
+          "shorthand": "-W",
+          "takesValue": true
+        },
+        {
+          "name": "--installed",
+          "description": "List installed packages"
+        },
+        {
+          "name": "--avail",
+          "description": "List available packages"
+        },
+        {
+          "name": "--hold",
+          "description": "List packages on hold"
+        },
+        {
+          "name": "--deferred",
+          "description": "List deferred packages"
+        }
+      ]
+    },
+    {
+      "name": "builddeb",
+      "description": "Build Debian package files from sources",
+      "flags": [
+        {
+          "name": "--unsigned",
+          "description": "Build unsigned .changes and .dsc files",
+          "shorthand": "-us"
+        },
+        {
+          "name": "--unsigned-changes",
+          "description": "Build unsigned .changes file",
+          "shorthand": "-uc"
+        },
+        {
+          "name": "--source",
+          "description": "Build source package",
+          "shorthand": "-sa"
+        },
+        {
+          "name": "-rfakeroot",
+          "description": "Use fakeroot when building the package"
+        },
+        {
+          "name": "--binary",
+          "description": "Build binary package from source",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--force-sign",
+          "description": "Force signing of changes file"
+        },
+        {
+          "name": "--maintainer",
+          "description": "Specify the package maintainer",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--changes",
+          "description": "Specify the changes file to use",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--version",
+          "description": "Specify the version to use",
+          "shorthand": "-v",
+          "takesValue": true
+        },
+        {
+          "name": "--increment",
+          "description": "Increment the version number in the changelog"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "Check the dependencies of packages",
+      "flags": [
+        {
+          "name": "--all",
+          "description": "Check all installed packages",
+          "shorthand": "-a"
+        },
+        {
+          "name": "--unmet",
+          "description": "Check for unmet dependencies",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--check-installed",
+          "description": "Check installed packages",
+          "shorthand": "-i"
+        },
+        {
+          "name": "--check-unpacked",
+          "description": "Check unpacked packages",
+          "shorthand": "-U"
+        },
+        {
+          "name": "--nocheck",
+          "description": "Skip checking for broken dependencies",
+          "shorthand": "-c"
+        },
+        {
+          "name": "--reverse",
+          "description": "Check reverse dependencies",
+          "shorthand": "-r"
+        }
+      ]
+    },
+    {
+      "name": "compare-versions",
+      "description": "Compare package versions"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Help for dpkg",
+      "shorthand": "-h"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "xed",
+  "description": "Xcode text editor invocation tool",
+  "flags": [
+    {
+      "name": "--launch",
+      "description": "Launches Xcode, opening a new empty unsaved file",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--create",
+      "description": "Creates any non-existent files in the file list. If used without --launch, standard input will be read and piped to the last file created",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--wait",
+      "description": "Wait for the files to be closed before exiting. xed will idle and will only terminate when all files are closed",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--line",
+      "description": "Selects the given line in the last file opened",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--background",
+      "description": "Opens Xcode without activating it; the process that invoked xed remains in front",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--help",
+      "description": "Show help for xed",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Prints the version number of xed",
+      "shorthand": "-v"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "name": "barnard59",
+  "description": "barnard59 command",
+  "subcommands": [
+    {
+      "name": "run",
+      "description": "run",
+      "flags": [
+        {
+          "name": "--output",
+          "description": "Output file",
+          "takesValue": true
+        },
+        {
+          "name": "--pipeline",
+          "description": "IRI of the pipeline description",
+          "takesValue": true
+        },
+        {
+          "name": "--variable",
+          "description": "Variable key/value pairs",
+          "takesValue": true
+        },
+        {
+          "name": "--variable-all",
+          "description": "Import all environment variables"
+        },
+        {
+          "name": "--verbose",
+          "description": "Enable diagnostic console output",
+          "shorthand": "-v"
+        },
+        {
+          "name": "--quiet",
+          "description": "Disable all logging",
+          "shorthand": "-q"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "cube",
+      "description": "cube",
+      "subcommands": [
+        {
+          "name": "fetch-metadata",
+          "description": "Retrieves cube and its constraint shape from SPARQL endpoint",
+          "flags": [
+            {
+              "name": "--endpoint",
+              "description": "SPARQL endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--cube",
+              "description": "Cube URI",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "check-metadata",
+          "description": "Validate input cube and its constraint against profile shapes",
+          "flags": [
+            {
+              "name": "--profile",
+              "description": "Cube constraint profile URL",
+              "takesValue": true
+            },
+            {
+              "name": "--profileFormat",
+              "description": "Override the profile format",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "fetch-observations",
+          "description": "Retrieves cube observations from SPARQL endpoint",
+          "flags": [
+            {
+              "name": "--endpoint",
+              "description": "SPARQL endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--cube",
+              "description": "Cube URI",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "check-observations",
+          "description": "Validate input observations against cube constraint",
+          "flags": [
+            {
+              "name": "--constraint",
+              "description": "Cube constraint file",
+              "takesValue": true
+            },
+            {
+              "name": "--batchSize",
+              "description": "Batch size",
+              "takesValue": true
+            },
+            {
+              "name": "--maxViolations",
+              "description": "Max number of violations",
+              "takesValue": true
+            },
+            {
+              "name": "--sortChunkSize",
+              "description": "Sort chunk size",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "fetch-constraint",
+          "description": "Retrieves cube constraint from SPARQL endpoint",
+          "flags": [
+            {
+              "name": "--endpoint",
+              "description": "SPARQL endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--cube",
+              "description": "Cube URI",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "fetch-cube",
+          "description": "Retrieves cube with observations from SPARQL endpoint",
+          "flags": [
+            {
+              "name": "--endpoint",
+              "description": "SPARQL endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--cube",
+              "description": "Cube URI",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--version",
+          "description": "Output the version number",
+          "shorthand": "-V"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "graph-store",
+      "description": "graph-store",
+      "subcommands": [
+        {
+          "name": "put",
+          "description": "Upload RDF documents using SPARQL Graph Store Protocol",
+          "flags": [
+            {
+              "name": "--source",
+              "description": "Glob of RDF documents to upload",
+              "takesValue": true
+            },
+            {
+              "name": "--graph",
+              "description": "--graph",
+              "takesValue": true
+            },
+            {
+              "name": "--endpoint",
+              "description": "--endpoint",
+              "takesValue": true
+            },
+            {
+              "name": "--user",
+              "description": "--user",
+              "takesValue": true
+            },
+            {
+              "name": "--password",
+              "description": "--password",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--version",
+          "description": "Output the version number",
+          "shorthand": "-V"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "shacl",
+      "description": "shacl",
+      "subcommands": [
+        {
+          "name": "validate",
+          "description": "Validates the RDF in standard input against a SHACL document",
+          "flags": [
+            {
+              "name": "--shapes",
+              "description": "URL or path of the shapes graph",
+              "takesValue": true
+            },
+            {
+              "name": "--shapesMediaType",
+              "description": "Override the shapes graph format",
+              "takesValue": true
+            },
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "report-summary",
+          "description": "Human-readable summary of SHACL validation report",
+          "flags": [
+            {
+              "name": "--variable",
+              "description": "Variable key/value pairs",
+              "takesValue": true
+            },
+            {
+              "name": "--variable-all",
+              "description": "Import all environment variables"
+            },
+            {
+              "name": "--verbose",
+              "description": "Enable diagnostic console output",
+              "shorthand": "-v"
+            },
+            {
+              "name": "--help",
+              "description": "Display help for command",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "help",
+          "description": "Display help for command"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--version",
+          "description": "Output the version number",
+          "shorthand": "-V"
+        },
+        {
+          "name": "--help",
+          "description": "Display help for command",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Display help for command"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--variable",
+      "description": "Variable key/value pairs",
+      "takesValue": true
+    },
+    {
+      "name": "--variable-all",
+      "description": "Import all environment variables"
+    },
+    {
+      "name": "--verbose",
+      "description": "Enable diagnostic console output",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--quiet",
+      "description": "Disable all logging",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--enable-buffer-monitor",
+      "description": "Enable histogram of buffer usage"
+    },
+    {
+      "name": "--otel-debug",
+      "description": "Enable OpenTelemetry console diagnostic output",
+      "takesValue": true,
+      "values": [
+        "NONE",
+        "ERROR",
+        "WARN",
+        "INFO",
+        "DEBUG",
+        "VERBOSE",
+        "ALL"
+      ]
+    },
+    {
+      "name": "--otel-metrics-exporter",
+      "description": "OpenTelemetry Metrics exporter to use",
+      "takesValue": true,
+      "values": [
+        "otlp",
+        "none"
+      ]
+    },
+    {
+      "name": "--otel-metrics-interval",
+      "description": "Export Metrics interval",
+      "takesValue": true
+    },
+    {
+      "name": "--otel-traces-exporter",
+      "description": "OpenTelemetry Traces exporter to use",
+      "takesValue": true,
+      "values": [
+        "otlp",
+        "none"
+      ]
+    },
+    {
+      "name": "--help",
+      "description": "Display help for command",
+      "shorthand": "-h"
+    }
+  ]
+}

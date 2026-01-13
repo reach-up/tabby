@@ -1,0 +1,43 @@
+{
+  "name": "cot",
+  "description": "Command-line utility for CotEditor",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number and exit",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--wait",
+      "description": "Wait for opened file to be closed",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--background",
+      "description": "Do not bring the application to the foreground",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--new",
+      "description": "Create a new blank document",
+      "shorthand": "-n"
+    },
+    {
+      "name": "--line",
+      "description": "Jump to specific line in opened document",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--column",
+      "description": "Jump to specific column in opened document",
+      "shorthand": "-c",
+      "takesValue": true
+    }
+  ]
+}

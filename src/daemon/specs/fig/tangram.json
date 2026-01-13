@@ -1,0 +1,111 @@
+{
+  "name": "tangram",
+  "description": "tangram command",
+  "subcommands": [
+    {
+      "name": "app",
+      "description": "Run the app",
+      "flags": [
+        {
+          "name": "--config",
+          "description": "The path to a config file",
+          "shorthand": "-c",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "migrate",
+      "description": "Migrate your app database",
+      "flags": [
+        {
+          "name": "--database-url",
+          "description": "--database-url",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "predict",
+      "description": "Make predictions with a model",
+      "flags": [
+        {
+          "name": "--file",
+          "description": "The path to read examples from, defaults to stdin",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--model",
+          "description": "The path to the model to make predictions with",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--output",
+          "description": "The path to write the predictions to, defaults to stdout",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--probabilities",
+          "description": "Output probabilities instead of class labels, only relevant for classifier models",
+          "shorthand": "-p",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "train",
+      "description": "Train a model",
+      "flags": [
+        {
+          "name": "--config",
+          "description": "The path to a config file",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--file",
+          "description": "The path to your .csv file",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--file-test",
+          "description": "The path to your .csv file used for testing",
+          "takesValue": true
+        },
+        {
+          "name": "--file-train",
+          "description": "The path to your .csv file used for training",
+          "takesValue": true
+        },
+        {
+          "name": "--output",
+          "description": "The path to write the .tangram file to",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--target",
+          "description": "The name of the column to predict",
+          "shorthand": "-t",
+          "takesValue": true
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Print help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print version information",
+      "shorthand": "-v"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "eleventy",
+  "description": "Eleventy is a simpler static site generator",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number and exit",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--quiet",
+      "description": "Don’t print all written files"
+    },
+    {
+      "name": "--watch",
+      "description": "Wait for files to change and automatically rewrite"
+    },
+    {
+      "name": "--dryrun",
+      "description": "Don’t write any files"
+    },
+    {
+      "name": "--input",
+      "description": "Input template files",
+      "takesValue": true
+    },
+    {
+      "name": "--output",
+      "description": "Write HTML output to this folder",
+      "takesValue": true
+    },
+    {
+      "name": "--serve",
+      "description": "Run web server on port and watch them too"
+    },
+    {
+      "name": "--port",
+      "description": "Run Web Server on specified port",
+      "takesValue": true
+    },
+    {
+      "name": "--formats",
+      "description": "Whitelist only certain template types",
+      "takesValue": true,
+      "values": [
+        "md",
+        "html",
+        "ejs"
+      ]
+    },
+    {
+      "name": "--config",
+      "description": "Override the eleventy config file path",
+      "takesValue": true
+    },
+    {
+      "name": "--pathprefix",
+      "description": "Change all url template filters to use this subdirectory",
+      "takesValue": true
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "name": "sqlmesh",
+  "description": "SQLMesh command line tool",
+  "subcommands": [
+    {
+      "name": "init",
+      "description": "Create a new SQLMesh repository",
+      "flags": [
+        {
+          "name": "--template",
+          "description": "Project template. Supported values: airflow, dbt, dlt, default, empty",
+          "shorthand": "-t",
+          "takesValue": true,
+          "values": [
+            "airflow",
+            "dbt",
+            "dlt",
+            "default",
+            "empty"
+          ]
+        },
+        {
+          "name": "--dlt-pipeline",
+          "description": "DLT pipeline for which to generate a SQLMesh project. Use alongside template: dlt",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "render",
+      "description": "Render a model's query, optionally expanding referenced models",
+      "flags": [
+        {
+          "name": "--dialect",
+          "description": "The SQL dialect to render the query as",
+          "takesValue": true
+        },
+        {
+          "name": "--no-format",
+          "description": "Disable fancy formatting of the query"
+        },
+        {
+          "name": "--start",
+          "description": "Start time for the render",
+          "takesValue": true
+        },
+        {
+          "name": "--end",
+          "description": "End time for the render",
+          "takesValue": true
+        },
+        {
+          "name": "--execution-time",
+          "description": "Execution time for the render",
+          "takesValue": true
+        },
+        {
+          "name": "--expand",
+          "description": "Expand referenced models",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "evaluate",
+      "description": "Evaluate a model and return a dataframe with a default limit of 1000",
+      "flags": [
+        {
+          "name": "--start",
+          "description": "Start time for evaluation",
+          "takesValue": true
+        },
+        {
+          "name": "--end",
+          "description": "End time for evaluation",
+          "takesValue": true
+        },
+        {
+          "name": "--execution-time",
+          "description": "Execution time for evaluation",
+          "takesValue": true
+        },
+        {
+          "name": "--limit",
+          "description": "The number of rows which the query should be limited to",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "description": "Format all SQL models and audits",
+      "flags": [
+        {
+          "name": "--transpile",
+          "description": "Transpile project models to the specified dialect",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--append-newline",
+          "description": "Include a newline at the end of each file"
+        },
+        {
+          "name": "--no-rewrite-casts",
+          "description": "Preserve the existing casts, without rewriting them to use the :: syntax"
+        },
+        {
+          "name": "--normalize",
+          "description": "Whether or not to normalize identifiers to lowercase"
+        },
+        {
+          "name": "--pad",
+          "description": "Determines the pad size in a formatted string",
+          "takesValue": true
+        },
+        {
+          "name": "--indent",
+          "description": "Determines the indentation size in a formatted string",
+          "takesValue": true
+        },
+        {
+          "name": "--normalize-functions",
+          "description": "Whether or not to normalize all function names",
+          "takesValue": true,
+          "values": [
+            "upper",
+            "lower"
+          ]
+        },
+        {
+          "name": "--leading-comma",
+          "description": "Determines whether or not the comma is leading or trailing in select expressions"
+        },
+        {
+          "name": "--max-text-width",
+          "description": "The max number of characters in a segment before creating new lines in pretty mode",
+          "takesValue": true
+        },
+        {
+          "name": "--check",
+          "description": "Whether or not to check formatting (but not actually format anything)"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "description": "Show the diff between the local state and the target environment"
+    },
+    {
+      "name": "plan",
+      "description": "Apply local changes to the target environment",
+      "flags": [
+        {
+          "name": "--create-from",
+          "description": "The environment to create the target environment from if it doesn't exist. Default: prod",
+          "takesValue": true
+        },
+        {
+          "name": "--skip-tests",
+          "description": "Skip tests prior to generating the plan if they are defined"
+        },
+        {
+          "name": "--restate-model",
+          "description": "Restate data for specified models and models downstream from the one specified",
+          "takesValue": true
+        },
+        {
+          "name": "--no-gaps",
+          "description": "Ensure that new snapshots have no data gaps when comparing to existing snapshots"
+        },
+        {
+          "name": "--skip-backfill",
+          "description": "Skip the backfill step and only create a virtual update for the plan"
+        },
+        {
+          "name": "--empty-backfill",
+          "description": "Produce empty backfill"
+        },
+        {
+          "name": "--forward-only",
+          "description": "Create a plan for forward-only changes"
+        },
+        {
+          "name": "--allow-destructive-model",
+          "description": "Allow destructive forward-only changes to models whose names match the expression",
+          "takesValue": true
+        },
+        {
+          "name": "--effective-from",
+          "description": "The effective date from which to apply forward-only changes on production",
+          "takesValue": true
+        },
+        {
+          "name": "--no-prompts",
+          "description": "Disable interactive prompts for the backfill time range"
+        },
+        {
+          "name": "--auto-apply",
+          "description": "Automatically apply the new plan after creation"
+        },
+        {
+          "name": "--no-auto-categorization",
+          "description": "Disable automatic change categorization"
+        },
+        {
+          "name": "--include-unmodified",
+          "description": "Include unmodified models in the target environment"
+        },
+        {
+          "name": "--select-model",
+          "description": "Select specific model changes that should be included in the plan",
+          "takesValue": true
+        },
+        {
+          "name": "--backfill-model",
+          "description": "Backfill only the models whose names match the expression",
+          "takesValue": true
+        },
+        {
+          "name": "--no-diff",
+          "description": "Hide text differences for changed models"
+        },
+        {
+          "name": "--run",
+          "description": "Run latest intervals as part of the plan application (prod environment only)"
+        },
+        {
+          "name": "--enable-preview",
+          "description": "Enable preview for forward-only models when targeting a development environment"
+        },
+        {
+          "name": "--verbose",
+          "description": "Enable verbose output"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Evaluate missing intervals for the target environment",
+      "flags": [
+        {
+          "name": "--start",
+          "description": "Start time for the run",
+          "takesValue": true
+        },
+        {
+          "name": "--end",
+          "description": "End time for the run",
+          "takesValue": true
+        },
+        {
+          "name": "--skip-janitor",
+          "description": "Skip the janitor task"
+        },
+        {
+          "name": "--ignore-cron",
+          "description": "Run for all missing intervals, ignoring individual cron schedules"
+        },
+        {
+          "name": "--select-model",
+          "description": "Select specific models to run. Note: this always includes upstream dependencies",
+          "takesValue": true
+        },
+        {
+          "name": "--exit-on-env-update",
+          "description": "Exit with specified code if the run is interrupted by an update to the target environment",
+          "takesValue": true
+        },
+        {
+          "name": "--no-auto-upstream",
+          "description": "Do not automatically include upstream models. Only applicable when --select-model is used"
+        }
+      ]
+    },
+    {
+      "name": "invalidate",
+      "description": "Invalidate the target environment, forcing its removal during the next run of the janitor process",
+      "flags": [
+        {
+          "name": "--sync",
+          "description": "Wait for the environment to be deleted before returning",
+          "shorthand": "-s"
+        }
+      ]
+    },
+    {
+      "name": "janitor",
+      "description": "Run the janitor process on-demand",
+      "flags": [
+        {
+          "name": "--ignore-ttl",
+          "description": "Cleanup snapshots that are not referenced in any environment, regardless of when they're set to expire"
+        }
+      ]
+    },
+    {
+      "name": "dag",
+      "description": "Render the DAG as an html file",
+      "flags": [
+        {
+          "name": "--select-model",
+          "description": "Select specific models to include in the dag",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "create_test",
+      "description": "Generate a unit test fixture for a given model",
+      "flags": [
+        {
+          "name": "--query",
+          "description": "Queries that will be used to generate data for the model's dependencies",
+          "shorthand": "-q",
+          "takesValue": true
+        },
+        {
+          "name": "--overwrite",
+          "description": "When true, the fixture file will be overwritten in case it already exists",
+          "shorthand": "-o"
+        },
+        {
+          "name": "--var",
+          "description": "Key-value pairs that will define variables needed by the model",
+          "shorthand": "-v",
+          "takesValue": true
+        },
+        {
+          "name": "--path",
+          "description": "The file path corresponding to the fixture, relative to the test directory",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--name",
+          "description": "The name of the test that will be created",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--include-ctes",
+          "description": "When true, CTE fixtures will also be generated"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Run model unit tests",
+      "flags": [
+        {
+          "name": "--match-pattern",
+          "description": "Only run tests matching pattern",
+          "shorthand": "-k",
+          "takesValue": true
+        },
+        {
+          "name": "--verbose",
+          "description": "Enable verbose output"
+        },
+        {
+          "name": "--preserve-fixtures",
+          "description": "Preserve the fixture tables in the testing database, useful for debugging"
+        }
+      ]
+    },
+    {
+      "name": "audit",
+      "description": "Run audits for the target ",
+      "flags": [
+        {
+          "name": "--model",
+          "description": "A model to audit",
+          "takesValue": true
+        },
+        {
+          "name": "--start",
+          "description": "Start time for the audit",
+          "takesValue": true
+        },
+        {
+          "name": "--end",
+          "description": "End time for the audit",
+          "takesValue": true
+        },
+        {
+          "name": "--execution-time",
+          "description": "Execution time for the audit",
+          "takesValue": true
+        }
+      ]
+    },
+    {
+      "name": "ui",
+      "description": "Start a browser-based SQLMesh UI",
+      "flags": [
+        {
+          "name": "--host",
+          "description": "Bind socket to this host",
+          "takesValue": true
+        },
+        {
+          "name": "--port",
+          "description": "Bind socket to this port",
+          "takesValue": true
+        },
+        {
+          "name": "--mode",
+          "description": "Mode to start the UI in",
+          "takesValue": true,
+          "values": [
+            "ide",
+            "catalog",
+            "docs",
+            "plan"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "migrate",
+      "description": "Migrate SQLMesh to the current running version"
+    },
+    {
+      "name": "rollback",
+      "description": "Rollback SQLMesh to the previous migration"
+    },
+    {
+      "name": "create_external_models",
+      "description": "Create a schema file containing external model schemas",
+      "flags": [
+        {
+          "name": "--strict",
+          "description": "Raise an error if the external model is missing in the database"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--paths",
+      "description": "Paths to SQLMesh project files",
+      "takesValue": true
+    },
+    {
+      "name": "--config",
+      "description": "Path to config file",
+      "takesValue": true
+    },
+    {
+      "name": "--gateway",
+      "description": "The name of the gateway",
+      "takesValue": true
+    },
+    {
+      "name": "--ignore-warnings",
+      "description": "Ignore warnings"
+    },
+    {
+      "name": "--debug",
+      "description": "Enable debug mode"
+    },
+    {
+      "name": "--log-to-stdout",
+      "description": "Display logs in stdout"
+    },
+    {
+      "name": "--log-file-dir",
+      "description": "The directory to write log files to",
+      "takesValue": true
+    }
+  ]
+}

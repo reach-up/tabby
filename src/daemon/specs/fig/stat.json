@@ -1,0 +1,48 @@
+{
+  "name": "stat",
+  "description": "Display file status",
+  "flags": [
+    {
+      "name": "-F",
+      "description": "As in  display a slash ('/') immediately after each pathname that is a directory, an asterisk ('*') after each that is executable, an at sign ('@') after each symbolic link, a percent sign ('%') af..."
+    },
+    {
+      "name": "-L",
+      "description": "Use instead of . The information reported by stat will refer to the target of file, if file is a symbolic link, and not to file itself.  If the link is broken or the target does not exist, fall bac..."
+    },
+    {
+      "name": "-f",
+      "description": "Display information using the specified format; similar to formats in that they start with %, are then followed by a sequence of formatting characters, and end in a character that selects the field...",
+      "takesValue": true
+    },
+    {
+      "name": "-l",
+      "description": "Display output in 'ls -lT' format"
+    },
+    {
+      "name": "-n",
+      "description": "Do not force a newline to appear at the end of each piece of output"
+    },
+    {
+      "name": "-q",
+      "description": "Suppress failure messages if calls to or fail. When run as 'readlink', error messages are automatically suppressed"
+    },
+    {
+      "name": "-r",
+      "description": "Display raw information. That is, for all the fields in the stat structure, display the raw, numerical value (for example, times in seconds since the epoch, etc.)"
+    },
+    {
+      "name": "-s",
+      "description": "Display information in 'shell output' format, suitable for initializing variables"
+    },
+    {
+      "name": "-t",
+      "description": "Display timestamps using the specified format. This format is passed directly to ",
+      "takesValue": true
+    },
+    {
+      "name": "-x",
+      "description": "Display information in a more verbose way as known from some Linux distributions"
+    }
+  ]
+}

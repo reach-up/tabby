@@ -1,0 +1,162 @@
+{
+  "name": "awsume",
+  "description": "Awsume",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for awsume",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Display the current version of awsume",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--output-profile",
+      "description": "A profile to output credentials to",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--clean",
+      "description": "Clean expired output profiles"
+    },
+    {
+      "name": "--refresh",
+      "description": "Force refresh credentials",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--show-commands",
+      "description": "Show the commands to set the credentials",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--unset",
+      "description": "Unset your aws environment variables",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--auto-refresh",
+      "description": "Auto refresh credentials",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--kill-refresher",
+      "description": "Kill autoawsume",
+      "shorthand": "-k"
+    },
+    {
+      "name": "--list-profiles",
+      "description": "List profiles, \"more\" for detail (slow)",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--refresh-autocomplete",
+      "description": "Refresh all plugin autocomplete profiles"
+    },
+    {
+      "name": "--role-arn",
+      "description": "Role ARN or <partition>:<account_id>:<role_name>",
+      "takesValue": true
+    },
+    {
+      "name": "--principal-arn",
+      "description": "Principal ARN or <partition>:<account_id>:<provider_name>",
+      "takesValue": true
+    },
+    {
+      "name": "--source-profile",
+      "description": "Source_profile to ",
+      "takesValue": true
+    },
+    {
+      "name": "--external-id",
+      "description": "External ID to pass to the assume_role",
+      "takesValue": true
+    },
+    {
+      "name": "--mfa-token",
+      "description": "Your mfa token",
+      "takesValue": true
+    },
+    {
+      "name": "--region",
+      "description": "The region you want to awsume into",
+      "takesValue": true
+    },
+    {
+      "name": "--session-name",
+      "description": "Set a custom role session name",
+      "takesValue": true
+    },
+    {
+      "name": "--role-duration",
+      "description": "Seconds to get role creds for",
+      "takesValue": true
+    },
+    {
+      "name": "--with-saml",
+      "description": "Use saml (requires plugin)"
+    },
+    {
+      "name": "--with-web-identity",
+      "description": "Use web identity (requires plugin)"
+    },
+    {
+      "name": "--json",
+      "description": "Use json credentials",
+      "takesValue": true
+    },
+    {
+      "name": "--credentials-file",
+      "description": "Target a shared credentials file",
+      "takesValue": true
+    },
+    {
+      "name": "--config-file",
+      "description": "Target a config file",
+      "takesValue": true
+    },
+    {
+      "name": "--config",
+      "description": "Configure awsume",
+      "takesValue": true
+    },
+    {
+      "name": "--list-plugins",
+      "description": "List installed plugins"
+    },
+    {
+      "name": "--info",
+      "description": "Print any info logs to stderr"
+    },
+    {
+      "name": "--debug",
+      "description": "Print any debug logs to stderr"
+    },
+    {
+      "name": "--console",
+      "description": "Open AWS console",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--console-link",
+      "description": "Get a sign-on url",
+      "shorthand": "-cl"
+    },
+    {
+      "name": "--console-service",
+      "description": "Open the console to a specific service",
+      "shorthand": "-cs",
+      "takesValue": true
+    },
+    {
+      "name": "-cls",
+      "description": "Get a sign-on url to a specific service",
+      "takesValue": true
+    }
+  ]
+}

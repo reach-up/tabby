@@ -1,0 +1,168 @@
+{
+  "name": "googler",
+  "description": "Google from the command-line",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show this help message and exit",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--start",
+      "description": "Start at the Nth result",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--count",
+      "description": "Show N results",
+      "shorthand": "-n",
+      "takesValue": true
+    },
+    {
+      "name": "--news",
+      "description": "Show results from news section",
+      "shorthand": "-N"
+    },
+    {
+      "name": "--videos",
+      "description": "Show results from videos section",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--tld",
+      "description": "Country-specific search with top-level domain .TLD, e.g., 'in' for India",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--lang",
+      "description": "Display in language",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--geoloc",
+      "description": "Country-specific geolocation search with country code CC, e.g. 'in' for India",
+      "shorthand": "-g",
+      "takesValue": true
+    },
+    {
+      "name": "--exact",
+      "description": "Disable automatic spelling correction",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--colorize",
+      "description": "Whether to colorize output which enables color when stdout is a tty device",
+      "takesValue": true,
+      "values": [
+        "auto",
+        "always",
+        "never"
+      ]
+    },
+    {
+      "name": "--nocolor",
+      "description": "Equivalent to --colorize=never",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--colors",
+      "description": "Set output colors",
+      "takesValue": true
+    },
+    {
+      "name": "--first",
+      "description": "Open the first result in web browser and exit",
+      "shorthand": "-j"
+    },
+    {
+      "name": "--time",
+      "description": "Time limit search [h5 (5 hrs), d5 (5 days), w5 (5 weeks), m5 (5 months), y5 (5 years)",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--from",
+      "description": "Starting date/month/year of date range. Can be used in conjunction with --to and overrides -t, --time",
+      "takesValue": true
+    },
+    {
+      "name": "--to",
+      "description": "Ending date/month/year of date range",
+      "takesValue": true
+    },
+    {
+      "name": "--site",
+      "description": "Search a site using Google",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--exclude",
+      "description": "Exclude site from results",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--unfilter",
+      "description": "Do not omit similar results"
+    },
+    {
+      "name": "--proxy",
+      "description": "Tunnel traffic through an HTTP proxy",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--notweak",
+      "description": "Disable TCP optimizations and forced TLS 1.2"
+    },
+    {
+      "name": "--json",
+      "description": "Output in JSON format; implies --noprompt"
+    },
+    {
+      "name": "--url-handler",
+      "description": "Custom script or cli utility to open results",
+      "takesValue": true
+    },
+    {
+      "name": "--show-browser-logs",
+      "description": "Do not suppress browser output (stdout and stderr)"
+    },
+    {
+      "name": "--np",
+      "description": "Search and exit, do not prompt"
+    },
+    {
+      "name": "--ipv4",
+      "description": "Only connect over IPv4 (by default, IPv4 is preferred but IPv6 is used as a fallback)",
+      "shorthand": "-4"
+    },
+    {
+      "name": "--ipv6",
+      "description": "Only connect over IPv6",
+      "shorthand": "-6"
+    },
+    {
+      "name": "--upgrade",
+      "description": "Perform in-place self-upgrade",
+      "shorthand": "-u"
+    },
+    {
+      "name": "--include-git",
+      "description": "When used with --upgrade, get latest git master"
+    },
+    {
+      "name": "--version",
+      "description": "Show program's version number and exit",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--debug",
+      "description": "Enable debugging",
+      "shorthand": "-d"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "name": "mvn",
+  "description": "Maven - a Java based project management and comprehension tool",
+  "flags": [
+    {
+      "name": "--also-make",
+      "description": "Also build projects required by project list",
+      "shorthand": "-am"
+    },
+    {
+      "name": "--also-make-dependents",
+      "description": "Also build projects that depend on projects in the project list",
+      "shorthand": "-amd"
+    },
+    {
+      "name": "--batch-mode",
+      "description": "Run in non-interactive (batch)",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--builder",
+      "description": "Specify the build strategy to use",
+      "shorthand": "-b",
+      "takesValue": true
+    },
+    {
+      "name": "--strict-checksums",
+      "description": "Fail if checksums do not match",
+      "shorthand": "-C"
+    },
+    {
+      "name": "--lax-checksums",
+      "description": "Warn if checksums do not match",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--color",
+      "description": "Specify the color mode of the output",
+      "takesValue": true,
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    {
+      "name": "--check-plugin-updates",
+      "description": "Ineffective. Only kept for backward compatibility",
+      "shorthand": "-cpu"
+    },
+    {
+      "name": "--define",
+      "description": "Define a system property",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--errors",
+      "description": "Produce execution error messages",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--encrypt-master-password",
+      "description": "Encrypt the master security password",
+      "shorthand": "-emp",
+      "takesValue": true
+    },
+    {
+      "name": "--encrypt-password",
+      "description": "Encrypt the server password",
+      "shorthand": "-ep",
+      "takesValue": true
+    },
+    {
+      "name": "--file",
+      "description": "Force the use of an alternate POM file (or directory with pom.xml)",
+      "shorthand": "-f",
+      "takesValue": true
+    },
+    {
+      "name": "--fail-at-end",
+      "description": "Only fail the build afterwards; allow all non-impacted builds to continue",
+      "shorthand": "-fae"
+    },
+    {
+      "name": "--fail-fast",
+      "description": "Stop at first failure in reactorized builds",
+      "shorthand": "-ff"
+    },
+    {
+      "name": "--fail-never",
+      "description": "Never fail the build, regardless of project result",
+      "shorthand": "-fn"
+    },
+    {
+      "name": "--global-settings",
+      "description": "Specify the global settings file to use",
+      "shorthand": "-gs",
+      "takesValue": true
+    },
+    {
+      "name": "--global-toolchains",
+      "description": "Specify the global toolchains file to use",
+      "shorthand": "-gt",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--log-file",
+      "description": "Specify the file to log to",
+      "shorthand": "-l",
+      "takesValue": true
+    },
+    {
+      "name": "--legacy-local-repository",
+      "description": "Use the Maven2 legacy local repository behaviour",
+      "shorthand": "-llr"
+    },
+    {
+      "name": "--non-recursive",
+      "description": "Do not recurse into sub-projects",
+      "shorthand": "-N"
+    },
+    {
+      "name": "--no-plugin-registry",
+      "description": "Ineffective. Only kept for backward compatibility",
+      "shorthand": "-npr"
+    },
+    {
+      "name": "--no-plugin-updates",
+      "description": "Ineffective. Only kept for backward compatibility",
+      "shorthand": "-npu"
+    },
+    {
+      "name": "--no-snapshot-updates",
+      "description": "Suppress SNAPSHOT updates",
+      "shorthand": "-nsu"
+    },
+    {
+      "name": "--no-transfer-progress",
+      "description": "Do not display transfer progress when downloading or uploading",
+      "shorthand": "-ntp"
+    },
+    {
+      "name": "--offline",
+      "description": "Work offline",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--activate-profiles",
+      "description": "Activate the specified profiles (comma delimited)",
+      "shorthand": "-P",
+      "takesValue": true
+    },
+    {
+      "name": "--projects",
+      "description": "Specify the projects to build",
+      "shorthand": "-pl",
+      "takesValue": true
+    },
+    {
+      "name": "--quiet",
+      "description": "Quiet output - only shows errors",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--resume-from",
+      "description": "Resume from the specified project",
+      "shorthand": "-rf",
+      "takesValue": true
+    },
+    {
+      "name": "--settings",
+      "description": "Specify the user settings file to use",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--toolchains",
+      "description": "Specify the toolchains file to use",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--threads",
+      "description": "Specify the number of threads to use",
+      "shorthand": "-T",
+      "takesValue": true
+    },
+    {
+      "name": "--update-snapshots",
+      "description": "Forces a check for missing releases and updated snapshots on remote repositories",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--update-plugins",
+      "description": "Ineffective. Only kept for backward compatibility",
+      "shorthand": "-up"
+    },
+    {
+      "name": "--version",
+      "description": "Display version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--show-version",
+      "description": "Display version information",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--debug",
+      "description": "Produce execution debug output",
+      "shorthand": "-X"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "vale",
+  "description": "A syntax-aware linter for prose built with speed and extensibility in mind",
+  "subcommands": [
+    {
+      "name": "ls-config",
+      "description": "Print the current configuration to stdout"
+    },
+    {
+      "name": "ls-metrics",
+      "description": "Print the given file's internal metrics to stdout"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for vale",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print the current version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--ignore-syntax",
+      "description": "Lint all files line-by-line"
+    },
+    {
+      "name": "--no-exit",
+      "description": "Don't return a nonzero exit code on errors"
+    },
+    {
+      "name": "--no-wrap",
+      "description": "Don't wrap CLI output"
+    },
+    {
+      "name": "--ext",
+      "description": "An extension to associate with stdin",
+      "takesValue": true,
+      "values": [
+        ".md",
+        ".rst",
+        ".adoc",
+        ".html"
+      ]
+    },
+    {
+      "name": "--glob",
+      "description": "A glob pattern",
+      "takesValue": true
+    },
+    {
+      "name": "--minAlertLevel",
+      "description": "The minimum level to display",
+      "takesValue": true,
+      "values": [
+        "suggestion",
+        "warning",
+        "error"
+      ]
+    },
+    {
+      "name": "--output",
+      "description": "The alert output style to use",
+      "takesValue": true,
+      "values": [
+        "line",
+        "JSON"
+      ]
+    },
+    {
+      "name": "--config",
+      "description": "A path to a .vale.ini file",
+      "takesValue": true
+    }
+  ]
+}

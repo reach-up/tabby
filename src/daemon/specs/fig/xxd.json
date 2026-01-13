@@ -1,0 +1,80 @@
+{
+  "name": "xxd",
+  "description": "Make a hexdump or do the reverse",
+  "flags": [
+    {
+      "name": "-help",
+      "description": "Show help for xxd"
+    },
+    {
+      "name": "-autoskip",
+      "description": "Toggle autoskip: A single '*' replaces nul-lines.  Default off"
+    },
+    {
+      "name": "-bits",
+      "description": "Switch to bits (binary digits) dump, rather than hexdump"
+    },
+    {
+      "name": "-cols",
+      "description": "Format <cols> octets per line. Default 16",
+      "takesValue": true
+    },
+    {
+      "name": "-capitalize",
+      "description": "Capitalize variable names in C include file style, when using -i"
+    },
+    {
+      "name": "-EBCDIC",
+      "description": "Change the character encoding in the righthand column from ASCII to EBCDIC"
+    },
+    {
+      "name": "-e",
+      "description": "Switch to little-endian hexdump"
+    },
+    {
+      "name": "-groupsize",
+      "description": "Separate the output of every <bytes> bytes",
+      "takesValue": true
+    },
+    {
+      "name": "-include",
+      "description": "Output in C include file style"
+    },
+    {
+      "name": "-len",
+      "description": "Stop after writing <len> octets",
+      "takesValue": true
+    },
+    {
+      "name": "-name",
+      "description": "Override the variable name output when -i is used",
+      "takesValue": true
+    },
+    {
+      "name": "-o",
+      "description": "Add <offset> to the displayed file position",
+      "takesValue": true
+    },
+    {
+      "name": "-postscript",
+      "description": "Output in postscript continuous hexdump style"
+    },
+    {
+      "name": "-revert",
+      "description": "Reverse operation: convert (or patch) hexdump into binary"
+    },
+    {
+      "name": "-seek",
+      "description": "When used after -r: revert with <offset> added to file positions found in hexdump",
+      "takesValue": true
+    },
+    {
+      "name": "-u",
+      "description": "Use upper case hex letters. Default is lower case"
+    },
+    {
+      "name": "-version",
+      "description": "Show version string"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "name": "wget",
+  "description": "A non-interactive network retriever",
+  "flags": [
+    {
+      "name": "--version",
+      "description": "Display the version of Wget and exit",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--help",
+      "description": "Print this help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--background",
+      "description": "Go to background after startup",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--execute=COMMAND",
+      "description": "Execute a `.wgetrc'-style command",
+      "shorthand": "-e"
+    },
+    {
+      "name": "--output-file=FILE",
+      "description": "Log messages to FILE",
+      "shorthand": "-o"
+    },
+    {
+      "name": "--append-output=FILE",
+      "description": "Append messages to FILE",
+      "shorthand": "-a"
+    },
+    {
+      "name": "--quiet",
+      "description": "Quiet (no output)",
+      "shorthand": "-q"
+    },
+    {
+      "name": "--verbose",
+      "description": "Be verbose (this is the default)",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--no-verbose",
+      "description": "Turn off verboseness, without being quiet",
+      "shorthand": "-nv"
+    },
+    {
+      "name": "--report-speed=TYPE",
+      "description": "Output bandwidth as TYPE.  TYPE can be bits"
+    },
+    {
+      "name": "--input-file=FILE",
+      "description": "Download URLs found in local or external FILE",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--force-html",
+      "description": "Treat input file as HTML",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--base=URL",
+      "description": "Resolves HTML input-file links (-i -F) relative to URL",
+      "shorthand": "-B"
+    },
+    {
+      "name": "--config=FILE",
+      "description": "Specify config file to use"
+    },
+    {
+      "name": "--no-config",
+      "description": "Do not read any config file"
+    },
+    {
+      "name": "--rejected-log=FILE",
+      "description": "Log reasons for URL rejection to FILE"
+    },
+    {
+      "name": "--tries=NUMBER",
+      "description": "Set number of retries to NUMBER (0 unlimits)",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--retry-connrefused",
+      "description": "Retry even if connection is refused"
+    },
+    {
+      "name": "--retry-on-http-error",
+      "description": "Comma-separated list of HTTP errors to retry"
+    },
+    {
+      "name": "--output-document=FILE",
+      "description": "Write documents to FILE",
+      "shorthand": "-O"
+    },
+    {
+      "name": "--no-clobber",
+      "description": "Skip downloads that would download to existing files (overwriting them)",
+      "shorthand": "-nc"
+    },
+    {
+      "name": "--no-netrc",
+      "description": "Don't try to obtain credentials from .netrc"
+    },
+    {
+      "name": "--continue",
+      "description": "Resume getting a partially-downloaded file",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--start-pos=OFFSET",
+      "description": "Start downloading from zero-based position OFFSET"
+    },
+    {
+      "name": "--progress=TYPE",
+      "description": "Select progress gauge type"
+    },
+    {
+      "name": "--show-progress",
+      "description": "Display the progress bar in any verbosity mode"
+    },
+    {
+      "name": "--timestamping",
+      "description": "Don't re-retrieve files unless newer than local",
+      "shorthand": "-N"
+    },
+    {
+      "name": "--server-response",
+      "description": "Print server response",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--spider",
+      "description": "Don't download anything"
+    },
+    {
+      "name": "--timeout=SECONDS",
+      "description": "Set all timeout values to SECONDS",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--dns-timeout=SECS",
+      "description": "Set the DNS lookup timeout to SECS"
+    },
+    {
+      "name": "--connect-timeout=SECS",
+      "description": "Set the connect timeout to SECS"
+    },
+    {
+      "name": "--read-timeout=SECS",
+      "description": "Set the read timeout to SECS"
+    },
+    {
+      "name": "--wait=SECONDS",
+      "description": "Wait SECONDS between retrievals",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--waitretry=SECONDS",
+      "description": "Wait 1..SECONDS between retries of a retrieval"
+    },
+    {
+      "name": "--random-wait",
+      "description": "Wait from 0.5*WAIT*WAIT secs between retrievals"
+    },
+    {
+      "name": "--no-proxy",
+      "description": "Explicitly turn off proxy"
+    },
+    {
+      "name": "--quota=NUMBER",
+      "description": "Set retrieval quota to NUMBER",
+      "shorthand": "-Q"
+    },
+    {
+      "name": "--bind-address=ADDRESS",
+      "description": "Bind to ADDRESS (hostname or IP) on local host"
+    },
+    {
+      "name": "--limit-rate=RATE",
+      "description": "Limit download rate to RATE"
+    },
+    {
+      "name": "--no-dns-cache",
+      "description": "Disable caching DNS lookups"
+    },
+    {
+      "name": "--restrict-file-names=OS",
+      "description": "Restrict chars in file names to ones OS allows"
+    },
+    {
+      "name": "--ignore-case",
+      "description": "Ignore case when matching files/directories"
+    },
+    {
+      "name": "--inet4-only",
+      "description": "Connect only to IPv4 addresses",
+      "shorthand": "-4"
+    },
+    {
+      "name": "--inet6-only",
+      "description": "Connect only to IPv6 addresses",
+      "shorthand": "-6"
+    },
+    {
+      "name": "--user=USER",
+      "description": "Set both ftp and http user to USER"
+    },
+    {
+      "name": "--password=PASS",
+      "description": "Set both ftp and http password to PASS"
+    },
+    {
+      "name": "--ask-password",
+      "description": "Prompt for passwords"
+    },
+    {
+      "name": "--no-iri",
+      "description": "Turn off IRI support"
+    },
+    {
+      "name": "--local-encoding=ENC",
+      "description": "Use ENC as the local encoding for IRIs"
+    },
+    {
+      "name": "--remote-encoding=ENC",
+      "description": "Use ENC as the default remote encoding"
+    },
+    {
+      "name": "--unlink",
+      "description": "Remove file before clobber"
+    },
+    {
+      "name": "--xattr",
+      "description": "Turn on storage of metadata in extended file attributes"
+    },
+    {
+      "name": "--no-directories",
+      "description": "Don't create directories",
+      "shorthand": "-nd"
+    },
+    {
+      "name": "--force-directories",
+      "description": "Force creation of directories",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--no-host-directories",
+      "description": "Don't create host directories",
+      "shorthand": "-nH"
+    },
+    {
+      "name": "--protocol-directories",
+      "description": "Use protocol name in directories"
+    },
+    {
+      "name": "--directory-prefix=PREFIX",
+      "description": "Save files to PREFIX/",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--cut-dirs=NUMBER",
+      "description": "Ignore NUMBER remote directory components"
+    },
+    {
+      "name": "--http-user=USER",
+      "description": "Set http user to USER"
+    },
+    {
+      "name": "--http-password=PASS",
+      "description": "Set http password to PASS"
+    },
+    {
+      "name": "--no-cache",
+      "description": "Disallow server-cached data"
+    },
+    {
+      "name": "--adjust-extension",
+      "description": "Save HTML/CSS documents with proper extensions",
+      "shorthand": "-E"
+    },
+    {
+      "name": "--ignore-length",
+      "description": "Ignore 'Content-Length' header field"
+    },
+    {
+      "name": "--header=STRING",
+      "description": "Insert STRING among the headers"
+    },
+    {
+      "name": "--compression=TYPE",
+      "description": "Choose compression, one of auto, gzip and none. (default: none)"
+    },
+    {
+      "name": "--max-redirect",
+      "description": "Maximum redirections allowed per page"
+    },
+    {
+      "name": "--proxy-user=USER",
+      "description": "Set USER as proxy username"
+    },
+    {
+      "name": "--proxy-password=PASS",
+      "description": "Set PASS as proxy password"
+    },
+    {
+      "name": "--referer=URL",
+      "description": "Include 'Referer: URL' header in HTTP request"
+    },
+    {
+      "name": "--save-headers",
+      "description": "Save the HTTP headers to file"
+    },
+    {
+      "name": "--user-agent=AGENT",
+      "description": "Identify as AGENT instead of Wget/VERSION",
+      "shorthand": "-U"
+    },
+    {
+      "name": "--no-http-keep-alive",
+      "description": "Disable HTTP keep-alive (persistent connections)"
+    },
+    {
+      "name": "--no-cookies",
+      "description": "Don't use cookies"
+    },
+    {
+      "name": "--load-cookies=FILE",
+      "description": "Load cookies from FILE before session"
+    },
+    {
+      "name": "--save-cookies=FILE",
+      "description": "Save cookies to FILE after session"
+    },
+    {
+      "name": "--keep-session-cookies",
+      "description": "Load and save session (non-permanent) cookies"
+    },
+    {
+      "name": "--post-data=STRING",
+      "description": "Use the POST method; send STRING as the data"
+    },
+    {
+      "name": "--post-file=FILE",
+      "description": "Use the POST method; send contents of FILE"
+    },
+    {
+      "name": "--method=HTTPMethod",
+      "description": "Use method \"HTTPMethod\" in the request"
+    },
+    {
+      "name": "--body-data=STRING",
+      "description": "Send STRING as data. --method MUST be set"
+    },
+    {
+      "name": "--body-file=FILE",
+      "description": "Send contents of FILE. --method MUST be set"
+    },
+    {
+      "name": "--content-on-error",
+      "description": "Output the received content on server errors"
+    },
+    {
+      "name": "--secure-protocol=PR",
+      "description": "Choose secure protocol, one of auto, SSLv2,"
+    },
+    {
+      "name": "--https-only",
+      "description": "Only follow secure HTTPS links"
+    },
+    {
+      "name": "--no-check-certificate",
+      "description": "Don't validate the server's certificate"
+    },
+    {
+      "name": "--certificate=FILE",
+      "description": "Client certificate file"
+    },
+    {
+      "name": "--certificate-type=TYPE",
+      "description": "Client certificate type, PEM or DER"
+    },
+    {
+      "name": "--private-key=FILE",
+      "description": "Private key file"
+    },
+    {
+      "name": "--private-key-type=TYPE",
+      "description": "Private key type, PEM or DER"
+    },
+    {
+      "name": "--ca-certificate=FILE",
+      "description": "File with the bundle of CAs"
+    },
+    {
+      "name": "--ca-directory=DIR",
+      "description": "Directory where hash list of CAs is stored"
+    },
+    {
+      "name": "--crl-file=FILE",
+      "description": "File with bundle of CRLs"
+    },
+    {
+      "name": "--ciphers=STR",
+      "description": "Set the priority string (GnuTLS) or cipher list string (OpenSSL) directly"
+    },
+    {
+      "name": "--recursive",
+      "description": "Specify recursive download",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--level=NUMBER",
+      "description": "Maximum recursion depth (inf or 0 for infinite)",
+      "shorthand": "-l"
+    },
+    {
+      "name": "--delete-after",
+      "description": "Delete files locally after downloading them"
+    },
+    {
+      "name": "--convert-links",
+      "description": "Make links in downloaded HTML or CSS point to local files",
+      "shorthand": "-k"
+    },
+    {
+      "name": "--backup-converted",
+      "description": "Before converting file X, back up as X.orig",
+      "shorthand": "-K"
+    },
+    {
+      "name": "--mirror",
+      "description": "Shortcut for -N -r -l inf --no-remove-listing",
+      "shorthand": "-m"
+    },
+    {
+      "name": "--page-requisites",
+      "description": "Get all images, etc. needed to display HTML page",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--accept=LIST",
+      "description": "Comma-separated list of accepted extensions",
+      "shorthand": "-A"
+    },
+    {
+      "name": "--reject=LIST",
+      "description": "Comma-separated list of rejected extensions",
+      "shorthand": "-R"
+    },
+    {
+      "name": "--accept-regex=REGEX",
+      "description": "Regex matching accepted URLs"
+    },
+    {
+      "name": "--reject-regex=REGEX",
+      "description": "Regex matching rejected URLs"
+    },
+    {
+      "name": "--regex-type=TYPE",
+      "description": "Regex type (posix)"
+    },
+    {
+      "name": "--domains=LIST",
+      "description": "Comma-separated list of accepted domains",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--exclude-domains=LIST",
+      "description": "Comma-separated list of rejected domains"
+    },
+    {
+      "name": "--follow-ftp",
+      "description": "Follow FTP links from HTML documents"
+    },
+    {
+      "name": "--follow-tags=LIST",
+      "description": "Comma-separated list of followed HTML tags"
+    },
+    {
+      "name": "--ignore-tags=LIST",
+      "description": "Comma-separated list of ignored HTML tags"
+    },
+    {
+      "name": "--span-hosts",
+      "description": "Go to foreign hosts when recursive",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--relative",
+      "description": "Follow relative links only",
+      "shorthand": "-L"
+    },
+    {
+      "name": "--include-directories=LIST",
+      "description": "List of allowed directories",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--exclude-directories=LIST",
+      "description": "List of excluded directories",
+      "shorthand": "-X"
+    },
+    {
+      "name": "--no-parent",
+      "description": "Don't ascend to the parent directory",
+      "shorthand": "-np"
+    }
+  ]
+}

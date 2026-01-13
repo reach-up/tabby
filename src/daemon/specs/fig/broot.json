@@ -1,0 +1,199 @@
+{
+  "name": "broot",
+  "description": "Broot lets you explore file hierarchies with a tree-like view, manipulate files, launch actions, and define your own shortcuts. broot is best launched as br: this shell function gives you access to...",
+  "flags": [
+    {
+      "name": "--dates",
+      "description": "Show the last modified date of files and directories",
+      "shorthand": "-d"
+    },
+    {
+      "name": "--no-dates",
+      "description": "Don't show the last modified date",
+      "shorthand": "-D"
+    },
+    {
+      "name": "--only-folders",
+      "description": "Only show folders",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--no-only-folders",
+      "description": "Show folders and files alike",
+      "shorthand": "-F"
+    },
+    {
+      "name": "--show-root-fs",
+      "description": "Show filesystem info on top"
+    },
+    {
+      "name": "--show-git-info",
+      "description": "Show git statuses on files and stats of repository",
+      "shorthand": "-g"
+    },
+    {
+      "name": "--no-show-git-info",
+      "description": "Don't show git statuses on files nor stats",
+      "shorthand": "-G"
+    },
+    {
+      "name": "--git-status",
+      "description": "Only show files having an interesting git status, including hidden ones"
+    },
+    {
+      "name": "--hidden",
+      "description": "Show hidden files",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--no-hidden",
+      "description": "Don't show hidden files",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--show-gitignored",
+      "description": "Show files which should be ignored according to git",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--no-show-gitignored",
+      "description": "Don't show gitignored files",
+      "shorthand": "-I"
+    },
+    {
+      "name": "--permissions",
+      "description": "Show permissions with owner and group",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--no-permissions",
+      "description": "Don't show permissions",
+      "shorthand": "-P"
+    },
+    {
+      "name": "--sizes",
+      "description": "Show the sizes of files and directories. When this mode is on, children aren't shown so that the biggest entries at the selected level can be sorted first",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--no-sizes",
+      "description": "Don't show sizes",
+      "shorthand": "-S"
+    },
+    {
+      "name": "--sort-by-count",
+      "description": "Sort by count (only show one level of the tree)"
+    },
+    {
+      "name": "--sort-by-date",
+      "description": "Sort by date (only show one level of the tree)"
+    },
+    {
+      "name": "--sort-by-size",
+      "description": "Sort by size (only show one level of the tree)"
+    },
+    {
+      "name": "--whale-spotting",
+      "description": "Sort by size, show ignored and hidden files",
+      "shorthand": "-w"
+    },
+    {
+      "name": "--no-sort",
+      "description": "Don't sort"
+    },
+    {
+      "name": "--trim-root",
+      "description": "Trim the root: remove elements which would exceed the screen size. This removes the scrollbar",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--no-trim-root",
+      "description": "Don't trim the root (still trim the deeper levels). A scrollbar may be used when there are too many elements to show on screen",
+      "shorthand": "-T"
+    },
+    {
+      "name": "--install",
+      "description": "Install or reinstall the br shell function"
+    },
+    {
+      "name": "--get-root",
+      "description": "Ask for the current root of the remote broot"
+    },
+    {
+      "name": "--color",
+      "description": "Controls styling of the output (default: auto). If set to auto, all styling is removed when output is piped",
+      "takesValue": true,
+      "values": [
+        "yes",
+        "no",
+        "auto"
+      ]
+    },
+    {
+      "name": "--help",
+      "description": "Prints a help page, with more or less the same content as this man page"
+    },
+    {
+      "name": "--version",
+      "description": "Prints the version of broot",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--outcmd",
+      "description": "Where to write a command if broot produces one",
+      "takesValue": true
+    },
+    {
+      "name": "--cmd",
+      "description": "Semicolon separated commands to execute on start of broot",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--conf",
+      "description": "Semicolon separated paths to specific config files",
+      "takesValue": true
+    },
+    {
+      "name": "--height",
+      "description": "Height to use if you don't want to fill the screen or for file export (by default the terminal height is used)",
+      "takesValue": true
+    },
+    {
+      "name": "--out",
+      "description": "Where to write the produced path, if any",
+      "shorthand": "-o",
+      "takesValue": true
+    },
+    {
+      "name": "--set-install-state",
+      "description": "Set the installation state. This is mostly useful in installation scripts to override the normal installation process",
+      "takesValue": true,
+      "values": [
+        "undefined",
+        "refused",
+        "installed"
+      ]
+    },
+    {
+      "name": "--print-shell-function",
+      "description": "Print to stdout the br function for the given shell. This can be used in your own installation process overriden the standard one",
+      "takesValue": true,
+      "values": [
+        "bash",
+        "fish",
+        "zsh"
+      ]
+    },
+    {
+      "name": "--listen",
+      "description": "Listen for commands",
+      "takesValue": true
+    },
+    {
+      "name": "--send",
+      "description": "Send commands to a remote broot then quits",
+      "takesValue": true
+    }
+  ]
+}

@@ -1,0 +1,1207 @@
+{
+  "name": "opa",
+  "description": "Open Policy Agent (OPA)",
+  "subcommands": [
+    {
+      "name": "bench",
+      "description": "Benchmark a Rego query",
+      "flags": [
+        {
+          "name": "--benchmem",
+          "description": "Report memory allocations with benchmark results"
+        },
+        {
+          "name": "--bundle",
+          "description": "Set bundle or directory . This flag can be repeated",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--count",
+          "description": "Number of times to repeat each benchmark",
+          "takesValue": true
+        },
+        {
+          "name": "--data",
+          "description": "Set policy or data . This flag can be repeated",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--fail",
+          "description": "Exits with non-zero exit code on undefined/empty result and errors"
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--import",
+          "description": "Set query . This flag can be repeated",
+          "takesValue": true
+        },
+        {
+          "name": "--input",
+          "description": "Set input file path",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--metrics",
+          "description": "Report query performance metrics"
+        },
+        {
+          "name": "--package",
+          "description": "Set query package",
+          "takesValue": true
+        },
+        {
+          "name": "--partial",
+          "description": "Perform partial evaluation",
+          "shorthand": "-p"
+        },
+        {
+          "name": "--schema",
+          "description": "Set schema file path or directory path",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--stdin",
+          "description": "Read query from stdin"
+        },
+        {
+          "name": "--stdin-input",
+          "description": "Read input document from stdin",
+          "shorthand": "-I"
+        },
+        {
+          "name": "--target",
+          "description": "Set the runtime to exercise",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--unknowns",
+          "description": "Set paths to treat as unknown during partial evaluation",
+          "shorthand": "-u",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for bench",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "description": "Build an OPA bundle",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Load paths as bundle files or root directories",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--capabilities",
+          "description": "Set capabilities.json file path",
+          "takesValue": true
+        },
+        {
+          "name": "--claims-file",
+          "description": "Set path of JSON file containing optional claims (see: https://openpolicyagent.org/docs/latest/management/#signature-format)",
+          "takesValue": true
+        },
+        {
+          "name": "--debug",
+          "description": "Enable debug output"
+        },
+        {
+          "name": "--entrypoint",
+          "description": "Set slash separated entrypoint path",
+          "shorthand": "-e",
+          "takesValue": true
+        },
+        {
+          "name": "--exclude-files-verify",
+          "description": "Set file names to exclude during bundle verification",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--optimize",
+          "description": "Set optimization level",
+          "shorthand": "-O",
+          "takesValue": true
+        },
+        {
+          "name": "--output",
+          "description": "Set the output filename",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--revision",
+          "description": "Set output bundle revision",
+          "shorthand": "-r",
+          "takesValue": true
+        },
+        {
+          "name": "--scope",
+          "description": "Scope to use for bundle signature verification",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-alg",
+          "description": "Name of the signing algorithm",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-key",
+          "description": "Set the secret (HMAC) or path of the PEM file containing the private key (RSA and ECDSA)",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-plugin",
+          "description": "Name of the plugin to use for signing/verification (see https://openpolicyagent.org/docs/latest/management/#signature-plugin",
+          "takesValue": true
+        },
+        {
+          "name": "--target",
+          "description": "Set the output bundle target type",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--verification-key",
+          "description": "Set the secret (HMAC) or path of the PEM file containing the public key (RSA and ECDSA)",
+          "takesValue": true
+        },
+        {
+          "name": "--verification-key-id",
+          "description": "Name assigned to the verification key used for bundle verification",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for build",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "description": "Check Rego source files",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Load paths as bundle files or root directories",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--capabilities",
+          "description": "Set capabilities.json file path",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--max-errors",
+          "description": "Set the number of errors to allow before compilation fails early",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--schema",
+          "description": "Set schema file path or directory path",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--strict",
+          "description": "Enable compiler strict mode",
+          "shorthand": "-S"
+        },
+        {
+          "name": "--help",
+          "description": "Help for check",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "completion",
+      "description": "Generate the autocompletion script for the specified shell",
+      "subcommands": [
+        {
+          "name": "bash",
+          "description": "Generate the autocompletion script for bash",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            },
+            {
+              "name": "--help",
+              "description": "Help for bash",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "fish",
+          "description": "Generate the autocompletion script for fish",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            },
+            {
+              "name": "--help",
+              "description": "Help for fish",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "powershell",
+          "description": "Generate the autocompletion script for powershell",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            },
+            {
+              "name": "--help",
+              "description": "Help for powershell",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "zsh",
+          "description": "Generate the autocompletion script for zsh",
+          "flags": [
+            {
+              "name": "--no-descriptions",
+              "description": "Disable completion descriptions"
+            },
+            {
+              "name": "--help",
+              "description": "Help for zsh",
+              "shorthand": "-h"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for completion",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "deps",
+      "description": "Analyze Rego query dependencies",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Set bundle or directory . This flag can be repeated",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--data",
+          "description": "Set policy or data . This flag can be repeated",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for deps",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "eval",
+      "description": "Evaluate a Rego query",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Set bundle or directory . This flag can be repeated",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--capabilities",
+          "description": "Set capabilities.json file path",
+          "takesValue": true
+        },
+        {
+          "name": "--count",
+          "description": "Number of times to repeat each benchmark",
+          "takesValue": true
+        },
+        {
+          "name": "--coverage",
+          "description": "Report coverage"
+        },
+        {
+          "name": "--data",
+          "description": "Set policy or data . This flag can be repeated",
+          "shorthand": "-d",
+          "takesValue": true
+        },
+        {
+          "name": "--disable-early-exit",
+          "description": "Disable 'early exit' optimizations"
+        },
+        {
+          "name": "--disable-indexing",
+          "description": "Disable indexing optimizations"
+        },
+        {
+          "name": "--disable-inlining",
+          "description": "Set paths of documents to exclude from inlining",
+          "takesValue": true
+        },
+        {
+          "name": "--explain",
+          "description": "Enable query explanations",
+          "takesValue": true
+        },
+        {
+          "name": "--fail",
+          "description": "Exits with non-zero exit code on undefined/empty result and errors"
+        },
+        {
+          "name": "--fail-defined",
+          "description": "Exits with non-zero exit code on defined/non-empty result and errors"
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--import",
+          "description": "Set query . This flag can be repeated",
+          "takesValue": true
+        },
+        {
+          "name": "--input",
+          "description": "Set input file path",
+          "shorthand": "-i",
+          "takesValue": true
+        },
+        {
+          "name": "--instrument",
+          "description": "Enable query instrumentation metrics (implies --metrics)"
+        },
+        {
+          "name": "--metrics",
+          "description": "Report query performance metrics"
+        },
+        {
+          "name": "--package",
+          "description": "Set query package",
+          "takesValue": true
+        },
+        {
+          "name": "--partial",
+          "description": "Perform partial evaluation",
+          "shorthand": "-p"
+        },
+        {
+          "name": "--pretty-limit",
+          "description": "Set limit after which pretty output gets truncated",
+          "takesValue": true
+        },
+        {
+          "name": "--profile",
+          "description": "Perform expression profiling"
+        },
+        {
+          "name": "--profile-limit",
+          "description": "Set number of profiling results to show",
+          "takesValue": true
+        },
+        {
+          "name": "--profile-sort",
+          "description": "Set sort order of expression profiler results",
+          "takesValue": true
+        },
+        {
+          "name": "--schema",
+          "description": "Set schema file path or directory path",
+          "shorthand": "-s",
+          "takesValue": true
+        },
+        {
+          "name": "--shallow-inlining",
+          "description": "Disable inlining of rules that depend on unknowns"
+        },
+        {
+          "name": "--stdin",
+          "description": "Read query from stdin"
+        },
+        {
+          "name": "--stdin-input",
+          "description": "Read input document from stdin",
+          "shorthand": "-I"
+        },
+        {
+          "name": "--strict-builtin-errors",
+          "description": "Treat built-in function errors as fatal"
+        },
+        {
+          "name": "--target",
+          "description": "Set the runtime to exercise",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--timeout",
+          "description": "Set eval timeout (default unlimited)",
+          "takesValue": true
+        },
+        {
+          "name": "--unknowns",
+          "description": "Set paths to treat as unknown during partial evaluation",
+          "shorthand": "-u",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for eval",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "exec",
+      "description": "Execute against input files",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Set bundle or directory . This flag can be repeated",
+          "shorthand": "-b",
+          "takesValue": true
+        },
+        {
+          "name": "--config-file",
+          "description": "Set path of configuration file",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--decision",
+          "description": "Set decision to evaluate",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--log-format",
+          "description": "Set log format",
+          "takesValue": true
+        },
+        {
+          "name": "--log-level",
+          "description": "Set log level",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--set",
+          "description": "Override config values on the command line (use commas to specify multiple values)",
+          "takesValue": true
+        },
+        {
+          "name": "--set-file",
+          "description": "Override config values with files on the command line (use commas to specify multiple values)",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for exec",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "fmt",
+      "description": "Format Rego source files",
+      "flags": [
+        {
+          "name": "--diff",
+          "description": "Only display a diff of the changes",
+          "shorthand": "-d"
+        },
+        {
+          "name": "--fail",
+          "description": "Non zero exit code on reformat"
+        },
+        {
+          "name": "--list",
+          "description": "List all files who would change when formatted",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--write",
+          "description": "Overwrite the original source file",
+          "shorthand": "-w"
+        },
+        {
+          "name": "--help",
+          "description": "Help for fmt",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "description": "Inspect OPA ",
+      "flags": [
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for inspect",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "parse",
+      "description": "Parse Rego source file",
+      "flags": [
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for parse",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "description": "Start OPA in interactive or server mode",
+      "flags": [
+        {
+          "name": "--addr",
+          "description": "Set listening address of the server (e.g., [ip]:<port> for TCP, unix://<path> for UNIX domain socket)",
+          "shorthand": "-a",
+          "takesValue": true
+        },
+        {
+          "name": "--authentication",
+          "description": "Set authentication scheme",
+          "takesValue": true
+        },
+        {
+          "name": "--authorization",
+          "description": "Set authorization scheme",
+          "takesValue": true
+        },
+        {
+          "name": "--bundle",
+          "description": "Load paths as bundle files or root directories",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--config-file",
+          "description": "Set path of configuration file",
+          "shorthand": "-c",
+          "takesValue": true
+        },
+        {
+          "name": "--diagnostic-addr",
+          "description": "Set read-only diagnostic listening address of the server for /health and /metric APIs (e.g., [ip]:<port> for TCP, unix://<path> for UNIX domain socket)",
+          "takesValue": true
+        },
+        {
+          "name": "--exclude-files-verify",
+          "description": "Set file names to exclude during bundle verification",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Set shell output format, i.e, pretty, json",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--h2c",
+          "description": "Enable H2C for HTTP listeners"
+        },
+        {
+          "name": "--history",
+          "description": "Set path of history file",
+          "shorthand": "-H",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--log-format",
+          "description": "Set log format",
+          "takesValue": true
+        },
+        {
+          "name": "--log-level",
+          "description": "Set log level",
+          "shorthand": "-l",
+          "takesValue": true
+        },
+        {
+          "name": "--max-errors",
+          "description": "Set the number of errors to allow before compilation fails early",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--min-tls-version",
+          "description": "Set minimum TLS version to be used by OPA's server",
+          "takesValue": true
+        },
+        {
+          "name": "--pprof",
+          "description": "Enables pprof endpoints"
+        },
+        {
+          "name": "--ready-timeout",
+          "description": "Wait (in seconds) for configured plugins before starting server (value <= 0 disables ready check)",
+          "takesValue": true
+        },
+        {
+          "name": "--scope",
+          "description": "Scope to use for bundle signature verification",
+          "takesValue": true
+        },
+        {
+          "name": "--server",
+          "description": "Start the runtime in server mode",
+          "shorthand": "-s"
+        },
+        {
+          "name": "--set",
+          "description": "Override config values on the command line (use commas to specify multiple values)",
+          "takesValue": true
+        },
+        {
+          "name": "--set-file",
+          "description": "Override config values with files on the command line (use commas to specify multiple values)",
+          "takesValue": true
+        },
+        {
+          "name": "--shutdown-grace-period",
+          "description": "Set the time (in seconds) that the server will wait to gracefully shut down",
+          "takesValue": true
+        },
+        {
+          "name": "--shutdown-wait-period",
+          "description": "Set the time (in seconds) that the server will wait before initiating shutdown",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-alg",
+          "description": "Name of the signing algorithm",
+          "takesValue": true
+        },
+        {
+          "name": "--skip-verify",
+          "description": "Disables bundle signature verification"
+        },
+        {
+          "name": "--skip-version-check",
+          "description": "Disables anonymous version reporting (see: https://openpolicyagent.org/docs/latest/privacy)"
+        },
+        {
+          "name": "--tls-ca-cert-file",
+          "description": "Set path of TLS CA cert file",
+          "takesValue": true
+        },
+        {
+          "name": "--tls-cert-file",
+          "description": "Set path of TLS certificate file",
+          "takesValue": true
+        },
+        {
+          "name": "--tls-cert-refresh-period",
+          "description": "Set certificate refresh period",
+          "takesValue": true
+        },
+        {
+          "name": "--tls-private-key-file",
+          "description": "Set path of TLS private key file",
+          "takesValue": true
+        },
+        {
+          "name": "--verification-key",
+          "description": "Set the secret (HMAC) or path of the PEM file containing the public key (RSA and ECDSA)",
+          "takesValue": true
+        },
+        {
+          "name": "--verification-key-id",
+          "description": "Name assigned to the verification key used for bundle verification",
+          "takesValue": true
+        },
+        {
+          "name": "--watch",
+          "description": "Watch command line files for changes",
+          "shorthand": "-w"
+        },
+        {
+          "name": "--help",
+          "description": "Help for run",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "sign",
+      "description": "Generate an OPA bundle signature",
+      "flags": [
+        {
+          "name": "--bundle",
+          "description": "Load paths as bundle files or root directories",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--claims-file",
+          "description": "Set path of JSON file containing optional claims (see: https://openpolicyagent.org/docs/latest/management/#signature-format)",
+          "takesValue": true
+        },
+        {
+          "name": "--output-file-path",
+          "description": "Set the location for the .signatures.json file",
+          "shorthand": "-o",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-alg",
+          "description": "Name of the signing algorithm",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-key",
+          "description": "Set the secret (HMAC) or path of the PEM file containing the private key (RSA and ECDSA)",
+          "takesValue": true
+        },
+        {
+          "name": "--signing-plugin",
+          "description": "Name of the plugin to use for signing/verification (see https://openpolicyagent.org/docs/latest/management/#signature-plugin",
+          "takesValue": true
+        },
+        {
+          "name": "--help",
+          "description": "Help for sign",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Execute Rego test cases",
+      "flags": [
+        {
+          "name": "--bench",
+          "description": "Benchmark the unit tests"
+        },
+        {
+          "name": "--benchmem",
+          "description": "Report memory allocations with benchmark results"
+        },
+        {
+          "name": "--bundle",
+          "description": "Load paths as bundle files or root directories",
+          "shorthand": "-b"
+        },
+        {
+          "name": "--count",
+          "description": "Number of times to repeat each test",
+          "takesValue": true
+        },
+        {
+          "name": "--coverage",
+          "description": "Report coverage (overrides debug tracing)",
+          "shorthand": "-c"
+        },
+        {
+          "name": "--exit-zero-on-skipped",
+          "description": "Skipped tests return status 0",
+          "shorthand": "-z"
+        },
+        {
+          "name": "--explain",
+          "description": "Enable query explanations",
+          "takesValue": true
+        },
+        {
+          "name": "--format",
+          "description": "Set output format",
+          "shorthand": "-f",
+          "takesValue": true
+        },
+        {
+          "name": "--ignore",
+          "description": "Set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)",
+          "takesValue": true
+        },
+        {
+          "name": "--max-errors",
+          "description": "Set the number of errors to allow before compilation fails early",
+          "shorthand": "-m",
+          "takesValue": true
+        },
+        {
+          "name": "--run",
+          "description": "Run only test cases matching the regular expression",
+          "shorthand": "-r",
+          "takesValue": true
+        },
+        {
+          "name": "--show-failure-line",
+          "description": "Show test failure line",
+          "shorthand": "-l"
+        },
+        {
+          "name": "--target",
+          "description": "Set the runtime to exercise",
+          "shorthand": "-t",
+          "takesValue": true
+        },
+        {
+          "name": "--threshold",
+          "description": "Set coverage threshold and exit with non-zero status if coverage is less than threshold %",
+          "takesValue": true
+        },
+        {
+          "name": "--timeout",
+          "description": "Set test timeout (default 5s, 30s when benchmarking)",
+          "takesValue": true
+        },
+        {
+          "name": "--verbose",
+          "description": "Set verbose reporting mode",
+          "shorthand": "-v"
+        },
+        {
+          "name": "--help",
+          "description": "Help for test",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "description": "Print the version of OPA",
+      "flags": [
+        {
+          "name": "--check",
+          "description": "Check for latest OPA release",
+          "shorthand": "-c"
+        },
+        {
+          "name": "--help",
+          "description": "Help for version",
+          "shorthand": "-h"
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Help about any command",
+      "subcommands": [
+        {
+          "name": "bench",
+          "description": "Benchmark a Rego query",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for bench",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "build",
+          "description": "Build an OPA bundle",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for build",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "check",
+          "description": "Check Rego source files",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for check",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "completion",
+          "description": "Generate the autocompletion script for the specified shell",
+          "subcommands": [
+            {
+              "name": "bash",
+              "description": "Generate the autocompletion script for bash",
+              "flags": [
+                {
+                  "name": "--no-descriptions",
+                  "description": "Disable completion descriptions"
+                },
+                {
+                  "name": "--help",
+                  "description": "Help for bash",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "fish",
+              "description": "Generate the autocompletion script for fish",
+              "flags": [
+                {
+                  "name": "--no-descriptions",
+                  "description": "Disable completion descriptions"
+                },
+                {
+                  "name": "--help",
+                  "description": "Help for fish",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "powershell",
+              "description": "Generate the autocompletion script for powershell",
+              "flags": [
+                {
+                  "name": "--no-descriptions",
+                  "description": "Disable completion descriptions"
+                },
+                {
+                  "name": "--help",
+                  "description": "Help for powershell",
+                  "shorthand": "-h"
+                }
+              ]
+            },
+            {
+              "name": "zsh",
+              "description": "Generate the autocompletion script for zsh",
+              "flags": [
+                {
+                  "name": "--no-descriptions",
+                  "description": "Disable completion descriptions"
+                },
+                {
+                  "name": "--help",
+                  "description": "Help for zsh",
+                  "shorthand": "-h"
+                }
+              ]
+            }
+          ],
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for completion",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "deps",
+          "description": "Analyze Rego query dependencies",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for deps",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "eval",
+          "description": "Evaluate a Rego query",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for eval",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "exec",
+          "description": "Execute against input files",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for exec",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "fmt",
+          "description": "Format Rego source files",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for fmt",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "inspect",
+          "description": "Inspect OPA ",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for inspect",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "parse",
+          "description": "Parse Rego source file",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for parse",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "run",
+          "description": "Start OPA in interactive or server mode",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for run",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "sign",
+          "description": "Generate an OPA bundle signature",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for sign",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "description": "Execute Rego test cases",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for test",
+              "shorthand": "-h"
+            }
+          ]
+        },
+        {
+          "name": "version",
+          "description": "Print the version of OPA",
+          "flags": [
+            {
+              "name": "--help",
+              "description": "Help for version",
+              "shorthand": "-h"
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "--help",
+          "description": "Help for help",
+          "shorthand": "-h"
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Help for opa",
+      "shorthand": "-h"
+    }
+  ]
+}

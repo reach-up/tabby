@@ -1,0 +1,193 @@
+{
+  "name": "hop",
+  "description": "Interact with Hop in your terminal",
+  "subcommands": [
+    {
+      "name": "auth",
+      "description": "Authenticate with Hop",
+      "subcommands": [
+        {
+          "name": "help",
+          "description": "Prints this message or the help of the given "
+        },
+        {
+          "name": "login",
+          "description": "Login to Hop"
+        },
+        {
+          "name": "logout",
+          "description": "Logout the current user"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "description": "Deploy a new container",
+      "flags": [
+        {
+          "name": "--type",
+          "description": "Type of the container, defaults to `ephemeral`",
+          "shorthand": "-t",
+          "takesValue": true,
+          "values": [
+            "ephemeral",
+            "persistent"
+          ]
+        },
+        {
+          "name": "--containers",
+          "description": "Number of containers to use, defaults to 1 if `scaling` is manual",
+          "shorthand": "-i",
+          "takesValue": true,
+          "values": [
+            "1",
+            "2",
+            "4",
+            "8",
+            "10"
+          ]
+        },
+        {
+          "name": "--cpu",
+          "description": "The number of CPUs to use, defaults to 1",
+          "shorthand": "-c",
+          "takesValue": true,
+          "values": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ]
+        },
+        {
+          "name": "--env",
+          "description": "Environment variables to set, in the form of KEY=VALUE",
+          "shorthand": "-e",
+          "takesValue": true,
+          "values": [
+            "port="
+          ]
+        },
+        {
+          "name": "--name",
+          "description": "Name of the deployment, defaults to the directory name",
+          "shorthand": "-n",
+          "takesValue": true
+        },
+        {
+          "name": "--project",
+          "description": "Namespace or ID of the project to use",
+          "shorthand": "-p",
+          "takesValue": true
+        },
+        {
+          "name": "--ram",
+          "description": "Amount of RAM to use, defaults to 512MB",
+          "shorthand": "-m",
+          "takesValue": true,
+          "values": [
+            "128MB",
+            "256MB",
+            "512MB",
+            "1G",
+            "2G",
+            "4G"
+          ]
+        },
+        {
+          "name": "--scaling",
+          "description": "Scaling strategy, defaults to `manual`",
+          "shorthand": "-s",
+          "takesValue": true,
+          "values": [
+            "manual",
+            "autoscale"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "help",
+      "description": "Prints this message or the help of the given "
+    },
+    {
+      "name": "ignite",
+      "description": "Interact with Ignite containers",
+      "subcommands": [
+        {
+          "name": "ls",
+          "description": "List all deployments",
+          "flags": [
+            {
+              "name": "--project",
+              "description": "Namespace or ID of the project to use",
+              "shorthand": "-p"
+            }
+          ]
+        },
+        {
+          "name": "rm",
+          "description": "Delete a deployment",
+          "flags": [
+            {
+              "name": "--project",
+              "description": "Namespace or ID of the project to use",
+              "shorthand": "-p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "description": "Link an existing deployment to a hopfile"
+    },
+    {
+      "name": "projects",
+      "description": "Interact with projects",
+      "subcommands": [
+        {
+          "name": "info",
+          "description": "Get information about a project"
+        },
+        {
+          "name": "ls",
+          "description": "List all projects that you're authorized to"
+        },
+        {
+          "name": "new",
+          "description": "Create a new project"
+        },
+        {
+          "name": "rm",
+          "description": "Delete a project"
+        },
+        {
+          "name": "switch",
+          "description": "Switch to a different project"
+        }
+      ]
+    },
+    {
+      "name": "whoami",
+      "description": "Get information about the current user"
+    }
+  ],
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Prints help information",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Prints version information",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--project",
+      "description": "Namespace or ID of the project to use",
+      "shorthand": "-p"
+    }
+  ]
+}

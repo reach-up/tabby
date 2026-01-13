@@ -1,0 +1,144 @@
+{
+  "name": "hyperfine",
+  "description": "A command-line benchmarking tool",
+  "flags": [
+    {
+      "name": "--warmup",
+      "description": "Perform warmupruns (number) before the actual benchmarking starts",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--min-runs",
+      "description": "Perform at least NUM runs for each command",
+      "shorthand": "-m",
+      "takesValue": true
+    },
+    {
+      "name": "--max-runs",
+      "description": "Perform at most NUM runs for each command. Default: no limit",
+      "shorthand": "-M",
+      "takesValue": true
+    },
+    {
+      "name": "--runs",
+      "description": "Perform exactly NUM runs for each command",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--setup",
+      "description": "Execute cmd once before each set of timing runs",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--prepare",
+      "description": "Execute cmd before each timing run. This is useful for clearing disk caches, for example",
+      "shorthand": "-p",
+      "takesValue": true
+    },
+    {
+      "name": "--cleanup",
+      "description": "Execute cmd after the completion of all benchmarking runs for each individual command to be benchmarked",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--parameter-scan",
+      "description": "Perform benchmark runs for each value in the range min..max",
+      "shorthand": "-P",
+      "takesValue": true
+    },
+    {
+      "name": "--parameter-step-size",
+      "description": "This argument requires --parameter-scan to be specified as well. Traverse the range min..max in steps of delta",
+      "shorthand": "-D",
+      "takesValue": true
+    },
+    {
+      "name": "--parameter-list",
+      "description": "Perform benchmark runs for each value in the comma-separated list of values",
+      "shorthand": "-L",
+      "takesValue": true
+    },
+    {
+      "name": "--style",
+      "description": "Set output style type",
+      "takesValue": true,
+      "values": [
+        "basic",
+        "full",
+        "nocolor",
+        "color",
+        "none"
+      ]
+    },
+    {
+      "name": "--shell",
+      "description": "Set the shell to use for executing benchmarked commands",
+      "shorthand": "-S",
+      "takesValue": true,
+      "values": [
+        "bash",
+        "zsh",
+        "sh",
+        "fish",
+        "pwsh",
+        "powershell"
+      ]
+    },
+    {
+      "name": "--ignore-failure",
+      "description": "Ignore non-zero exit codes of the benchmarked commands",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--time-unit",
+      "description": "Set the time unit to use for the benchmark results",
+      "shorthand": "-u",
+      "takesValue": true,
+      "values": [
+        "millisecond",
+        "second"
+      ]
+    },
+    {
+      "name": "--export-asciidoc",
+      "description": "Export the timing summary statistics as an AsciiDoc table to the given file",
+      "takesValue": true
+    },
+    {
+      "name": "--export-csv",
+      "description": "Export the timing summary statistics as CSV to the given file",
+      "takesValue": true
+    },
+    {
+      "name": "--export-json",
+      "description": "Export the timing summary statistics and timings of individual runs as JSON to the given file",
+      "takesValue": true
+    },
+    {
+      "name": "--export-markdown",
+      "description": "Export the timing summary statistics as a Markdown table to the given file",
+      "takesValue": true
+    },
+    {
+      "name": "--show-output",
+      "description": "Print the stdout and stderr of the benchmark instead of suppressing it"
+    },
+    {
+      "name": "--command-name",
+      "description": "Identify a command with the given name",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Prints help message"
+    },
+    {
+      "name": "--version",
+      "description": "Shows version information"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "dust",
+  "description": "Like du but more intuitive",
+  "flags": [
+    {
+      "name": "--help",
+      "description": "Show help for dust",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--version",
+      "description": "Print version information",
+      "shorthand": "-V"
+    },
+    {
+      "name": "--no-percent-bars",
+      "description": "No percent bars or percentages will be displayed",
+      "shorthand": "-b"
+    },
+    {
+      "name": "--no-colors",
+      "description": "No colors will be printed (Useful for commands like: watch)",
+      "shorthand": "-c"
+    },
+    {
+      "name": "--depth",
+      "description": "Depth to show",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--filter",
+      "description": "Only include filepaths matching this regex. For png files type: -e \"\\.png$\"",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--filecount",
+      "description": "Directory 'size' is number of child files/dirs not disk size",
+      "shorthand": "-f"
+    },
+    {
+      "name": "--si",
+      "description": "Print sizes in powers of 1000 (e.g., 1.1G)",
+      "shorthand": "-H"
+    },
+    {
+      "name": "--ignore_hidden",
+      "description": "Do not display hidden files",
+      "shorthand": "-i"
+    },
+    {
+      "name": "--number-of-lines",
+      "description": "Number of lines of output to show. (Default is terminal_height - 10)",
+      "shorthand": "-n",
+      "takesValue": true
+    },
+    {
+      "name": "--full-paths",
+      "description": "Subdirectories will not have their path shortened",
+      "shorthand": "-p"
+    },
+    {
+      "name": "--reverse",
+      "description": "Print tree upside down (biggest highest)",
+      "shorthand": "-r"
+    },
+    {
+      "name": "--apparent-size",
+      "description": "Use file length instead of blocks",
+      "shorthand": "-s"
+    },
+    {
+      "name": "--skip-total",
+      "description": "No total row will be displayed"
+    },
+    {
+      "name": "--file_types",
+      "description": "Show only these file types",
+      "shorthand": "-t"
+    },
+    {
+      "name": "--invert-filter",
+      "description": "Exclude filepaths matching this regex. To ignore png files type: -v \"\\.png$\"",
+      "shorthand": "-v",
+      "takesValue": true
+    },
+    {
+      "name": "--terminal_width",
+      "description": "Specify width of output overriding the auto detection of terminal width",
+      "shorthand": "-w",
+      "takesValue": true
+    },
+    {
+      "name": "--limit-filesystem",
+      "description": "Only count the files and directories on the same filesystem as the supplied directory",
+      "shorthand": "-x"
+    },
+    {
+      "name": "--ignore-directory",
+      "description": "Exclude any file or directory with this name",
+      "shorthand": "-X",
+      "takesValue": true
+    },
+    {
+      "name": "--min-size",
+      "description": "Minimum size file to include in output",
+      "shorthand": "-z",
+      "takesValue": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "afplay",
+  "description": "Audio File Play",
+  "flags": [
+    {
+      "name": "--volume",
+      "description": "Set the volume for playback of the file\nApple does not define a value range for this, but it appears to accept\n0=silent, 1=normal (default) and then up to 255=Very loud.\nThe scale is logarithmic an...",
+      "shorthand": "-v",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Print help",
+      "shorthand": "-h"
+    },
+    {
+      "name": "--leaks",
+      "description": "Run leaks analysis"
+    },
+    {
+      "name": "--time",
+      "description": "Play for `TIME` seconds\n>0 and < duration of `audio_file`",
+      "shorthand": "-t",
+      "takesValue": true
+    },
+    {
+      "name": "--rate",
+      "description": "Play at playback `RATE`.\npractical limits are about 0.4 (slower) to 3.0 (faster)",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "--rQuality",
+      "description": "Set the quality used for rate-scaled playback (default is 0 - low quality, 1 - high quality)",
+      "shorthand": "-q",
+      "takesValue": true
+    },
+    {
+      "name": "--debug",
+      "description": "Debug print output",
+      "shorthand": "-d"
+    }
+  ]
+}

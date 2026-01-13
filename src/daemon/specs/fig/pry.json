@@ -1,0 +1,88 @@
+{
+  "name": "pry",
+  "description": "Interactive Ruby",
+  "flags": [
+    {
+      "name": "--exec",
+      "description": "A line of code to execute in context before the session starts",
+      "shorthand": "-e",
+      "takesValue": true
+    },
+    {
+      "name": "--no-pager",
+      "description": "Disable pager for long output"
+    },
+    {
+      "name": "--no-history",
+      "description": "Disable history loading"
+    },
+    {
+      "name": "--no-color",
+      "description": "Disable syntax highlighting for session"
+    },
+    {
+      "name": "-f",
+      "description": "Suppress loading of pryrc"
+    },
+    {
+      "name": "--select-plugin",
+      "description": "Only load specified plugin (and no others)",
+      "shorthand": "-s",
+      "takesValue": true
+    },
+    {
+      "name": "--disable-plugin",
+      "description": "Disable a specific plugin",
+      "shorthand": "-d",
+      "takesValue": true
+    },
+    {
+      "name": "--no-plugins",
+      "description": "Suppress loading of plugins"
+    },
+    {
+      "name": "--plugins",
+      "description": "List installed plugins"
+    },
+    {
+      "name": "--simple-prompt",
+      "description": "Enable simple prompt mode"
+    },
+    {
+      "name": "--noprompt",
+      "description": "No prompt mode"
+    },
+    {
+      "name": "--require",
+      "description": "`require` a Ruby script at startup",
+      "shorthand": "-r",
+      "takesValue": true
+    },
+    {
+      "name": "-I",
+      "description": "Add a path to the $LOAD_PATH",
+      "takesValue": true
+    },
+    {
+      "name": "--gem",
+      "description": "Shorthand for -I./lib -rgemname",
+      "takesValue": true
+    },
+    {
+      "name": "--version",
+      "description": "Display the Pry version",
+      "shorthand": "-v"
+    },
+    {
+      "name": "--context",
+      "description": "Start the session in the specified context. Equivalent to `context.pry` in a session",
+      "shorthand": "-c",
+      "takesValue": true
+    },
+    {
+      "name": "--help",
+      "description": "Display this help message",
+      "shorthand": "-h"
+    }
+  ]
+}
